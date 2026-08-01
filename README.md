@@ -2,20 +2,28 @@
 
 家庭学习知识树原型：思维导图 / 知识脉络 / 知识树。
 
-## 启动
+## 环境
+
+- Python 3.10+
+- 运行时不需 Node（静态 UI 由 FastAPI 托管）
+
+## 安装与启动
 
 ```bash
 cd family-learning
-./service.sh start   # 或按脚本内说明启动静态预览
+python3 -m venv .venv
+source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -e .
+./service.sh start
 ```
 
-打开终端提示的本地地址（通常为 `index.html`）。
+默认监听 `http://127.0.0.1:18028/`（可在 `config.yaml` 修改端口）。
 
 ## 测试
 
 ```bash
-node --test storyline-layout.test.js
-node --test fishbone-view.test.js
+node --test web/storyline-layout.test.js
+node --test web/fishbone-view.test.js
 ```
 
 ## 文档
