@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>布局引擎三栏对照</title>
+  <style>
+    :root { --bg:#0e1512; --panel:#152019; --line:#2a3a32; --text:#e7f0ea; --muted:#8aa396; --accent:#3d9b74; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:"PingFang SC","Hiragino Sans GB",system-ui,sans-serif; background:var(--bg); color:var(--text); }
+    header { padding:14px 18px; border-bottom:1px solid var(--line); display:flex; flex-wrap:wrap; gap:10px 16px; justify-content:space-between; align-items:center; }
+    h1 { font-size:1.05rem; margin:0; }
+    .sub { color:var(--muted); font-size:0.78rem; margin-top:4px; }
+    select, button { background:#0c1210; color:var(--text); border:1px solid var(--line); border-radius:8px; padding:7px 10px; font-size:0.8rem; }
+    button { cursor:pointer; }
+    a { color:#7ec9a8; }
+    .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); min-height:calc(100vh - 110px); }
+    @media (max-width:1100px){ .grid{ grid-template-columns:1fr; } }
+    .pane { background:var(--panel); display:flex; flex-direction:column; min-height:420px; }
+    .pane-h { padding:10px 12px; border-bottom:1px solid var(--line); font-size:0.82rem; }
+    .pane-h strong { color:#9fd0bd; }
+    .pane-body { flex:1; position:relative; overflow:hidden; background:radial-gradient(ellipse at 40% 50%,#1a2e26,#0b1210 70%); }
+    .host { position:absolute; inset:0; }
+    .status { padding:8px 14px; font-size:0.75rem; color:var(--muted); border-top:1px solid var(--line); }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>三栏对照</h1>
+      <div class="sub">与主原型同一套适配层 · Clarity / MindStage 已本地 vendor</div>
+    </div>
+    <div>
+      <select id="course-sel"></select>
+      <button type="button" id="btn-reload">重载</button>
+      <a href="index.html">← 主原型（也可页内切换四种视图）</a>
+    </div>
+  </header>
+  <div class="grid">
+    <section class="pane">
+      <div class="pane-h"><strong>自研鱼骨</strong></div>
+      <div class="pane-body"><div class="host" id="fish-host"></div></div>
+    </section>
+    <section class="pane">
+      <div class="pane-h"><strong>Clarity</strong></div>
+      <div class="pane-body"><div class="host" id="clarity-host"></div></div>
+    </section>
+    <section class="pane">
+      <div class="pane-h"><strong>MindStage</strong></div>
+      <div class="pane-body"><div class="host" id="mindstage-host"></div></div>
+    </section>
+  </div>
+  <div class="status" id="status">加载中…</div>
+
+  <script type="module">
+    import { COURSES } from './courses-data.js';
+    import { mountFishbone } from './fishbone-view.js';
+    import { mountClarityMind, mountMindStage } from './mindmap-engines.js';
+
+    const sel = document.getElementById('course-sel');
+    const status = document.getElementById('status');
+    let fishApi = null;
+    let clarityApi = null;
+    let mindApi = null;
+
+    COURSES.forEach((c) => {
+      const o = document.createElement('option');
+      o.value = c.id; o.textContent = c.name; sel.appendChild(o);
+    });
+
+    function flatten(root) {
+      const flat = [];
+      function walk(n, parentId) {
+        const groups = (n.childGroups && n.childGroups.length)
+          ? n.childGroups.map((g) => ({
+            relation: g.relation === 'sequence' ? 'sequence' : 'parallel',
+            childIds: (g.children || []).map((c) => c.id)
+          }))
+          : (n.children || []).length
+            ? [{ relation: n.childRelation === 'sequence' ? 'sequence' : 'parallel', childIds: n.children.map((c) => c.id) }]
+            : [];
+        flat.push({
+          id: n.id, parentId, title: n.title,
+          childGroups: groups,
+          childIds: (n.children || []).map((c) => c.id)
+        });
+        (n.children || []).forEach((c) => walk(c, n.id));
+      }
+      walk(root, null);
+      return flat;
+    }
+
+    async function reload() {
+      const course = COURSES.find((c) => c.id === sel.value) || COURSES[0];
+      const root = course.trees[0].root;
+      status.textContent = `渲染「${course.name}」…`;
+      if (fishApi) fishApi.destroy();
+      if (clarityApi) clarityApi.destroy();
+      if (mindApi) mindApi.destroy();
+      const flat = flatten(root);
+      fishApi = mountFishbone(document.getElementById('fish-host'), {
+        flat,
+        onNodeClick: (id) => {
+          const n = flat.find((x) => x.id === id);
+          status.textContent = `鱼骨选中：${n?.title || id}`;
+        }
+      });
+      clarityApi = await mountClarityMind(document.getElementById('clarity-host'), root, {
+        onNodeClick: (id, title) => { status.textContent = `Clarity 选中：${title}`; }
+      });
+      mindApi = await mountMindStage(document.getElementById('mindstage-host'), root);
+      status.textContent = `「${course.name}」· 鱼骨✓ · Clarity ${clarityApi.ok ? '✓' : '✗'} · MindStage ${mindApi.ok ? '✓' : '✗'}`;
+    }
+
+    sel.addEventListener('change', reload);
+    document.getElementById('btn-reload').addEventListener('click', reload);
+    reload();
+  </script>
+</body>
+</html>

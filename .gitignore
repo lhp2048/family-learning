@@ -1,0 +1,9 @@
+.DS_Store
+.server.pid
+.server.log
+*.log
+node_modules/
+.idea/
+.vscode/
+*.swp
+*~

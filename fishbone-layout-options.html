@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>鱼骨布局选项</title>
+  <style>
+    :root {
+      --bg: #0f1613;
+      --card: #16201b;
+      --line: #2a3a32;
+      --text: #e8f0eb;
+      --muted: #8aa396;
+      --accent: #3d9b74;
+      --gold: #c4a35a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "PingFang SC", "Hiragino Sans GB", system-ui, sans-serif;
+      background: radial-gradient(1200px 600px at 20% 0%, #1a2a22, var(--bg));
+      color: var(--text);
+      padding: 28px 20px 48px;
+      line-height: 1.45;
+    }
+    h1 { font-size: 1.35rem; margin: 0 0 6px; }
+    .sub { color: var(--muted); margin: 0 0 22px; font-size: 0.92rem; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      max-width: 1100px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color .15s, transform .15s;
+    }
+    .card:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .card.selected { border-color: var(--accent); outline: 2px solid rgba(61,155,116,.35); }
+    .card-image { background: #0c1210; padding: 10px 8px 4px; }
+    .card-body { padding: 12px 14px 16px; }
+    .card-body h2 { font-size: 1rem; margin: 0 0 6px; }
+    .card-body p { margin: 0; color: var(--muted); font-size: 0.86rem; }
+    .pick {
+      margin-top: 22px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .pick strong { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <h1>鱼骨布局：哪种更适合读知识？</h1>
+  <p class="sub">示例：聚焦「秦的统一」——先后组在脊上，并列组作刺骨。点选一种，或回对话里说 A / B / C。</p>
+
+  <div class="cards">
+    <div class="card" data-choice="A" onclick="pick(this)">
+      <div class="card-image">
+        <svg viewBox="0 0 360 160" width="100%" height="150" xmlns="http://www.w3.org/2000/svg">
+          <text x="180" y="16" fill="#8aa396" font-size="11" text-anchor="middle">A · 经典鱼骨（头在右）</text>
+          <line x1="40" y1="88" x2="280" y2="88" stroke="#5a8f72" stroke-width="3"/>
+          <polygon points="280,78 310,88 280,98" fill="#5a8f72"/>
+          <circle cx="70" cy="88" r="10" fill="#1f6f5b"/>
+          <circle cx="150" cy="88" r="10" fill="#2a8f6e"/>
+          <circle cx="230" cy="88" r="10" fill="#2a8f6e"/>
+          <text x="70" y="118" fill="#d7e6dd" font-size="9" text-anchor="middle">秦的统一</text>
+          <text x="150" y="118" fill="#d7e6dd" font-size="9" text-anchor="middle">①统一措施</text>
+          <text x="230" y="118" fill="#d7e6dd" font-size="9" text-anchor="middle">②中央集权</text>
+          <line x1="70" y1="88" x2="110" y2="40" stroke="#c4a35a" stroke-width="2"/>
+          <circle cx="110" cy="40" r="8" fill="#c4a35a"/>
+          <text x="110" y="28" fill="#e8d5a0" font-size="9" text-anchor="middle">北击匈奴</text>
+        </svg>
+      </div>
+      <div class="card-body">
+        <h2>A · 经典鱼骨</h2>
+        <p>头在右；先后沿脊从左到右；并列斜刺上下交错。偏「因果分析」语感。</p>
+      </div>
+    </div>
+
+    <div class="card" data-choice="B" onclick="pick(this)">
+      <div class="card-image">
+        <svg viewBox="0 0 360 160" width="100%" height="150" xmlns="http://www.w3.org/2000/svg">
+          <text x="180" y="16" fill="#8aa396" font-size="11" text-anchor="middle">B · 学习时间线鱼（头在左 · 推荐）</text>
+          <ellipse cx="48" cy="88" rx="22" ry="16" fill="#1f6f5b"/>
+          <text x="48" y="92" fill="#e8f5ef" font-size="8" text-anchor="middle">秦统一</text>
+          <line x1="70" y1="88" x2="300" y2="88" stroke="#5a8f72" stroke-width="3"/>
+          <line x1="300" y1="88" x2="320" y2="78" stroke="#5a8f72" stroke-width="2"/>
+          <line x1="300" y1="88" x2="320" y2="98" stroke="#5a8f72" stroke-width="2"/>
+          <circle cx="140" cy="88" r="11" fill="#2a8f6e"/>
+          <circle cx="230" cy="88" r="11" fill="#2a8f6e"/>
+          <text x="140" y="118" fill="#d7e6dd" font-size="9" text-anchor="middle">①统一措施</text>
+          <text x="230" y="118" fill="#d7e6dd" font-size="9" text-anchor="middle">②中央集权</text>
+          <line x1="48" y1="88" x2="90" y2="38" stroke="#c4a35a" stroke-width="2"/>
+          <circle cx="90" cy="38" r="8" fill="#c4a35a"/>
+          <text x="90" y="26" fill="#e8d5a0" font-size="9" text-anchor="middle">北击匈奴</text>
+        </svg>
+      </div>
+      <div class="card-body">
+        <h2>B · 时间线鱼（推荐）</h2>
+        <p>根在左当鱼头；先后组沿脊向右；并列组从节点斜出。更符合「按序学」。</p>
+      </div>
+    </div>
+
+    <div class="card" data-choice="C" onclick="pick(this)">
+      <div class="card-image">
+        <svg viewBox="0 0 360 160" width="100%" height="150" xmlns="http://www.w3.org/2000/svg">
+          <text x="180" y="16" fill="#8aa396" font-size="11" text-anchor="middle">C · 竖直主脊（类思维导图）</text>
+          <line x1="180" y1="28" x2="180" y2="140" stroke="#5a8f72" stroke-width="3"/>
+          <circle cx="180" cy="40" r="12" fill="#1f6f5b"/>
+          <text x="210" y="44" fill="#d7e6dd" font-size="9">秦的统一</text>
+          <circle cx="180" cy="80" r="10" fill="#2a8f6e"/>
+          <text x="210" y="84" fill="#d7e6dd" font-size="9">①统一措施</text>
+          <circle cx="180" cy="120" r="10" fill="#2a8f6e"/>
+          <text x="210" y="124" fill="#d7e6dd" font-size="9">②中央集权</text>
+          <line x1="180" y1="40" x2="100" y2="70" stroke="#c4a35a" stroke-width="2"/>
+          <circle cx="100" cy="70" r="8" fill="#c4a35a"/>
+          <text x="100" y="58" fill="#e8d5a0" font-size="9" text-anchor="middle">北击匈奴</text>
+        </svg>
+      </div>
+      <div class="card-body">
+        <h2>C · 竖直主脊</h2>
+        <p>上下读先后，左右长并列。更像导图，窄屏也好用，但不那么「鱼」。</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="pick" id="pick">当前选择：<strong>未选</strong> —— 选好后在 Cursor 对话里回复字母即可。</p>
+
+  <script>
+    function pick(el) {
+      document.querySelectorAll('.card').forEach(c => c.classList.remove('selected'));
+      el.classList.add('selected');
+      document.getElementById('pick').innerHTML =
+        '当前选择：<strong>' + el.dataset.choice + '</strong> —— 请在 Cursor 对话里回复这个字母。';
+    }
+  </script>
+</body>
+</html>

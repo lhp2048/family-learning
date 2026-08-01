@@ -1,0 +1,154 @@
+<h2>课程页布局：知识地图 × 任务列表</h2>
+<p class="subtitle">从知识节点分配任务。选一种布局，预览会同步切换。</p>
+
+<div class="mockup" style="margin-bottom:16px">
+  <div class="mockup-header" id="preview-title">预览 A · 左右分栏（推荐）</div>
+  <div class="mockup-body" style="padding:0;background:#f3f0ea">
+    <div style="display:grid;grid-template-columns:180px 1fr;min-height:420px;font-family:system-ui,sans-serif;color:#1c2a24">
+      <div style="background:#f7f4ee;border-right:1px solid #d7d0c4;padding:14px 10px">
+        <div style="font-weight:700;margin-bottom:14px;padding:4px 8px">学习计划</div>
+        <div style="padding:8px 10px;color:#5c6b63;border-radius:8px;margin-bottom:4px">我的首页</div>
+        <div style="padding:8px 10px;background:#d8efe6;color:#1f6f5b;font-weight:600;border-radius:8px;margin-bottom:4px">数学</div>
+        <div style="padding:8px 10px;color:#5c6b63;border-radius:8px;margin-bottom:4px">英语</div>
+        <div style="padding:8px 10px;color:#5c6b63;border-radius:8px">编程入门</div>
+      </div>
+      <div style="padding:16px 18px;background:#fffdf8">
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:8px;margin-bottom:10px">
+          <div>
+            <div style="font-size:1.25rem;font-weight:700">数学</div>
+            <div style="font-size:0.8rem;color:#5c6b63;margin-top:2px">知识地图驱动 · 本周 · 进度 42%</div>
+          </div>
+          <div style="display:flex;gap:6px">
+            <span style="font-size:0.72rem;padding:5px 9px;border-radius:999px;background:#d8efe6;color:#1f6f5b">知识地图</span>
+            <span style="font-size:0.72rem;padding:5px 9px;border-radius:999px;background:#efeae1;color:#5c6b63">任务列表</span>
+          </div>
+        </div>
+        <div style="height:7px;background:#ebe4d8;border-radius:99px;margin-bottom:14px;overflow:hidden">
+          <div style="width:42%;height:100%;background:#1f6f5b"></div>
+        </div>
+
+        <div id="variant-a">
+          <div style="display:grid;grid-template-columns:1.1fr 0.9fr;gap:12px">
+            <div style="border:1px solid #d7d0c4;border-radius:12px;padding:12px;background:#fff;min-height:260px">
+              <div style="font-size:0.85rem;font-weight:600;margin-bottom:10px">知识地图</div>
+              <div style="font-size:0.82rem;line-height:1.3">
+                <div style="display:flex;align-items:center;gap:8px;padding:7px 8px"><span style="width:8px;height:8px;border-radius:50%;background:#2f7d4a"></span>数与运算</div>
+                <div style="display:flex;align-items:center;gap:8px;padding:7px 8px;margin-left:16px;background:#d8efe6;border-radius:8px;outline:1px solid #9fd0bd"><span style="width:8px;height:8px;border-radius:50%;background:#2b6cb0"></span>分数加减</div>
+                <div style="display:flex;align-items:center;gap:8px;padding:7px 8px;margin-left:32px"><span style="width:8px;height:8px;border-radius:50%;background:#2f7d4a"></span>同分母加减</div>
+                <div style="display:flex;align-items:center;gap:8px;padding:7px 8px;margin-left:32px"><span style="width:8px;height:8px;border-radius:50%;background:#2b6cb0"></span>异分母加减</div>
+                <div style="display:flex;align-items:center;gap:8px;padding:7px 8px;margin-left:16px"><span style="width:8px;height:8px;border-radius:50%;background:#8a8f87"></span>分数乘除</div>
+                <div style="display:flex;align-items:center;gap:8px;padding:7px 8px"><span style="width:8px;height:8px;border-radius:50%;background:#8a8f87"></span>几何初步</div>
+              </div>
+            </div>
+            <div style="border:1px solid #d7d0c4;border-radius:12px;padding:12px;background:#fff">
+              <div style="font-size:0.85rem;font-weight:600;margin-bottom:10px">相关任务 · 异分母加减</div>
+              <div style="border:1px solid #9fd0bd;border-radius:10px;padding:10px;margin-bottom:8px;background:#f3fbf7">
+                <div style="font-weight:600;font-size:0.84rem">看视频：通分方法 <span style="font-size:0.7rem;background:#e4eefc;color:#2b6cb0;padding:2px 6px;border-radius:6px">进行中</span></div>
+                <div style="font-size:0.72rem;color:#5c6b63;margin-top:4px">来自节点 · 20 分钟 · 1 个视频</div>
+              </div>
+              <div style="border:1px solid #d7d0c4;border-radius:10px;padding:10px;margin-bottom:8px;background:#fffcf7">
+                <div style="font-weight:600;font-size:0.84rem">练习册 P32 <span style="font-size:0.7rem;background:#eee;color:#666;padding:2px 6px;border-radius:6px">未开始</span></div>
+                <div style="font-size:0.72rem;color:#5c6b63;margin-top:4px">目标 8 题 · 关联电子书</div>
+              </div>
+              <div style="border:1px solid #d7d0c4;border-radius:10px;padding:10px;background:#fffcf7">
+                <div style="font-weight:600;font-size:0.84rem">小节测验 <span style="font-size:0.7rem;background:#eee;color:#666;padding:2px 6px;border-radius:6px">未开始</span></div>
+                <div style="font-size:0.72rem;color:#5c6b63;margin-top:4px">10 题 · 通过线 80%</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="variant-b" style="display:none">
+          <div style="border:1px solid #d7d0c4;border-radius:12px;padding:12px;background:#fff;margin-bottom:12px">
+            <div style="font-size:0.85rem;font-weight:600;margin-bottom:10px">知识地图（横向脉络）</div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:0.8rem">
+              <div style="flex:1;min-width:100px;border:1px dashed #d7d0c4;border-radius:10px;padding:12px;text-align:center;background:#fbfaf6">数与运算<br/><span style="color:#2f7d4a;font-size:0.72rem">已完成</span></div>
+              <span style="color:#5c6b63">→</span>
+              <div style="flex:1;min-width:100px;border:1px solid #1f6f5b;border-radius:10px;padding:12px;text-align:center;background:#d8efe6">分数加减<br/><span style="font-size:0.72rem">进行中 50%</span></div>
+              <span style="color:#5c6b63">→</span>
+              <div style="flex:1;min-width:100px;border:1px dashed #d7d0c4;border-radius:10px;padding:12px;text-align:center;background:#fbfaf6">分数乘除<br/><span style="color:#8a8f87;font-size:0.72rem">未开始</span></div>
+              <span style="color:#5c6b63">→</span>
+              <div style="flex:1;min-width:100px;border:1px dashed #d7d0c4;border-radius:10px;padding:12px;text-align:center;background:#fbfaf6">几何初步<br/><span style="color:#8a8f87;font-size:0.72rem">未开始</span></div>
+            </div>
+          </div>
+          <div style="border:1px solid #d7d0c4;border-radius:12px;padding:12px;background:#fff">
+            <div style="font-size:0.85rem;font-weight:600;margin-bottom:10px">本周任务列表</div>
+            <div style="border:1px solid #9fd0bd;border-radius:10px;padding:10px;margin-bottom:8px;background:#f3fbf7">
+              <div style="font-weight:600;font-size:0.84rem">异分母加减 · 看视频 <span style="font-size:0.7rem;background:#e4eefc;color:#2b6cb0;padding:2px 6px;border-radius:6px">进行中</span></div>
+              <div style="font-size:0.72rem;color:#5c6b63;margin-top:4px">节点：分数加减 / 异分母加减</div>
+            </div>
+            <div style="border:1px solid #d7d0c4;border-radius:10px;padding:10px;margin-bottom:8px;background:#fffcf7">
+              <div style="font-weight:600;font-size:0.84rem">异分母加减 · 练习题 <span style="font-size:0.7rem;background:#eee;color:#666;padding:2px 6px;border-radius:6px">未开始</span></div>
+              <div style="font-size:0.72rem;color:#5c6b63;margin-top:4px">节点：分数加减 / 异分母加减</div>
+            </div>
+            <div style="border:1px solid #d7d0c4;border-radius:10px;padding:10px;background:#fffcf7">
+              <div style="font-weight:600;font-size:0.84rem">同分母加减 · 复习 <span style="font-size:0.7rem;background:#e3f5e9;color:#2f7d4a;padding:2px 6px;border-radius:6px">已完成</span></div>
+              <div style="font-size:0.72rem;color:#5c6b63;margin-top:4px">节点：分数加减 / 同分母加减</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="variant-c" style="display:none">
+          <div style="display:flex;gap:6px;margin-bottom:12px">
+            <span style="font-size:0.72rem;padding:5px 9px;border-radius:999px;background:#d8efe6;color:#1f6f5b">当前：知识地图</span>
+            <span style="font-size:0.72rem;padding:5px 9px;border-radius:999px;background:#efeae1;color:#5c6b63">切换到任务列表</span>
+          </div>
+          <div style="border:1px solid #d7d0c4;border-radius:12px;padding:14px;background:#fff;min-height:280px">
+            <div style="font-size:0.85rem;font-weight:600;margin-bottom:10px">知识地图（全屏专注）</div>
+            <div style="font-size:0.82rem;max-width:380px">
+              <div style="display:flex;align-items:center;gap:8px;padding:7px 8px"><span style="width:8px;height:8px;border-radius:50%;background:#2f7d4a"></span>数与运算</div>
+              <div style="display:flex;align-items:center;gap:8px;padding:7px 8px;margin-left:16px;background:#d8efe6;border-radius:8px"><span style="width:8px;height:8px;border-radius:50%;background:#2b6cb0"></span>分数加减 — 点击后切 Tab 看任务</div>
+              <div style="display:flex;align-items:center;gap:8px;padding:7px 8px;margin-left:32px"><span style="width:8px;height:8px;border-radius:50%;background:#2f7d4a"></span>同分母加减</div>
+              <div style="display:flex;align-items:center;gap:8px;padding:7px 8px;margin-left:32px"><span style="width:8px;height:8px;border-radius:50%;background:#2b6cb0"></span>异分母加减</div>
+              <div style="display:flex;align-items:center;gap:8px;padding:7px 8px;margin-left:16px"><span style="width:8px;height:8px;border-radius:50%;background:#8a8f87"></span>分数乘除</div>
+            </div>
+            <p style="color:#5c6b63;font-size:0.8rem;margin:16px 0 0">同一时刻只看一种视图，对照时需要来回切换。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="options">
+  <div class="option" data-choice="a" onclick="pickLayout(this,'a')">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>左右分栏</h3>
+      <p>左地图右任务，点节点立刻看到对应任务。脉络与计划同时可见（推荐）。</p>
+    </div>
+  </div>
+  <div class="option" data-choice="b" onclick="pickLayout(this,'b')">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>上下结构</h3>
+      <p>上方横向知识脉络，下方完整任务列表。更强调「本周计划」。</p>
+    </div>
+  </div>
+  <div class="option" data-choice="c" onclick="pickLayout(this,'c')">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>Tab 切换</h3>
+      <p>地图与任务分 Tab，界面更干净，但需要来回切换才能对照。</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  const titles = {
+    a: '预览 A · 左右分栏（推荐）',
+    b: '预览 B · 上下结构',
+    c: '预览 C · Tab 切换'
+  };
+  function pickLayout(el, key) {
+    document.querySelectorAll('.option').forEach(function (o) { o.classList.remove('selected'); });
+    el.classList.add('selected');
+    ['a', 'b', 'c'].forEach(function (k) {
+      var n = document.getElementById('variant-' + k);
+      if (n) n.style.display = (k === key) ? '' : 'none';
+    });
+    var t = document.getElementById('preview-title');
+    if (t) t.textContent = titles[key];
+    if (typeof toggleSelect === 'function') toggleSelect(el);
+  }
+</script>

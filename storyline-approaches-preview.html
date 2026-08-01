@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>故事线三种方案</title>
+<style>
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;background:#0e1512;color:#e7f0ea;padding:24px}
+a{color:#7ec9a8}.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.card{border:1px solid #2a3a32;border-radius:12px;overflow:hidden;background:#152019}
+.card-body{padding:12px 14px 16px}.card-body h3{margin:0 0 6px;font-size:1rem}
+.card-body p{margin:0 0 8px;color:#8aa396;font-size:0.85rem;line-height:1.45}
+.subtitle{color:#8aa396}
+</style></head><body>
+<h2>嵌套故事线：三种做法</h2>
+<p class="subtitle">前提已定：整体气质像 NarrativeNode；嵌套先后默认 ①②③，展开后才出现小主轴。点选你更想走的方案。</p>
+
+<div class="cards">
+
+  <div class="card" data-choice="A-auto-layout" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#0f1412;padding:12px;">
+      <svg viewBox="0 0 340 160" width="100%" height="150" xmlns="http://www.w3.org/2000/svg">
+        <text x="8" y="16" fill="#8aa396" font-size="11">方案 A · 自动排版故事线（推荐）</text>
+        <line x1="24" y1="78" x2="316" y2="78" stroke="#5a8f72" stroke-width="3"/>
+        <rect x="30" y="60" width="52" height="36" rx="8" fill="#1f6f5b" stroke="#9fd0bd"/>
+        <text x="40" y="82" fill="#e8f5ef" font-size="10">中国史</text>
+        <rect x="100" y="60" width="44" height="36" rx="8" fill="#2a8f6e" stroke="#9fd0bd"/>
+        <text x="110" y="82" fill="#e8f5ef" font-size="10">秦汉</text>
+        <rect x="100" y="18" width="56" height="28" rx="6" fill="#4a3f28" stroke="#c4a35a"/>
+        <text x="108" y="36" fill="#e8d5a0" font-size="9">文化生活</text>
+        <path d="M122 46 V60" stroke="#c4a35a" stroke-width="2"/>
+        <rect x="168" y="56" width="64" height="44" rx="8" fill="#1f6f5b" stroke="#fff6c8" stroke-width="2"/>
+        <text x="178" y="76" fill="#e8f5ef" font-size="10">秦的统一</text>
+        <text x="178" y="92" fill="#8fe0c0" font-size="9">①②③ ▸</text>
+        <rect x="250" y="60" width="52" height="36" rx="8" fill="#2a8f6e" stroke="#9fd0bd"/>
+        <text x="260" y="82" fill="#e8f5ef" font-size="10">汉朝</text>
+        <text x="24" y="148" fill="#6a9080" font-size="10">展开后：下方插入小主轴（系统自动排）</text>
+      </svg>
+    </div>
+    <div class="card-body">
+      <h3>A. 自动排版故事线</h3>
+      <p>画布可平移缩放，但<strong>节点位置由布局算出来</strong>。主线横排、并行上下分支；折叠用 ①②③，展开插入小轴。</p>
+      <p><strong>优点</strong>：语义清晰、和 childGroups 对齐、改树结构不乱。<br/>
+      <strong>代价</strong>：不能像白板那样随意拖位置。</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="B-free-canvas" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#0f1412;padding:12px;">
+      <svg viewBox="0 0 340 160" width="100%" height="150" xmlns="http://www.w3.org/2000/svg">
+        <text x="8" y="16" fill="#8aa396" font-size="11">方案 B · 自由画布（最像 NarrativeNode）</text>
+        <rect x="20" y="50" width="50" height="34" rx="8" fill="#1f6f5b" stroke="#9fd0bd"/>
+        <text x="28" y="71" fill="#e8f5ef" font-size="10">中国史</text>
+        <rect x="90" y="30" width="44" height="34" rx="8" fill="#2a8f6e" stroke="#9fd0bd"/>
+        <text x="100" y="51" fill="#e8f5ef" font-size="10">秦汉</text>
+        <rect x="160" y="70" width="56" height="40" rx="8" fill="#1f6f5b" stroke="#fff6c8" stroke-width="2"/>
+        <text x="168" y="90" fill="#e8f5ef" font-size="10">秦统一</text>
+        <text x="168" y="104" fill="#8fe0c0" font-size="9">①②③</text>
+        <rect x="100" y="100" width="50" height="28" rx="6" fill="#4a3f28" stroke="#c4a35a"/>
+        <text x="108" y="118" fill="#e8d5a0" font-size="9">文化</text>
+        <rect x="240" y="40" width="44" height="34" rx="8" fill="#2a8f6e" stroke="#9fd0bd"/>
+        <text x="250" y="61" fill="#e8f5ef" font-size="10">汉朝</text>
+        <path d="M70 67 H90" stroke="#5a8f72" stroke-width="2"/>
+        <path d="M134 47 C150 47, 150 85, 160 85" stroke="#5a8f72" stroke-width="2" fill="none"/>
+        <path d="M216 90 C230 90, 230 57, 240 57" stroke="#5a8f72" stroke-width="2" fill="none"/>
+        <text x="24" y="148" fill="#6a9080" font-size="10">作者可拖动卡片；先后/并列靠连线表达</text>
+      </svg>
+    </div>
+    <div class="card-body">
+      <h3>B. 自由画布</h3>
+      <p>节点可拖；先后/并列主要靠<strong>连线 + 人工摆放</strong>。展开小轴也落在画布上。</p>
+      <p><strong>优点</strong>：最像 NarrativeNode，表达自由。<br/>
+      <strong>代价</strong>：要存坐标、易乱、和「树=纯知识」模型冲突更大。</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="C-hybrid-modes" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#0f1412;padding:12px;">
+      <svg viewBox="0 0 340 160" width="100%" height="150" xmlns="http://www.w3.org/2000/svg">
+        <text x="8" y="16" fill="#8aa396" font-size="11">方案 C · 双模式（MindStage + 故事线）</text>
+        <rect x="20" y="36" width="140" height="96" rx="10" fill="#152019" stroke="#2a3a32"/>
+        <text x="36" y="58" fill="#8aa396" font-size="10">MindStage 总览</text>
+        <circle cx="50" cy="90" r="10" fill="#2a8f6e"/>
+        <circle cx="90" cy="78" r="8" fill="#2a8f6e"/>
+        <circle cx="90" cy="108" r="8" fill="#4a3f28"/>
+        <circle cx="128" cy="90" r="8" fill="#2a8f6e"/>
+        <path d="M60 90 H82" stroke="#5a8f72"/>
+        <path d="M98 78 H120" stroke="#5a8f72"/>
+        <rect x="180" y="36" width="140" height="96" rx="10" fill="#152019" stroke="#fff6c8"/>
+        <text x="196" y="58" fill="#e2c07a" font-size="10">故事线精读</text>
+        <line x1="196" y1="90" x2="300" y2="90" stroke="#5a8f72" stroke-width="2"/>
+        <rect x="200" y="76" width="36" height="28" rx="6" fill="#2a8f6e"/>
+        <rect x="250" y="76" width="40" height="28" rx="6" fill="#1f6f5b" stroke="#fff6c8"/>
+        <text x="24" y="148" fill="#6a9080" font-size="10">切换视图：结构浏览 vs 叙事精读</text>
+      </svg>
+    </div>
+    <div class="card-body">
+      <h3>C. 双模式并存</h3>
+      <p>保留 MindStage / 3D；再加「故事线」视图做叙事精读（实现上倾向 A 的自动排版）。</p>
+      <p><strong>优点</strong>：不丢现有能力，场景分工清楚。<br/>
+      <strong>代价</strong>：多一个模式入口，实现与维护量更大。</p>
+    </div>
+  </div>
+
+</div>
+
+<p class="subtitle" style="margin-top:18px"><strong>推荐 A</strong>（若还要保留导图总览，则选 <strong>C</strong>，故事线内部仍按 A 做）。B 最像 NarrativeNode，但对「知识树 + sequence/parallel」成本最高。</p>
+
+<p style="margin-top:24px"><a href="index.html">← 回主原型</a></p>
+</body></html>

@@ -1,0 +1,1834 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>家庭学习 · 课程知识树原型</title>
+  <style>
+    :root {
+      --ink: #e8f0eb;
+      --muted: #9aaba2;
+      --line: rgba(255,255,255,0.08);
+      --panel: rgba(8, 12, 10, 0.92);
+      --accent: #3ecf8e;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: #0b1210; color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; }
+    .shell {
+      display: grid;
+      grid-template-columns: 220px 1fr 280px;
+      height: 100vh;
+    }
+    .courses {
+      border-right: 1px solid var(--line);
+      background: rgba(0,0,0,0.35);
+      padding: 14px 12px;
+      overflow: auto;
+    }
+    .brand {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .courses h1 {
+      margin: 0 0 14px;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+    .grade {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin: 0 0 8px;
+      padding: 0 4px;
+    }
+    .course {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 10px 10px;
+      margin-bottom: 6px;
+      cursor: pointer;
+    }
+    .course:hover { background: rgba(255,255,255,0.04); }
+    .course.on {
+      background: rgba(62, 207, 142, 0.12);
+      border-color: rgba(62, 207, 142, 0.35);
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex: 0 0 auto;
+    }
+    .course .meta { min-width: 0; }
+    .course .name { font-size: 0.92rem; font-weight: 650; }
+    .course .sub { font-size: 0.7rem; color: var(--muted); margin-top: 2px; }
+
+    #canvas-host {
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(ellipse at 50% 80%, #1a3329, #0b1210 65%);
+    }
+    #c { display: block; width: 100%; height: 100%; }
+    #mindstage-host {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: none;
+      background: radial-gradient(ellipse at 40% 55%, #1a3329, #0b1210 70%);
+      overflow: hidden;
+    }
+    #mindstage-host .ms-viewport { background: transparent; }
+    #mindstage-host .ms-stage svg { user-select: none; }
+    #storyline-host {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: none;
+      background: radial-gradient(ellipse at 40% 55%, #1a3329, #0b1210 70%);
+      overflow: hidden;
+    }
+    #canvas-host[data-view]:not([data-view="tree"]) #c { display: none; }
+    #canvas-host[data-view="mindstage"] #mindstage-host { display: block; }
+    #canvas-host[data-view="storyline"] #storyline-host { display: block; }
+    .btns button.mode.on {
+      border-color: #3d9b74;
+      background: rgba(31, 111, 91, 0.45);
+      color: #e8f5ef;
+    }
+    .btns { flex-wrap: wrap; max-width: min(520px, 70vw); justify-content: flex-end; }
+    .hud {
+      position: absolute;
+      left: 14px;
+      top: 14px;
+      z-index: 2;
+      max-width: min(420px, 60vw);
+      pointer-events: none;
+    }
+    .hud h2 { margin: 0 0 4px; font-size: 1.1rem; }
+    .hud p { margin: 0; color: var(--muted); font-size: 0.78rem; line-height: 1.45; }
+    .btns {
+      position: absolute;
+      right: 12px;
+      top: 12px;
+      z-index: 2;
+      display: flex;
+      gap: 6px;
+    }
+    .btns button {
+      border: 1px solid var(--line);
+      background: rgba(0,0,0,0.45);
+      color: #d7e6de;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.72rem;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+    }
+    .tips {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      z-index: 3;
+      font-size: 0.72rem;
+      color: var(--muted);
+      background: rgba(0,0,0,0.35);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 10px;
+      transition: bottom 0.25s ease;
+    }
+
+    /* 右侧栏底部：资源列表（不再用中间浮窗） */
+    .sheet-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 0 0 8px;
+      flex: 0 0 auto;
+    }
+    .sheet-tab {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 0.68rem;
+      cursor: pointer;
+    }
+    .sheet-tab.on {
+      color: #8fe0c0;
+      background: rgba(62, 207, 142, 0.12);
+      border-color: rgba(62, 207, 142, 0.3);
+    }
+    .res-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      overflow: auto;
+      min-height: 0;
+      flex: 1 1 auto;
+    }
+    .res-row {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 2px 10px;
+      align-items: baseline;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 10px;
+      background: rgba(255,255,255,0.03);
+      cursor: pointer;
+    }
+    .res-row:hover { border-color: rgba(62, 207, 142, 0.4); }
+    .res-type {
+      grid-column: 1;
+      font-size: 0.64rem;
+      color: #8fe0c0;
+      white-space: nowrap;
+    }
+    .res-type.quiz { color: #9ec4ff; }
+    .res-type.ebook { color: #e2c07a; }
+    .res-type.video { color: #7fd0e8; }
+    .res-type.note { color: #c5b4ff; }
+    .res-title {
+      grid-column: 2;
+      font-size: 0.78rem;
+      font-weight: 650;
+      min-width: 0;
+    }
+    .res-meta {
+      grid-column: 2;
+      font-size: 0.66rem;
+      color: var(--muted);
+    }
+    .res-empty {
+      font-size: 0.72rem;
+      color: var(--muted);
+      padding: 8px 2px;
+      line-height: 1.45;
+    }
+
+    .panel {
+      border-left: 1px solid var(--line);
+      background: var(--panel);
+      padding: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+    .panel-main {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow: auto;
+      padding: 16px 16px 12px;
+    }
+    .panel-resources {
+      flex: 0 1 42%;
+      min-height: 140px;
+      max-height: 48%;
+      border-top: 1px solid var(--line);
+      padding: 12px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      background: rgba(0,0,0,0.18);
+    }
+    .panel-resources .res-head {
+      flex: 0 0 auto;
+      margin-bottom: 6px;
+    }
+    .panel-resources .res-head h4 {
+      margin: 0;
+      font-size: 0.78rem;
+      font-weight: 650;
+    }
+    .panel-resources .res-head .sub {
+      font-size: 0.66rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .panel .label {
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .panel h3 { margin: 0 0 6px; font-size: 1.05rem; }
+    .path { color: var(--muted); font-size: 0.72rem; margin-bottom: 14px; line-height: 1.4; }
+    .desc {
+      font-size: 0.82rem;
+      color: #c5d5cc;
+      line-height: 1.55;
+      margin-bottom: 14px;
+    }
+    .children {
+      border-top: 1px dashed rgba(255,255,255,0.1);
+      padding-top: 12px;
+    }
+    .children h4 {
+      margin: 0 0 8px;
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .child {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-bottom: 6px;
+      font-size: 0.8rem;
+      background: rgba(255,255,255,0.03);
+      cursor: pointer;
+    }
+    .child:hover { border-color: rgba(62, 207, 142, 0.35); }
+    .note {
+      margin-top: 16px;
+      font-size: 0.72rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* 源码实图：纯文字知识结构 */
+    .src-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(4, 8, 6, 0.72);
+      backdrop-filter: blur(6px);
+      padding: 24px;
+    }
+    .src-overlay.open { display: flex; align-items: stretch; justify-content: center; }
+    .src-panel {
+      width: min(920px, 100%);
+      max-height: 100%;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px;
+      background: #0e1613;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.55);
+      overflow: hidden;
+    }
+    .src-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      flex: 0 0 auto;
+    }
+    .src-head h3 { margin: 0; font-size: 1rem; flex: 1; }
+    .src-head .src-sub { font-size: 0.7rem; color: var(--muted); margin-top: 2px; }
+    .src-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+    .src-actions button {
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.04);
+      color: #d7e6de;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.72rem;
+      cursor: pointer;
+    }
+    .src-actions button.primary {
+      background: rgba(62, 207, 142, 0.18);
+      border-color: rgba(62, 207, 142, 0.45);
+      color: #b8f0d4;
+    }
+    .src-actions button:disabled { opacity: 0.4; cursor: not-allowed; }
+    .src-body {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-rows: 1fr;
+    }
+    .src-view, .src-edit {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      min-height: 360px;
+      border: 0;
+      padding: 14px 16px;
+      background: #0a100e;
+      color: #c8e0d4;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.55;
+      overflow: auto;
+      white-space: pre;
+      tab-size: 2;
+      resize: none;
+    }
+    .src-view { display: block; }
+    .src-edit { display: none; outline: none; }
+    .src-overlay.editing .src-view { display: none; }
+    .src-overlay.editing .src-edit { display: block; }
+    .src-status {
+      flex: 0 0 auto;
+      padding: 8px 14px;
+      border-top: 1px solid var(--line);
+      font-size: 0.72rem;
+      color: var(--muted);
+      min-height: 34px;
+    }
+    .src-status.err { color: #ffb4b4; }
+    .src-status.ok { color: #8fe0c0; }
+
+    @media (max-width: 960px) {
+      .shell { grid-template-columns: 1fr; grid-template-rows: auto 48vh auto; }
+      .courses { border: none; border-bottom: 1px solid var(--line); max-height: 22vh; }
+      .panel {
+        border: none;
+        border-top: 1px solid var(--line);
+        max-height: 36vh;
+      }
+      .panel-resources { max-height: 55%; min-height: 100px; }
+      .src-overlay { padding: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="courses">
+      <div class="brand">家庭学习计划</div>
+      <h1>我的课程</h1>
+      <div class="grade">初中 · 示例数据</div>
+      <div id="course-list"></div>
+    </aside>
+
+    <div id="canvas-host">
+      <canvas id="c"></canvas>
+      <div id="mindstage-host" aria-label="思维导图"></div>
+      <div id="storyline-host" aria-label="知识脉络"></div>
+      <div class="hud">
+        <h2 id="hud-title">历史</h2>
+        <p id="hud-desc">点击节点聚焦其子树；其余枝叶会虚化。小结/教程在浮窗。</p>
+      </div>
+      <div class="btns">
+        <button type="button" id="btn-mode-mindstage" class="mode on" data-mode="mindstage">思维导图</button>
+        <button type="button" id="btn-mode-storyline" class="mode" data-mode="storyline">知识脉络</button>
+        <button type="button" id="btn-mode-tree" class="mode" data-mode="tree">知识树</button>
+        <button type="button" id="btn-source">源码</button>
+        <button type="button" id="btn-focus-up" style="display:none">返回上级</button>
+        <button type="button" id="btn-focus-exit" style="display:none">退出聚焦</button>
+        <button type="button" onclick="resetCam()">复位</button>
+      </div>
+      <div class="tips" id="tips">思维导图 · 默认三层 · 点折叠钮展开/收起 · 拖动画布 · 滚轮缩放 · 点击节点打开侧栏</div>
+    </div>
+
+    <aside class="panel">
+      <div class="panel-main">
+        <div class="label">当前知识点</div>
+        <h3 id="node-title">—</h3>
+        <div class="path" id="node-path">选择树上的节点</div>
+        <div class="desc" id="node-desc"></div>
+        <div class="children" id="node-children"></div>
+        <div class="note">同一父下可多组：先后组串脊（①→②），并列组开侧枝。示例：历史 → 秦汉 → 秦的统一。</div>
+      </div>
+      <section class="panel-resources" id="resource-sheet" aria-label="知识点资源">
+        <div class="res-head">
+          <h4 id="sheet-title">相关资源</h4>
+          <div class="sub" id="sheet-sub">小结 · 教程 · 测验 · 电子书</div>
+        </div>
+        <div class="sheet-tabs" id="sheet-tabs"></div>
+        <div class="res-list" id="sheet-body">
+          <div class="res-empty">点击节点后，资源列表显示在这里</div>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <div class="src-overlay" id="src-overlay" aria-hidden="true">
+    <div class="src-panel" role="dialog" aria-labelledby="src-title">
+      <div class="src-head">
+        <div style="min-width:0;flex:1">
+          <h3 id="src-title">源码实图</h3>
+          <div class="src-sub">全部课程的纯文字知识结构 · 缩进表示层级</div>
+        </div>
+        <div class="src-actions">
+          <button type="button" id="src-toggle-edit">编辑模式</button>
+          <button type="button" id="src-apply" class="primary" disabled>应用到树</button>
+          <button type="button" id="src-reload">从当前树重载</button>
+          <button type="button" id="src-copy">复制</button>
+          <button type="button" id="src-close">关闭</button>
+        </div>
+      </div>
+      <div class="src-body">
+        <pre class="src-view" id="src-view"></pre>
+        <textarea class="src-edit" id="src-edit" spellcheck="false" autocomplete="off"></textarea>
+      </div>
+      <div class="src-status" id="src-status">只读浏览。进入编辑模式可改文字与缩进结构。</div>
+    </div>
+  </div>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { COURSES, DATA_META } from './courses-data.js';
+    import {
+      serializeCourse,
+      parseCoursesText,
+      applyParsedToCourses
+    } from './source-text.js';
+    import { mountMindStage } from './mindmap-engines.js';
+    import { mountStoryline } from './storyline-view.js';
+
+    function normalizeGroupsOf(n) {
+      if (n.childGroups && n.childGroups.length) {
+        return n.childGroups.map((g) => ({
+          relation: g.relation === 'sequence' ? 'sequence' : 'parallel',
+          children: g.children || [],
+          childIds: (g.children || []).map((c) => c.id)
+        }));
+      }
+      const kids = n.children || [];
+      if (!kids.length) return [];
+      const rel = n.childRelation === 'sequence' ? 'sequence' : 'parallel';
+      return [{ relation: rel, children: kids, childIds: kids.map((c) => c.id) }];
+    }
+
+    function flattenTree(root) {
+      const nodes = [];
+      function walk(n, parentId, depth, siblingIndex, siblingCount, parentRel, groupIndex, groupCount) {
+        const groups = normalizeGroupsOf(n);
+        nodes.push({
+          id: n.id,
+          parentId,
+          title: n.title,
+          desc: n.desc || '',
+          depth,
+          childIds: (n.children || []).map((c) => c.id),
+          childGroups: groups.map((g) => ({ relation: g.relation, childIds: g.childIds.slice() })),
+          childRelation: n.childRelation || (groups.length === 1 ? groups[0].relation : (groups.length ? 'mixed' : null)),
+          siblingIndex,
+          siblingCount,
+          parentChildRelation: parentRel || null,
+          groupIndex: groupIndex ?? 0,
+          groupCount: groupCount ?? 0,
+          resources: n.resources || []
+        });
+        groups.forEach((g, gi) => {
+          g.children.forEach((c, i) => {
+            walk(c, n.id, depth + 1, i, g.children.length, g.relation, gi, groups.length);
+          });
+        });
+      }
+      walk(root, null, 0, 0, 1, null, 0, 0);
+      return nodes;
+    }
+
+    const REL_LABEL = { sequence: '先后', parallel: '并列' };
+    function orderPrefix(index) {
+      const marks = '①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮';
+      return index < marks.length ? marks[index] : String(index + 1) + '.';
+    }
+
+    function pathOf(flat, id) {
+      const byId = Object.fromEntries(flat.map(n => [n.id, n]));
+      const parts = [];
+      let cur = byId[id];
+      while (cur) {
+        parts.unshift(cur.title);
+        cur = cur.parentId ? byId[cur.parentId] : null;
+      }
+      return parts.join(' › ');
+    }
+
+    // Deterministic 0–1 from id (stable micro-variation only)
+    function hash01(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return (h >>> 0) / 4294967296;
+    }
+
+    /**
+     * 参天大树布局：
+     * - 所属：父下子上
+     * - sequence：同级先后节点串在主树干（或父节点脊线）上，不互相斜拉
+     * - parallel：同级并列，扇形分枝
+     */
+    function layoutNodes(flat) {
+      const byId = Object.fromEntries(flat.map(n => [n.id, n]));
+      const childrenOf = {};
+      flat.forEach(n => {
+        if (!n.parentId) return;
+        (childrenOf[n.parentId] ||= []).push(n.id);
+      });
+      const pos = {};
+      const root = flat.find(n => !n.parentId);
+      const maxDepth = flat.reduce((m, n) => Math.max(m, n.depth), 0);
+
+      const ROOT_Y = 5.8;
+      const BASE_RISE = 2.05;
+      const RISE_DECAY = 0.12;
+      const BASE_REACH = 1.45;
+      const CROWN_FLARE = 0.24;
+      const TRUNK_STAGE = 2.05; // 主树干上先后节点间距
+
+      function groupSiblingIds(parentId, groupIndex) {
+        const groups = byId[parentId]?.childGroups;
+        if (groups && groups[groupIndex]) return groups[groupIndex].childIds || [];
+        return childrenOf[parentId] || [];
+      }
+
+      function place(id, parentId, depth, index, count, parentAz, intoRelation) {
+        const h = hash01(id);
+        const hl = hash01(id + '|l');
+
+        if (depth === 0) {
+          pos[id] = {
+            x: 0, y: ROOT_Y, z: 0,
+            rad: 0.62,
+            a: 0, r: 0,
+            az: -Math.PI / 2,
+            onSpine: true,
+            dir: { x: 0, y: 1, z: 0 }
+          };
+        } else {
+          const p = pos[parentId];
+          const parentRel = intoRelation || byId[id]?.parentChildRelation || 'parallel';
+          const rad = Math.max(0.12, 0.58 - depth * 0.045);
+          let x, y, z, az, onSpine = false;
+          let dir = { x: 0, y: 1, z: 0 };
+
+          if (parentRel === 'sequence') {
+            // 先后：串成一条脊，不扇开、不旁枝互连
+            const onMainTrunk = parentId === root.id;
+            const parentOnMainTrunk = !!p.onSpine && Math.hypot(p.x, p.z) < 0.55;
+            if (onMainTrunk) {
+              // 根下先后：贴主树干由下而上
+              const stageGap = TRUNK_STAGE;
+              y = p.y + p.rad + rad + 0.45 + index * stageGap;
+              const nudge = 0.22;
+              const side = (index % 2 === 0 ? 1 : -1);
+              x = side * nudge * (0.6 + index * 0.08);
+              z = 0.05 * index;
+              az = Math.atan2(z, x || 0.0001);
+              dir = { x: 0, y: 1, z: 0 };
+              onSpine = true;
+            } else if (parentOnMainTrunk) {
+              // 主干阶段下的先后：一条斜向上的侧脊（非竖直）
+              const limbAz = parentAz + (hash01(parentId) - 0.5) * 1.1;
+              const pitch = (26 + hash01(parentId + '|pit') * 34) * Math.PI / 180; // 26°–60°
+              const step = 1.55 + depth * 0.05;
+              const along = (index + 1) * step;
+              const hx = Math.cos(pitch) * Math.cos(limbAz);
+              const hy = Math.sin(pitch);
+              const hz = Math.cos(pitch) * Math.sin(limbAz);
+              x = p.x + hx * along;
+              y = p.y + hy * along;
+              z = p.z + hz * along;
+              az = limbAz;
+              dir = { x: hx, y: hy, z: hz };
+              onSpine = true;
+            } else {
+              // 更深先后：沿父枝生长方向继续斜伸，而不是竖直叠高
+              const pd = p.dir || { x: 0, y: 1, z: 0 };
+              const step = 1.2 + depth * 0.06;
+              const gIdx = byId[id]?.groupIndex ?? 0;
+              const sibs = groupSiblingIds(parentId, gIdx);
+              if (index > 0) {
+                const prev = pos[sibs[index - 1]];
+                if (prev) {
+                  x = prev.x + pd.x * step;
+                  y = prev.y + pd.y * step;
+                  z = prev.z + pd.z * step;
+                } else {
+                  x = p.x + pd.x * step * (index + 1);
+                  y = p.y + pd.y * step * (index + 1);
+                  z = p.z + pd.z * step * (index + 1);
+                }
+              } else {
+                x = p.x + pd.x * step;
+                y = p.y + pd.y * step;
+                z = p.z + pd.z * step;
+              }
+              az = Math.atan2(z - p.z, (x - p.x) || 0.0001);
+              dir = { ...pd };
+              onSpine = true;
+            }
+            const minY = p.y + p.rad + rad + 0.25;
+            if (y < minY) y = minY;
+          } else {
+            // 并列侧枝：拉开方位角 + 不同仰角，避免兄弟挤成一团
+            const minFan = Math.min(2.4, Math.max(0.55, (count - 1) * 0.42));
+            const fan = Math.max(minFan, Math.min(depth <= 2 ? Math.PI * 1.85 : 1.7, 0.55 + count * 0.42));
+            const slot = count <= 1 ? 0 : (index / Math.max(count - 1, 1) - 0.5);
+            az = parentAz + slot * fan + (h - 0.5) * 0.04;
+            // 仰角按兄弟序号拉开，再加一点个体差（避免 hash 撞车叠在一起）
+            const t = count <= 1 ? 0.5 : index / (count - 1);
+            const pitch = (20 + t * 36 + (hl - 0.5) * 8) * Math.PI / 180;
+            // 枝长随深度/兄弟数加长，保证球心距 > 两半径+空隙
+            const minLen = (p.rad + rad + 0.85) / Math.max(0.35, Math.sin(Math.max(0.25, fan / Math.max(count, 1))));
+            const len = Math.max(
+              minLen,
+              (BASE_REACH + depth * CROWN_FLARE)
+                * (p.onSpine ? 1.7 : 1.35)
+                * (0.95 + h * 0.2)
+                * (1 + Math.min(0.45, (count - 1) * 0.06))
+                * Math.max(0.85, 1.08 - depth * 0.04)
+            );
+
+            let hx = Math.cos(pitch) * Math.cos(az);
+            let hy = Math.sin(pitch);
+            let hz = Math.cos(pitch) * Math.sin(az);
+            // 轻量延续父枝方向；blend 降低，避免多兄弟被拉向同一方向而粘合
+            if (!p.onSpine && p.dir) {
+              const blend = 0.22;
+              hx = p.dir.x * blend + hx * (1 - blend);
+              hy = p.dir.y * blend + hy * (1 - blend);
+              hz = p.dir.z * blend + hz * (1 - blend);
+              const inv = 1 / (Math.hypot(hx, hy, hz) || 1);
+              hx *= inv; hy *= inv; hz *= inv;
+              if (hy < 0.12) {
+                hy = 0.12;
+                const inv2 = 1 / (Math.hypot(hx, hy, hz) || 1);
+                hx *= inv2; hy *= inv2; hz *= inv2;
+              }
+            }
+            x = p.x + hx * len;
+            y = p.y + hy * len;
+            z = p.z + hz * len;
+            dir = { x: hx, y: hy, z: hz };
+            const minY = p.y + p.rad + rad + 0.2;
+            if (y < minY) y = minY;
+          }
+
+          pos[id] = { x, y, z, rad, a: az, r: Math.hypot(x, z), az, onSpine, dir };
+        }
+
+        const groups = byId[id].childGroups && byId[id].childGroups.length
+          ? byId[id].childGroups
+          : [{ relation: byId[id].childRelation || 'parallel', childIds: childrenOf[id] || [] }];
+        const baseAz = pos[id].az;
+        const gCount = groups.length;
+        groups.forEach((g, gi) => {
+          // 多组并存时略偏开方位，避免先后脊与并列侧枝叠在一起
+          const azBias = gCount > 1 ? (gi - (gCount - 1) / 2) * 0.7 : 0;
+          (g.childIds || []).forEach((kid, i) => {
+            place(kid, id, depth + 1, i, g.childIds.length, baseAz + azBias, g.relation);
+          });
+        });
+      }
+
+      place(root.id, null, 0, 0, 1, -Math.PI / 2, null);
+
+      // 同一先后组内的脊上节点保持串接，不做横向拆开
+      function isSequenceChainPair(idA, idB) {
+        const a = byId[idA];
+        const b = byId[idB];
+        if (!a || !b) return false;
+        if (a.parentId && a.parentId === b.parentId) {
+          return a.parentChildRelation === 'sequence' && a.groupIndex === b.groupIndex;
+        }
+        if (a.parentId === idB && a.parentChildRelation === 'sequence') return true;
+        if (b.parentId === idA && b.parentChildRelation === 'sequence') return true;
+        return false;
+      }
+
+      // 3D 分离：按球心距推开（以前只推水平，高低重叠看不出来也会“粘住”）
+      for (let pass = 0; pass < 6; pass++) {
+        const ids = Object.keys(pos);
+        for (let i = 0; i < ids.length; i++) {
+          for (let j = i + 1; j < ids.length; j++) {
+            if (isSequenceChainPair(ids[i], ids[j])) continue;
+            const A = pos[ids[i]];
+            const B = pos[ids[j]];
+            const dx = B.x - A.x;
+            const dy = B.y - A.y;
+            const dz = B.z - A.z;
+            const dist = Math.hypot(dx, dy, dz);
+            const minD = A.rad + B.rad + 0.7;
+            if (dist >= minD || dist < 1e-5) continue;
+            const push = (minD - dist) * 0.48;
+            const inv = 1 / dist;
+            const nx = dx * inv;
+            const ny = dy * inv;
+            const nz = dz * inv;
+            // 主树干节点少动；侧枝多让
+            const wA = (ids[i] === root.id) ? 0 : (A.onSpine && Math.hypot(A.x, A.z) < 0.55 ? 0.15 : 0.55);
+            const wB = (ids[j] === root.id) ? 0 : (B.onSpine && Math.hypot(B.x, B.z) < 0.55 ? 0.15 : 0.55);
+            const wSum = wA + wB || 1;
+            A.x -= nx * push * (wA / wSum);
+            A.y -= ny * push * (wA / wSum) * 0.65;
+            A.z -= nz * push * (wA / wSum);
+            B.x += nx * push * (wB / wSum);
+            B.y += ny * push * (wB / wSum) * 0.65;
+            B.z += nz * push * (wB / wSum);
+          }
+        }
+        // 保持子节点仍在父节点之上（弱约束，避免分离后钻到父下方）
+        flat.forEach(n => {
+          if (!n.parentId) return;
+          const c = pos[n.id];
+          const p = pos[n.parentId];
+          if (!c || !p) return;
+          const minY = p.y + Math.min(0.55, p.rad * 0.6);
+          if (c.y < minY) c.y = minY;
+        });
+      }
+
+      Object.keys(pos).forEach((id) => {
+        const p = pos[id];
+        p.a = Math.atan2(p.z, p.x || 0.0001);
+        p.r = Math.hypot(p.x, p.z);
+      });
+
+      const stretch = 1 + Math.min(0.35, maxDepth * 0.03);
+      Object.keys(pos).forEach((id) => {
+        if (id === root.id) return;
+        const p = pos[id];
+        p.y = ROOT_Y + (p.y - ROOT_Y) * stretch;
+      });
+
+      return pos;
+    }
+
+    // UI: course list → 直接进入该课唯一知识树
+    const listEl = document.getElementById('course-list');
+    let currentCourseId = COURSES[0].id;
+
+    function renderCourseList() {
+      listEl.innerHTML = '';
+      COURSES.forEach(c => {
+        const btn = document.createElement('button');
+        btn.className = 'course' + (c.id === currentCourseId ? ' on' : '');
+        btn.type = 'button';
+        const meta = DATA_META[c.id] || {};
+        btn.innerHTML = `<span class="dot" style="background:${c.color}"></span>
+          <span class="meta"><div class="name">${c.name}</div><div class="sub">${c.grade} · ${meta.nodes || '?'} 点 · ${meta.depth || '?'} 层</div></span>`;
+        btn.addEventListener('click', () => selectCourse(c.id));
+        listEl.appendChild(btn);
+      });
+    }
+
+    function selectCourse(id) {
+      currentCourseId = id;
+      [...listEl.children].forEach((el, i) => {
+        el.classList.toggle('on', COURSES[i].id === id);
+      });
+      const course = COURSES.find(c => c.id === id);
+      const tree = course.trees[0];
+      document.getElementById('hud-title').textContent = course.name;
+      if (typeof closeSheet === 'function') closeSheet();
+      rebuildTree(course, tree);
+    }
+
+    renderCourseList();
+
+    // —— 源码实图 ——
+    const srcOverlay = document.getElementById('src-overlay');
+    const srcView = document.getElementById('src-view');
+    const srcEdit = document.getElementById('src-edit');
+    const srcStatus = document.getElementById('src-status');
+    const srcApply = document.getElementById('src-apply');
+    const srcToggle = document.getElementById('src-toggle-edit');
+    let srcEditing = false;
+
+    function setSrcStatus(msg, kind) {
+      srcStatus.textContent = msg;
+      srcStatus.className = 'src-status' + (kind ? ' ' + kind : '');
+    }
+
+    function currentCourse() {
+      return COURSES.find((c) => c.id === currentCourseId) || COURSES[0];
+    }
+
+    function loadSourceText() {
+      const course = currentCourse();
+      const text = serializeCourse(course);
+      document.getElementById('src-title').textContent = `源码实图 · ${course.name}`;
+      srcView.textContent = text;
+      srcEdit.value = text;
+      setSrcStatus(srcEditing
+        ? `编辑中（仅 ${course.name}）：改标题、简介或缩进层级，点「应用到树」同步视图。`
+        : `只读浏览当前课程「${course.name}」。进入编辑模式可改文字与缩进结构。`);
+    }
+
+    function openSource() {
+      loadSourceText();
+      srcOverlay.classList.add('open');
+      srcOverlay.setAttribute('aria-hidden', 'false');
+      if (srcEditing) srcEdit.focus();
+    }
+
+    function closeSource() {
+      srcOverlay.classList.remove('open');
+      srcOverlay.setAttribute('aria-hidden', 'true');
+    }
+
+    function setEditing(on) {
+      srcEditing = on;
+      srcOverlay.classList.toggle('editing', on);
+      srcToggle.textContent = on ? '退出编辑' : '编辑模式';
+      srcApply.disabled = !on;
+      if (on) {
+        srcEdit.value = srcView.textContent;
+        setSrcStatus('编辑中：改标题、简介或缩进层级，点「应用到树」同步视图。');
+        srcEdit.focus();
+      } else {
+        srcView.textContent = srcEdit.value;
+        setSrcStatus('已退出编辑（未应用的修改仍留在文本框，可再进编辑继续）。');
+      }
+    }
+
+    function applySource() {
+      try {
+        const course = currentCourse();
+        const parsed = parseCoursesText(srcEdit.value, [course]);
+        applyParsedToCourses([course], DATA_META, parsed);
+        const text = serializeCourse(course);
+        srcView.textContent = text;
+        srcEdit.value = text;
+        document.getElementById('src-title').textContent = `源码实图 · ${course.name}`;
+        renderCourseList();
+        selectCourse(currentCourseId);
+        setSrcStatus(`已应用到「${course.name}」知识树，视图已刷新。`, 'ok');
+      } catch (err) {
+        setSrcStatus(err.message || String(err), 'err');
+      }
+    }
+
+    document.getElementById('btn-source').addEventListener('click', openSource);
+    document.getElementById('src-close').addEventListener('click', closeSource);
+    document.getElementById('src-reload').addEventListener('click', () => {
+      loadSourceText();
+      setSrcStatus('已从当前内存树重载文字。', 'ok');
+    });
+    document.getElementById('src-copy').addEventListener('click', async () => {
+      const text = srcEditing ? srcEdit.value : srcView.textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+        setSrcStatus('已复制到剪贴板。', 'ok');
+      } catch {
+        setSrcStatus('复制失败，请手动选择文本。', 'err');
+      }
+    });
+    srcToggle.addEventListener('click', () => setEditing(!srcEditing));
+    srcApply.addEventListener('click', applySource);
+    srcOverlay.addEventListener('click', (e) => {
+      if (e.target === srcOverlay) closeSource();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && srcOverlay.classList.contains('open')) closeSource();
+    });
+
+
+    // Three.js setup
+    const host = document.getElementById('canvas-host');
+    const canvas = document.getElementById('c');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.setClearColor(0x000000, 0);
+    renderer.shadowMap.enabled = true;
+
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0x0b1210, 0.014);
+    const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 200);
+    camera.position.set(26, 18, 32);
+
+    const controls = new OrbitControls(camera, canvas);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.minDistance = 10;
+    controls.maxDistance = 90;
+    // 不使用 Orbit 自带 pan（会搅视角）；垂直拖动用自定义沿世界 Y 平移
+    controls.enablePan = false;
+    controls.target.set(0, 11, 0);
+    function lockViewPolar() {
+      const polar = camera.position.clone().sub(controls.target).angleTo(new THREE.Vector3(0, 1, 0));
+      controls.minPolarAngle = polar;
+      controls.maxPolarAngle = polar;
+    }
+    lockViewPolar();
+
+    /** 垂直拖动：相机与注视点同加 Δy，视角仰角/方位关系不变 */
+    function panVertical(deltaY) {
+      if (!deltaY) return;
+      camLerp = null; // 打断镜头动画
+      const dist = camera.position.distanceTo(controls.target);
+      const step = -deltaY * dist * 0.0018;
+      camera.position.y += step;
+      controls.target.y += step;
+      // 合理范围，避免拖飞
+      const minY = 2;
+      const maxY = 28;
+      if (controls.target.y < minY) {
+        const d = minY - controls.target.y;
+        controls.target.y += d;
+        camera.position.y += d;
+      } else if (controls.target.y > maxY) {
+        const d = maxY - controls.target.y;
+        controls.target.y += d;
+        camera.position.y += d;
+      }
+      lockViewPolar();
+    }
+
+    scene.add(new THREE.HemisphereLight(0xb7ffe0, 0x3a2a18, 1.05));
+    const sun = new THREE.DirectionalLight(0xfff0d0, 1.25);
+    sun.position.set(6, 12, 4);
+    sun.castShadow = true;
+    scene.add(sun);
+
+    const ground = new THREE.Mesh(
+      new THREE.CircleGeometry(22, 64),
+      new THREE.MeshStandardMaterial({ color: 0x2a2118, roughness: 1 })
+    );
+    ground.rotation.x = -Math.PI / 2;
+    ground.receiveShadow = true;
+    scene.add(ground);
+
+    const treeRoot = new THREE.Group();
+    scene.add(treeRoot);
+
+    const trunkMat = new THREE.MeshStandardMaterial({
+      color: 0x6b4a30, roughness: 0.78, flatShading: false, transparent: true, opacity: 1
+    });
+    const branchMatBase = new THREE.MeshStandardMaterial({
+      color: 0x5a3f2a, roughness: 0.82, flatShading: false, transparent: true, opacity: 1
+    });
+    const sequenceMatBase = new THREE.MeshStandardMaterial({
+      color: 0xd4a84b, roughness: 0.55, metalness: 0.15, transparent: true, opacity: 0.95, emissive: 0x3a2a10, emissiveIntensity: 0.2
+    });
+
+    let nodes = [];
+    let nodeById = {};
+    let flat = [];
+    let trunkMesh = null;
+    let focusId = null;
+    let viewMode = 'mindstage'; // 'mindstage' | 'storyline' | 'tree'
+    let mindstageApi = null;
+    let storylineApi = null;
+    let camLerp = null; // { fromPos, toPos, fromTarget, toTarget, t }
+    let branchLinks = [];
+    let selected = null;
+    let accent = 0x6bcf8a;
+
+    const selHalo = new THREE.Group();
+    const selRing = new THREE.Mesh(
+      new THREE.TorusGeometry(1.15, 0.07, 10, 64),
+      new THREE.MeshBasicMaterial({ color: 0x9bffd0 })
+    );
+    selRing.rotation.x = Math.PI / 2;
+    const selGlow = new THREE.Mesh(
+      new THREE.SphereGeometry(1.05, 24, 16),
+      new THREE.MeshBasicMaterial({ color: 0x6bffc0, transparent: true, opacity: 0.14, depthWrite: false })
+    );
+    selHalo.add(selGlow);
+    selHalo.add(selRing);
+    selHalo.visible = false;
+
+    function clearTree() {
+      if (selHalo.parent) selHalo.parent.remove(selHalo);
+      while (treeRoot.children.length) {
+        const obj = treeRoot.children.pop();
+        obj.traverse(o => {
+          if (o.geometry) o.geometry.dispose();
+          if (o.material && o.material !== trunkMat && o.material !== branchMatBase) {
+            if (o.material.map) o.material.map.dispose();
+            o.material.dispose();
+          }
+        });
+      }
+      nodes = [];
+      nodeById = {};
+      branchLinks = [];
+      trunkMesh = null;
+      selected = null;
+      selHalo.visible = false;
+    }
+
+    function makeLabel(text) {
+      const c = document.createElement('canvas');
+      c.width = 256; c.height = 64;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = 'rgba(0,0,0,0.45)';
+      ctx.beginPath();
+      ctx.roundRect(20, 12, 216, 40, 14);
+      ctx.fill();
+      ctx.fillStyle = '#e8f0eb';
+      ctx.font = 'bold 22px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(text, 128, 33);
+      const sp = new THREE.Sprite(new THREE.SpriteMaterial({
+        map: new THREE.CanvasTexture(c),
+        transparent: true,
+        depthTest: false,
+        opacity: 1
+      }));
+      sp.scale.set(2.2, 0.55, 1);
+      return sp;
+    }
+
+    function createBranchLink(opts) {
+      const placeholder = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(), new THREE.Vector3(0, 0.5, 0), new THREE.Vector3(0, 1, 0)
+      ]);
+      const mat = (opts.sequenceArrow ? sequenceMatBase : branchMatBase).clone();
+      const mesh = new THREE.Mesh(new THREE.TubeGeometry(placeholder, 28, opts.radius, 10, false), mat);
+      mesh.castShadow = true;
+      treeRoot.add(mesh);
+      const link = { ...opts, mesh };
+      branchLinks.push(link);
+      return link;
+    }
+
+    function descendantIds(id) {
+      const set = new Set([id]);
+      const q = [id];
+      while (q.length) {
+        const cur = q.shift();
+        const n = flat.find(x => x.id === cur);
+        (n?.childIds || []).forEach(cid => {
+          if (!set.has(cid)) {
+            set.add(cid);
+            q.push(cid);
+          }
+        });
+      }
+      return set;
+    }
+
+    function ancestorIds(id) {
+      const set = new Set();
+      let cur = flat.find(x => x.id === id);
+      while (cur && cur.parentId) {
+        set.add(cur.parentId);
+        cur = flat.find(x => x.id === cur.parentId);
+      }
+      return set;
+    }
+
+    function updateFocusChrome() {
+      const upBtn = document.getElementById('btn-focus-up');
+      const exitBtn = document.getElementById('btn-focus-exit');
+      const on = !!focusId;
+      upBtn.style.display = on ? '' : 'none';
+      exitBtn.style.display = on ? '' : 'none';
+      const course = COURSES.find(c => c.id === currentCourseId);
+      if (!on) {
+        document.getElementById('hud-title').textContent = course ? course.name : '';
+        document.getElementById('hud-desc').textContent = '点击节点聚焦其子树；其余枝叶会虚化。小结/教程在浮窗。';
+        if (viewMode === 'tree') {
+          document.getElementById('tips').textContent = '左右旋转 · 上下平移（不改视角）· 点击聚焦子树';
+        } else if (VIEW_TIPS[viewMode]) {
+          document.getElementById('tips').textContent = VIEW_TIPS[viewMode];
+        }
+        return;
+      }
+      const n = flat.find(x => x.id === focusId);
+      const sub = descendantIds(focusId).size - 1;
+      document.getElementById('hud-title').textContent = '聚焦 · ' + (n?.title || '');
+      document.getElementById('hud-desc').textContent = `主节点「${n?.title || ''}」· 下属 ${sub} 个知识点高亮，其余虚化`;
+      if (viewMode === 'tree') {
+        document.getElementById('tips').textContent = '上下平移浏览 · 点击切换聚焦 · 「返回上级 / 退出聚焦」';
+      } else if (VIEW_TIPS[viewMode]) {
+        document.getElementById('tips').textContent = VIEW_TIPS[viewMode];
+      }
+      upBtn.disabled = !n?.parentId;
+    }
+
+    function applyFocusVisual() {
+      const focused = focusId ? descendantIds(focusId) : null;
+      const ancestors = focusId ? ancestorIds(focusId) : new Set();
+
+      nodes.forEach(mesh => {
+        const id = mesh.userData.id;
+        let role = 'full';
+        if (focused) {
+          if (id === focusId) role = 'focusRoot';
+          else if (focused.has(id)) role = 'sub';
+          else if (ancestors.has(id)) role = 'ancestor';
+          else role = 'dim';
+        }
+        mesh.userData.focusRole = role;
+        const mat = mesh.material;
+        mat.transparent = true;
+        if (role === 'focusRoot') {
+          mesh.userData.targetScale = 1.55;
+          mat.opacity = 1;
+          mat.emissive = new THREE.Color(0x1a6b45);
+          mat.emissiveIntensity = 0.45;
+          if (mesh.userData.label) {
+            mesh.userData.label.material.opacity = 1;
+            mesh.userData.label.scale.set(2.8, 0.7, 1);
+            mesh.userData.label.visible = true;
+          }
+        } else if (role === 'sub') {
+          mesh.userData.targetScale = 1.18;
+          mat.opacity = 1;
+          mat.emissiveIntensity = 0.08;
+          if (mesh.userData.label) {
+            mesh.userData.label.material.opacity = 0.95;
+            mesh.userData.label.scale.set(2.2, 0.55, 1);
+            mesh.userData.label.visible = true;
+          }
+        } else if (role === 'ancestor') {
+          mesh.userData.targetScale = 0.92;
+          mat.opacity = 0.35;
+          mat.emissiveIntensity = 0;
+          if (mesh.userData.label) {
+            mesh.userData.label.material.opacity = 0.35;
+            mesh.userData.label.scale.set(1.6, 0.4, 1);
+            mesh.userData.label.visible = true;
+          }
+        } else if (role === 'dim') {
+          mesh.userData.targetScale = 0.72;
+          mat.opacity = 0.12;
+          mat.emissiveIntensity = 0;
+          if (mesh.userData.label) {
+            mesh.userData.label.material.opacity = 0.08;
+            mesh.userData.label.visible = false;
+          }
+        } else {
+          mesh.userData.targetScale = 1;
+          mat.opacity = 1;
+          mat.emissiveIntensity = selected === mesh ? 0.35 : 0;
+          if (mesh.userData.label) {
+            mesh.userData.label.material.opacity = 1;
+            mesh.userData.label.scale.set(2.2, 0.55, 1);
+            mesh.userData.label.visible = true;
+          }
+        }
+        mat.depthWrite = mat.opacity > 0.5;
+      });
+
+      branchLinks.forEach(link => {
+        const childId = link.child?.userData?.id;
+        const parentId = link.parent?.userData?.id;
+        let opacity = 1;
+        if (focused) {
+          const childIn = childId && focused.has(childId);
+          const parentIn = parentId && focused.has(parentId);
+          const parentAnc = parentId && ancestors.has(parentId);
+          const childAnc = childId && ancestors.has(childId);
+          if (childIn && (parentIn || childId === focusId || parentId === focusId || parentAnc)) {
+            opacity = parentIn || parentId === focusId ? 1 : 0.55;
+          } else if ((parentAnc || childAnc) && (parentIn || childIn || parentAnc)) {
+            opacity = 0.22;
+          } else if (link.fromBottom && focused.has(flat.find(x => !x.parentId)?.id)) {
+            opacity = focusId === flat.find(x => !x.parentId)?.id ? 1 : 0.2;
+          } else if (link.fromBottom) {
+            opacity = 0.12;
+          } else {
+            opacity = 0.08;
+          }
+        }
+        link.mesh.material.opacity = opacity;
+        link.mesh.material.transparent = true;
+        link.mesh.material.depthWrite = opacity > 0.5;
+        link.mesh.visible = opacity > 0.04;
+      });
+
+      if (trunkMesh) {
+        trunkMesh.material.opacity = focusId ? 0.22 : 1;
+        trunkMesh.material.depthWrite = !focusId;
+      }
+    }
+
+    function frameSubtree(id) {
+      const ids = descendantIds(id);
+      let minX = Infinity, minY = Infinity, minZ = Infinity;
+      let maxX = -Infinity, maxY = -Infinity, maxZ = -Infinity;
+      ids.forEach(nid => {
+        const m = nodeById[nid];
+        if (!m) return;
+        const x = m.userData.baseX, y = m.userData.baseY, z = m.userData.baseZ;
+        const r = m.userData.rad * 1.6;
+        minX = Math.min(minX, x - r); maxX = Math.max(maxX, x + r);
+        minY = Math.min(minY, y - r); maxY = Math.max(maxY, y + r);
+        minZ = Math.min(minZ, z - r); maxZ = Math.max(maxZ, z + r);
+      });
+      const center = new THREE.Vector3(
+        (minX + maxX) / 2,
+        (minY + maxY) / 2,
+        (minZ + maxZ) / 2
+      );
+      const size = Math.max(maxX - minX, maxY - minY, maxZ - minZ, 2);
+      const dist = Math.max(7, size * 2.4);
+      const dir = camera.position.clone().sub(controls.target);
+      if (dir.lengthSq() < 1e-6) dir.set(0.6, 0.35, 0.75);
+      dir.normalize().multiplyScalar(dist);
+      camLerp = {
+        fromPos: camera.position.clone(),
+        toPos: center.clone().add(dir),
+        fromTarget: controls.target.clone(),
+        toTarget: center.clone(),
+        t: 0
+      };
+    }
+
+    function currentTreeRoot() {
+      const course = COURSES.find((c) => c.id === currentCourseId);
+      return course?.trees?.[0]?.root || null;
+    }
+
+    function destroyAltViews() {
+      if (mindstageApi) { mindstageApi.destroy(); mindstageApi = null; }
+      if (storylineApi) { storylineApi.destroy(); storylineApi = null; }
+    }
+
+    async function refreshMindStageIfNeeded() {
+      if (viewMode !== 'mindstage') return;
+      const root = currentTreeRoot();
+      if (!root) return;
+      const hostEl = document.getElementById('mindstage-host');
+      if (!hostEl) return;
+      if (!mindstageApi) {
+        mindstageApi = await mountMindStage(hostEl, root, {
+          selectedId: focusId,
+          onNodeClick: (id) => setFocus(id, { fromMap: true })
+        });
+      } else if (mindstageApi.update) {
+        mindstageApi.update({ selectedId: focusId });
+      }
+    }
+
+    function refreshStorylineIfNeeded() {
+      if (viewMode !== 'storyline') return;
+      const hostEl = document.getElementById('storyline-host');
+      if (!hostEl) return;
+      if (!flat.length) return;
+      if (!storylineApi) {
+        storylineApi = mountStoryline(hostEl, {
+          flat,
+          selectedId: focusId,
+          onNodeClick: (id) => setFocus(id, { fromMap: true })
+        });
+      } else {
+        storylineApi.update({ flat, selectedId: focusId });
+      }
+    }
+
+    function refreshActiveMapView() {
+      if (viewMode === 'mindstage') refreshMindStageIfNeeded();
+      if (viewMode === 'storyline') refreshStorylineIfNeeded();
+    }
+
+    const VIEW_TIPS = {
+      mindstage: '思维导图 · 默认三层 · 点折叠钮展开/收起 · 拖动画布 · 滚轮缩放 · 点击节点打开侧栏',
+      storyline: '知识脉络 · 默认第一层 · +/- 展开更深 · 拖动画布 · 滚轮缩放',
+      tree: '左右旋转 · 上下平移（不改视角）· 点击聚焦子树'
+    };
+
+    function setViewMode(mode) {
+      const allowed = { tree: 1, mindstage: 1, storyline: 1 };
+      viewMode = allowed[mode] ? mode : 'mindstage';
+      host.dataset.view = viewMode;
+      controls.enabled = viewMode === 'tree';
+      document.querySelectorAll('.btns button.mode').forEach((btn) => {
+        btn.classList.toggle('on', btn.getAttribute('data-mode') === viewMode);
+      });
+      document.getElementById('tips').textContent = VIEW_TIPS[viewMode] || VIEW_TIPS.tree;
+
+      // tear down inactive alt views to avoid stale listeners
+      if (viewMode !== 'mindstage' && mindstageApi) { mindstageApi.destroy(); mindstageApi = null; }
+      if (viewMode !== 'storyline' && storylineApi) { storylineApi.destroy(); storylineApi = null; }
+
+      if (viewMode === 'tree') {
+        if (focusId && nodeById[focusId]) frameSubtree(focusId);
+        else window.resetCam?.(true);
+      } else {
+        refreshActiveMapView();
+      }
+    }
+
+    function setFocus(id, opts = {}) {
+      const mesh = nodeById[id];
+      const n = flat.find((x) => x.id === id);
+      if (!mesh && !n) return;
+      focusId = id;
+      applyFocusVisual();
+      if (viewMode === 'tree' && mesh) frameSubtree(id);
+      if (mesh) {
+        attachHalo(mesh);
+        if (!opts.skipPanel) showNode(mesh);
+      } else if (n && !opts.skipPanel) {
+        showNode({ userData: { ...n } });
+      }
+      updateFocusChrome();
+      if (viewMode === 'mindstage') {
+        if (!opts.fromMap) refreshMindStageIfNeeded();
+        else if (mindstageApi?.update) mindstageApi.update({ selectedId: focusId });
+      }
+      if (viewMode === 'storyline') {
+        if (!opts.fromMap) refreshStorylineIfNeeded();
+        else if (storylineApi?.update) storylineApi.update({ selectedId: focusId });
+      }
+    }
+
+    function focusParent() {
+      if (!focusId) return;
+      const n = flat.find(x => x.id === focusId);
+      if (!n?.parentId) {
+        clearFocus();
+        return;
+      }
+      setFocus(n.parentId);
+    }
+
+    function clearFocus() {
+      focusId = null;
+      applyFocusVisual();
+      updateFocusChrome();
+      const root = flat.find(x => !x.parentId);
+      if (root && nodeById[root.id]) {
+        attachHalo(nodeById[root.id]);
+        showNode(nodeById[root.id]);
+      }
+      if (viewMode === 'tree') window.resetCam(true);
+      refreshActiveMapView();
+    }
+
+    window.focusParent = focusParent;
+    window.clearFocus = clearFocus;
+
+    const _from = new THREE.Vector3(), _to = new THREE.Vector3(), _mid = new THREE.Vector3(), _out = new THREE.Vector3(), _dir = new THREE.Vector3();
+    function refreshBranchGeometry(link) {
+      if (link.parent) _from.copy(link.parent.position);
+      else _from.copy(link.fixedFrom);
+      _to.copy(link.child.position);
+
+      if (link.fromBottom) {
+        // Trunk → root: connect into underside of root node
+        _to.y -= link.childRad * 0.9;
+      } else if (link.spineSegment) {
+        // 树干/脊线先后段：近似竖直，少外拱
+        _from.y += link.parentRad * 0.85;
+        _to.y -= link.childRad * 0.85;
+      } else if (link.upHierarchy) {
+        // 所属侧枝：从父节点顶部长到子节点底部
+        _from.y += link.parentRad * 0.95;
+        _to.y -= link.childRad * 0.75;
+      } else {
+        _dir.subVectors(_to, _from);
+        const dist = _dir.length();
+        if (dist < 1e-4) return;
+        _dir.multiplyScalar(1 / dist);
+        if (link.parent) _from.addScaledVector(_dir, link.parentRad * 0.92);
+        _to.addScaledVector(_dir, -link.childRad * 0.92);
+      }
+
+      _mid.addVectors(_from, _to).multiplyScalar(0.5);
+      if (link.spineSegment) {
+        // 脊线：中点略居中，几乎不外甩
+        _mid.y = (_from.y + _to.y) * 0.5;
+      } else {
+        _out.subVectors(_to, _from); _out.y = 0;
+        if (_out.lengthSq() < 1e-6) _out.set(0.01, 0, 0);
+        _out.normalize().multiplyScalar(link.lift * 0.25);
+        _mid.add(_out);
+        _mid.y += link.lift;
+        _mid.y = Math.max(_mid.y, _from.y + link.lift * 0.35, (_from.y + _to.y) * 0.5 + 0.15);
+      }
+
+      const t = performance.now() * 0.001;
+      const tw = link.mesh.id * 0.37;
+      _mid.x += Math.sin(t * 0.9 + tw) * 0.02;
+      _mid.z += Math.cos(t * 0.8 + tw) * 0.02;
+      const curve = new THREE.CatmullRomCurve3([_from.clone(), _mid.clone(), _to.clone()]);
+      curve.tension = 0.35;
+      const geo = new THREE.TubeGeometry(curve, 40, link.radius, 10, false);
+      const old = link.mesh.geometry;
+      link.mesh.geometry = geo;
+      old.dispose();
+    }
+
+    function rebuildTree(course, treeDef) {
+      clearTree();
+      accent = course.treeColor;
+      flat = flattenTree(treeDef.root);
+      const layout = layoutNodes(flat);
+
+      // 参天主干：粗、高（先后节点贴干而上）
+      const profile = [
+        new THREE.Vector2(0.04, 0),
+        new THREE.Vector2(0.9, 0.1),
+        new THREE.Vector2(0.75, 1.4),
+        new THREE.Vector2(0.62, 3.5),
+        new THREE.Vector2(0.52, 6.0),
+        new THREE.Vector2(0.42, 8.5),
+        new THREE.Vector2(0.34, 11.0),
+        new THREE.Vector2(0.26, 13.5),
+        new THREE.Vector2(0.18, 16.0),
+        new THREE.Vector2(0.1, 18.0),
+        new THREE.Vector2(0.05, 19.2)
+      ];
+      focusId = null;
+      camLerp = null;
+      trunkMesh = new THREE.Mesh(new THREE.LatheGeometry(profile, 56), trunkMat);
+      trunkMesh.castShadow = true;
+      treeRoot.add(trunkMesh);
+
+      flat.forEach((n, i) => {
+        const L = layout[n.id];
+        if (!L) return;
+        const mat = new THREE.MeshStandardMaterial({
+          color: new THREE.Color(course.treeColor).offsetHSL(0, -0.02 * n.depth, Math.min(0.28, 0.04 * n.depth)),
+          roughness: 0.35,
+          metalness: 0.06,
+          transparent: true,
+          opacity: 1
+        });
+        const mesh = new THREE.Mesh(new THREE.SphereGeometry(L.rad, 32, 20), mat);
+        mesh.position.set(L.x, L.y, L.z);
+        mesh.castShadow = true;
+        mesh.userData = {
+          ...n,
+          rad: L.rad,
+          a: L.a ?? 0,
+          r: L.r ?? 0,
+          baseX: L.x,
+          baseY: L.y,
+          baseZ: L.z,
+          onSpine: !!L.onSpine,
+          phase: i * 0.7,
+          targetScale: 1,
+          kind: n.depth === 0 ? 'root' : (n.depth === 1 ? 'branch' : 'leaf')
+        };
+        treeRoot.add(mesh);
+        nodes.push(mesh);
+        nodeById[n.id] = mesh;
+        const labelText = (n.parentChildRelation === 'sequence' && n.siblingCount > 1)
+          ? `${orderPrefix(n.siblingIndex)} ${n.title}`
+          : n.title;
+        const label = makeLabel(labelText);
+        label.position.set(L.x, L.y + L.rad + 0.32, L.z);
+        treeRoot.add(label);
+        mesh.userData.label = label;
+      });
+
+      // 所属连线（按组）：
+      // - parallel 组：父 → 各子（侧枝）
+      // - sequence 组：串成脊线 父→①→②→③
+      flat.forEach(n => {
+        if (!n.parentId) return;
+        const child = nodeById[n.id];
+        const parentFlat = flat.find(x => x.id === n.parentId);
+        if (!child || !parentFlat) return;
+
+        let fromMesh = nodeById[n.parentId];
+        let spine = false;
+        if (n.parentChildRelation === 'sequence') {
+          spine = true;
+          if (n.siblingIndex > 0) {
+            const group = (parentFlat.childGroups || [])[n.groupIndex];
+            const prevId = group?.childIds?.[n.siblingIndex - 1]
+              || parentFlat.childIds[n.siblingIndex - 1];
+            fromMesh = nodeById[prevId];
+          }
+        }
+        if (!fromMesh) return;
+
+        const dy = Math.max(0.15, child.userData.baseY - fromMesh.userData.baseY);
+        const reach = Math.hypot(
+          child.userData.baseX - fromMesh.userData.baseX,
+          child.userData.baseZ - fromMesh.userData.baseZ
+        );
+        createBranchLink({
+          parent: fromMesh,
+          child,
+          upHierarchy: true,
+          spineSegment: spine,
+          radius: spine
+            ? Math.max(0.07, 0.14 - n.depth * 0.012)
+            : Math.max(0.03, 0.12 - n.depth * 0.012),
+          // 侧枝随斜率自然外拱；脊线段保持较直
+          lift: spine
+            ? 0.05 + reach * 0.03
+            : 0.16 + dy * 0.12 + reach * 0.05,
+          parentRad: fromMesh.userData.rad,
+          childRad: child.userData.rad
+        });
+      });
+
+      // 主干接到根知识点底部
+      createBranchLink({
+        parent: null,
+        child: nodeById[treeDef.root.id],
+        fixedFrom: new THREE.Vector3(0, 5.35, 0),
+        radius: 0.14,
+        lift: 0.08,
+        parentRad: 0,
+        childRad: nodeById[treeDef.root.id].userData.rad,
+        fromBottom: true
+      });
+
+      branchLinks.forEach(refreshBranchGeometry);
+      applyFocusVisual();
+      updateFocusChrome();
+      attachHalo(nodeById[treeDef.root.id]);
+      showNode(nodeById[treeDef.root.id]);
+      destroyAltViews();
+      refreshActiveMapView();
+    }
+
+    function attachHalo(mesh) {
+      if (selHalo.parent) selHalo.parent.remove(selHalo);
+      selHalo.scale.setScalar(mesh.userData.rad || 0.35);
+      selHalo.position.set(0, 0, 0);
+      selHalo.visible = true;
+      mesh.add(selHalo);
+      selected = mesh;
+      if (!focusId) {
+        nodes.forEach(n => { n.material.emissiveIntensity = 0; });
+        mesh.material.emissive = new THREE.Color(0x145c3c);
+        mesh.material.emissiveIntensity = 0.35;
+      }
+    }
+
+    const sheetTabs = document.getElementById('sheet-tabs');
+    const sheetBody = document.getElementById('sheet-body');
+    let sheetFilter = 'all';
+    let sheetResources = [];
+
+    const TYPE_LABEL = { video: '教程', ebook: '电子书', quiz: '测验', note: '小结' };
+    const TYPE_CLASS = { video: 'video', ebook: 'ebook', quiz: 'quiz', note: 'note' };
+
+    function openSheet(nodeData) {
+      const resources = nodeData.resources || [];
+      sheetResources = resources;
+      document.getElementById('sheet-title').textContent = resources.length
+        ? `相关资源 · ${nodeData.title}`
+        : '相关资源';
+      document.getElementById('sheet-sub').textContent = resources.length
+        ? `共 ${resources.length} 项 · 挂在知识点上，不画进导图`
+        : '当前节点暂无挂载资源';
+      sheetFilter = 'all';
+      renderSheetTabs(resources);
+      renderSheetBody(resources);
+    }
+
+    function renderSheetTabs(resources) {
+      if (!resources.length) {
+        sheetTabs.innerHTML = '';
+        return;
+      }
+      const counts = { all: resources.length, note: 0, video: 0, ebook: 0, quiz: 0 };
+      resources.forEach(r => { if (counts[r.type] != null) counts[r.type]++; });
+      const tabs = [
+        ['all', `全部 ${counts.all}`],
+        ['note', `小结 ${counts.note}`],
+        ['video', `教程 ${counts.video}`],
+        ['ebook', `电子书 ${counts.ebook}`],
+        ['quiz', `测验 ${counts.quiz}`]
+      ].filter(([key]) => key === 'all' || counts[key] > 0);
+      sheetTabs.innerHTML = tabs.map(([key, label]) =>
+        `<button type="button" class="sheet-tab ${sheetFilter === key ? 'on' : ''}" data-filter="${key}">${label}</button>`
+      ).join('');
+      sheetTabs.querySelectorAll('.sheet-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          sheetFilter = btn.getAttribute('data-filter');
+          renderSheetTabs(sheetResources);
+          renderSheetBody(sheetResources);
+        });
+      });
+    }
+
+    function renderSheetBody(resources) {
+      if (!resources.length) {
+        sheetBody.innerHTML = '<div class="res-empty">暂无资源</div>';
+        return;
+      }
+      const list = sheetFilter === 'all' ? resources : resources.filter(r => r.type === sheetFilter);
+      if (!list.length) {
+        sheetBody.innerHTML = '<div class="res-empty">该分类下暂无资源</div>';
+        return;
+      }
+      sheetBody.innerHTML = list.map(r => `
+        <div class="res-row" role="button" tabindex="0" data-title="${r.title.replace(/"/g, '&quot;')}">
+          <div class="res-type ${TYPE_CLASS[r.type] || ''}">${TYPE_LABEL[r.type] || r.type}</div>
+          <div class="res-title">${r.title}</div>
+          <div class="res-meta">${r.meta || ''}</div>
+        </div>
+      `).join('');
+      sheetBody.querySelectorAll('.res-row').forEach((row) => {
+        row.addEventListener('click', () => {
+          alert(`原型：打开「${row.getAttribute('data-title')}」`);
+        });
+      });
+    }
+
+    function showNode(mesh) {
+      const d = mesh.userData;
+      const focusing = focusId === d.id;
+      document.getElementById('node-title').textContent = (focusing ? '◎ ' : '') + d.title;
+      let pathExtra = '';
+      if (d.parentChildRelation) {
+        pathExtra += ` · 在父级中为${REL_LABEL[d.parentChildRelation] || d.parentChildRelation}`;
+        if (d.parentChildRelation === 'sequence' && d.siblingCount > 1) {
+          pathExtra += ` ${d.siblingIndex + 1}/${d.siblingCount}`;
+        }
+      }
+      if (focusId) pathExtra += ` · 聚焦子树 ${descendantIds(focusId).size} 点`;
+      document.getElementById('node-path').textContent = pathOf(flat, d.id) + pathExtra;
+      document.getElementById('node-desc').textContent = d.desc || '（暂无简介）';
+      const box = document.getElementById('node-children');
+      const groups = (d.childGroups && d.childGroups.length)
+        ? d.childGroups
+        : (d.childIds || []).length
+          ? [{ relation: d.childRelation || 'parallel', childIds: d.childIds }]
+          : [];
+      if (!groups.length) {
+        box.innerHTML = '<h4>子知识点</h4><div class="child" style="opacity:.6;cursor:default">无（叶子节点）</div>';
+      } else {
+        const multi = groups.length > 1;
+        const tip = multi
+          ? '子节点分多组：先后串主脊，并列开侧枝'
+          : (groups[0].relation === 'sequence'
+            ? '子节点关系：先后（时间线 / 阶段，按序学习）'
+            : '子节点关系：并列（同级主题，可任选进入）');
+        let html = `<h4>子知识点（点击聚焦）</h4>
+          <div style="font-size:0.7rem;color:var(--muted);margin:-4px 0 8px">${tip}</div>`;
+        groups.forEach((g) => {
+          if (multi) {
+            html += `<div style="font-size:0.68rem;color:var(--muted);margin:10px 0 4px;font-weight:600">${REL_LABEL[g.relation] || g.relation}</div>`;
+          }
+          html += (g.childIds || []).map((id, i) => {
+            const n = flat.find(x => x.id === id);
+            const prefix = g.relation === 'sequence' ? orderPrefix(i) + ' ' : '';
+            return `<div class="child" data-id="${id}">${prefix}${n ? n.title : id}</div>`;
+          }).join('');
+        });
+        box.innerHTML = html;
+        box.querySelectorAll('.child[data-id]').forEach(el => {
+          el.addEventListener('click', () => {
+            setFocus(el.getAttribute('data-id'));
+          });
+        });
+      }
+      openSheet(d);
+    }
+
+    document.getElementById('btn-focus-up').addEventListener('click', focusParent);
+    document.getElementById('btn-focus-exit').addEventListener('click', clearFocus);
+    document.querySelectorAll('.btns button.mode[data-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => setViewMode(btn.getAttribute('data-mode')));
+    });
+    host.dataset.view = viewMode;
+
+    // pick → 聚焦；左键拖动：水平旋转（Orbit）+ 垂直平移（自定义，不改仰角）
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2();
+    let down = null;
+    canvas.addEventListener('pointerdown', e => {
+      if (e.button !== 0) return;
+      down = { x: e.clientX, y: e.clientY };
+    });
+    canvas.addEventListener('pointermove', e => {
+      if (!down || (e.buttons & 1) === 0) return;
+      // 垂直分量：沿世界 Y 平移相机与目标，保持相对视角不变
+      if (e.movementY) panVertical(e.movementY);
+    });
+    canvas.addEventListener('pointerup', e => {
+      if (!down) return;
+      const moved = (e.clientX - down.x) ** 2 + (e.clientY - down.y) ** 2 > 36;
+      down = null;
+      if (moved) return;
+      const rect = renderer.domElement.getBoundingClientRect();
+      pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      raycaster.setFromCamera(pointer, camera);
+      const hits = raycaster.intersectObjects(nodes, false)
+        .filter(h => (h.object.material?.opacity ?? 1) > 0.1);
+      if (!hits.length) return;
+      setFocus(hits[0].object.userData.id);
+    });
+
+    function resize() {
+      const w = host.clientWidth, h = host.clientHeight;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    window.resetCam = function (animated) {
+      const toPos = new THREE.Vector3(26, 18, 32);
+      const toTarget = new THREE.Vector3(0, 11, 0);
+      if (animated && focusId === null) {
+        camLerp = {
+          fromPos: camera.position.clone(),
+          toPos,
+          fromTarget: controls.target.clone(),
+          toTarget,
+          t: 0
+        };
+        return;
+      }
+      camLerp = null;
+      camera.position.copy(toPos);
+      controls.target.copy(toTarget);
+      lockViewPolar();
+      controls.update();
+    };
+
+    const clock = new THREE.Clock();
+    function frame() {
+      const dt = Math.min(0.05, clock.getDelta());
+      const t = clock.elapsedTime;
+
+      if (camLerp) {
+        camLerp.t = Math.min(1, camLerp.t + dt * 1.8);
+        const e = 1 - Math.pow(1 - camLerp.t, 3);
+        camera.position.lerpVectors(camLerp.fromPos, camLerp.toPos, e);
+        controls.target.lerpVectors(camLerp.fromTarget, camLerp.toTarget, e);
+        lockViewPolar();
+        if (camLerp.t >= 1) camLerp = null;
+      }
+
+      nodes.forEach(n => {
+        const kind = n.userData.kind;
+        const amp = kind === 'leaf' ? 0.05 : (kind === 'root' ? 0.02 : 0.035);
+        const speed = kind === 'leaf' ? 1.2 : 1.0;
+        const sway = kind === 'root' ? 0.004 : 0.01;
+        const ph = n.userData.phase;
+        const role = n.userData.focusRole;
+        const motion = role === 'dim' ? 0.25 : 1;
+        n.position.x = n.userData.baseX + Math.sin(t * 0.9 + ph) * sway * motion;
+        n.position.y = n.userData.baseY + Math.sin(t * speed + ph) * amp * motion;
+        n.position.z = n.userData.baseZ + Math.cos(t * 0.8 + ph * 1.1) * sway * motion;
+        const ts = n.userData.targetScale || 1;
+        const s = n.scale.x + (ts - n.scale.x) * Math.min(1, dt * 8);
+        n.scale.setScalar(s);
+        if (n.userData.label) {
+          n.userData.label.position.set(n.position.x, n.position.y + n.userData.rad * s + 0.28, n.position.z);
+        }
+      });
+      branchLinks.forEach(refreshBranchGeometry);
+      if (selHalo.visible) {
+        selRing.rotation.z = t * 1.2;
+        selGlow.scale.setScalar(1 + Math.sin(t * 3) * 0.04);
+      }
+      controls.update();
+      renderer.render(scene, camera);
+      requestAnimationFrame(frame);
+    }
+
+    selectCourse(COURSES[0].id);
+    setViewMode(viewMode);
+    frame();
+  </script>
+</body>
+</html>
