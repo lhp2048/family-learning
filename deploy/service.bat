@@ -37,8 +37,9 @@ if exist "%PID%" (
     )
   )
 )
+REM Avoid redirecting stdout+stderr to the same file (PowerShell locks).
 powershell -NoProfile -Command ^
-  "$p = Start-Process -FilePath '%VENV%\Scripts\family-learning.exe' -WorkingDirectory '%ROOT%' -RedirectStandardOutput '%LOG%' -RedirectStandardError '%LOG%' -PassThru -WindowStyle Hidden; $p.Id | Out-File -Encoding ascii '%PID%'"
+  "$p = Start-Process -FilePath '%VENV%\Scripts\family-learning.exe' -WorkingDirectory '%ROOT%' -RedirectStandardOutput '%LOG%' -RedirectStandardError '%LOG%.err' -PassThru -WindowStyle Hidden; $p.Id | Out-File -Encoding ascii '%PID%'"
 echo Started. Log: %LOG%
 exit /b 0
 
