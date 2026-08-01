@@ -786,11 +786,12 @@
       <div class="src-head">
         <div style="min-width:0;flex:1">
           <h3 id="src-title">源码实图</h3>
-          <div class="src-sub">全部课程的纯文字知识结构 · 缩进表示层级</div>
+          <div class="src-sub">当前课程的纯文字知识结构 · 可保存到库</div>
         </div>
         <div class="src-actions">
           <button type="button" id="src-toggle-edit">编辑模式</button>
           <button type="button" id="src-apply" class="primary" disabled>应用到树</button>
+          <button type="button" id="src-save-db" class="primary" disabled>保存到库</button>
           <button type="button" id="src-reload">从当前树重载</button>
           <button type="button" id="src-copy">复制</button>
           <button type="button" id="src-close">关闭</button>
@@ -1514,6 +1515,7 @@
     const srcEdit = document.getElementById('src-edit');
     const srcStatus = document.getElementById('src-status');
     const srcApply = document.getElementById('src-apply');
+    const srcSaveDb = document.getElementById('src-save-db');
     const srcToggle = document.getElementById('src-toggle-edit');
     let srcEditing = false;
 
@@ -1539,7 +1541,7 @@
       srcView.textContent = text;
       srcEdit.value = text;
       setSrcStatus(srcEditing
-        ? `编辑中（仅 ${course.name}）：改标题、简介或缩进层级，点「应用到树」同步视图。`
+        ? `编辑中（仅 ${course.name}）：改标题、简介或缩进层级；「应用到树」仅内存，「保存到库」写入数据库。`
         : `只读浏览当前课程「${course.name}」。进入编辑模式可改文字与缩进结构。`);
     }
 
@@ -1560,9 +1562,10 @@
       srcOverlay.classList.toggle('editing', on);
       srcToggle.textContent = on ? '退出编辑' : '编辑模式';
       srcApply.disabled = !on;
+      srcSaveDb.disabled = !on;
       if (on) {
         srcEdit.value = srcView.textContent;
-        setSrcStatus('编辑中：改标题、简介或缩进层级，点「应用到树」同步视图。');
+        setSrcStatus('编辑中：改标题、简介或缩进层级；「应用到树」仅内存，「保存到库」写入数据库。');
         srcEdit.focus();
       } else {
         srcView.textContent = srcEdit.value;
@@ -1585,7 +1588,42 @@
         document.getElementById('src-title').textContent = `源码实图 · ${course.name}`;
         renderCourseList();
         await selectCourse(currentCourseId);
-        setSrcStatus(`已应用到「${course.name}」知识树，视图已刷新。`, 'ok');
+        setSrcStatus(`已应用到「${course.name}」知识树（仅内存），视图已刷新。`, 'ok');
+      } catch (err) {
+        setSrcStatus(err.message || String(err), 'err');
+      }
+    }
+
+    async function saveSourceToDb() {
+      try {
+        const course = currentCourse();
+        if (!course?.trees?.[0]) {
+          setSrcStatus('课程尚未加载完成', 'err');
+          return;
+        }
+        const parsed = parseCoursesText(srcEdit.value, [course]);
+        applyParsedToCourses([course], DATA_META, parsed);
+        const root = course.trees[0].root;
+        const nodes = treeToApiNodes(root);
+        const resources = {};
+        function collectRes(n) {
+          if (n.resources?.length) resources[n.id] = n.resources;
+          (n.children || []).forEach(collectRes);
+        }
+        collectRes(root);
+        const meta = { ...(course.meta || {}), resources };
+        await updateCourse(course.id, {
+          title: course.name,
+          subject: course.grade || null,
+          source_text: srcEdit.value,
+          meta,
+          nodes
+        });
+        await selectCourse(course.id);
+        const text = serializeCourse(course);
+        srcView.textContent = text;
+        srcEdit.value = text;
+        setSrcStatus(`已保存「${course.name}」到库，视图已刷新。`, 'ok');
       } catch (err) {
         setSrcStatus(err.message || String(err), 'err');
       }
@@ -1608,6 +1646,7 @@
     });
     srcToggle.addEventListener('click', () => setEditing(!srcEditing));
     srcApply.addEventListener('click', applySource);
+    srcSaveDb.addEventListener('click', saveSourceToDb);
     srcOverlay.addEventListener('click', (e) => {
       if (e.target === srcOverlay) closeSource();
     });
