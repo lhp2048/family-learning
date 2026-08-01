@@ -464,6 +464,238 @@
     .src-status.err { color: #ffb4b4; }
     .src-status.ok { color: #8fe0c0; }
 
+    /* 全屏课程管理 */
+    .admin-entry {
+      display: block;
+      width: 100%;
+      margin-top: 10px;
+      border: 1px solid rgba(62, 207, 142, 0.35);
+      background: rgba(62, 207, 142, 0.1);
+      color: #b8f0d4;
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    .admin-entry:hover { background: rgba(62, 207, 142, 0.18); }
+    .admin-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(4, 10, 8, 0.94);
+      backdrop-filter: blur(8px);
+    }
+    .admin-overlay.open { display: flex; }
+    .admin-shell {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      color: var(--ink);
+    }
+    .admin-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--line);
+      flex: 0 0 auto;
+      background: rgba(0, 0, 0, 0.28);
+    }
+    .admin-head h2 { margin: 0; font-size: 1.1rem; flex: 1; }
+    .admin-head button,
+    .admin-list-tools button,
+    .admin-detail-actions button,
+    .admin-modal-actions button {
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.04);
+      color: #d7e6de;
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+    .admin-head button:hover,
+    .admin-list-tools button:hover,
+    .admin-detail-actions button:hover,
+    .admin-modal-actions button:hover {
+      background: rgba(255,255,255,0.08);
+    }
+    .admin-list-tools button.accent,
+    .admin-detail-actions button.accent,
+    .admin-modal-actions button.accent {
+      border-color: rgba(62, 207, 142, 0.45);
+      background: rgba(62, 207, 142, 0.16);
+      color: #b8f0d4;
+    }
+    .admin-detail-actions button.danger {
+      border-color: rgba(255, 120, 120, 0.4);
+      background: rgba(255, 80, 80, 0.1);
+      color: #ffb4b4;
+    }
+    .admin-body {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: minmax(240px, 300px) 1fr;
+    }
+    .admin-list-pane {
+      border-right: 1px solid var(--line);
+      padding: 12px;
+      overflow: auto;
+      background: rgba(0,0,0,0.22);
+    }
+    .admin-list-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .admin-list-tools input[type="search"] {
+      flex: 1 1 100%;
+      border: 1px solid var(--line);
+      background: rgba(0,0,0,0.35);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.78rem;
+    }
+    .admin-course {
+      display: block;
+      width: 100%;
+      text-align: left;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 6px;
+      cursor: pointer;
+    }
+    .admin-course:hover { background: rgba(255,255,255,0.04); }
+    .admin-course.on {
+      background: rgba(62, 207, 142, 0.12);
+      border-color: rgba(62, 207, 142, 0.35);
+    }
+    .admin-course .name { font-size: 0.9rem; font-weight: 650; }
+    .admin-course .sub { font-size: 0.7rem; color: var(--muted); margin-top: 2px; }
+    .admin-list-empty, .admin-empty {
+      color: var(--muted);
+      font-size: 0.82rem;
+      line-height: 1.5;
+      margin: 12px 4px;
+    }
+    .admin-detail-pane {
+      padding: 16px 18px;
+      overflow: auto;
+    }
+    .admin-detail-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 820px;
+    }
+    .admin-detail-form label,
+    .admin-modal-panel label {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    .admin-detail-form input[type="text"],
+    .admin-modal-panel input[type="text"] {
+      border: 1px solid var(--line);
+      background: rgba(0,0,0,0.35);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.88rem;
+    }
+    .admin-detail-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .admin-meta-line {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+    .admin-preview {
+      margin: 0;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #0a100e;
+      color: #c8e0d4;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.55;
+      white-space: pre;
+      overflow: auto;
+      max-height: min(48vh, 420px);
+    }
+    .admin-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(2, 6, 4, 0.72);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .admin-modal.open { display: flex; }
+    .admin-modal-panel {
+      width: min(640px, 100%);
+      max-height: min(88vh, 720px);
+      overflow: auto;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 14px;
+      background: #0e1613;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.55);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .admin-modal-panel h3 { margin: 0; font-size: 1rem; }
+    .admin-modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+    .admin-modal-actions button:disabled { opacity: 0.4; cursor: not-allowed; }
+    .admin-wizard-hint { margin: 0; font-size: 0.8rem; color: var(--muted); line-height: 1.45; }
+    .admin-wizard-err { margin: 0; color: #ffb4b4; font-size: 0.85rem; }
+    .admin-wizard-warn { margin: 0; padding-left: 1.2em; color: #e0c48f; font-size: 0.78rem; }
+    .admin-import-text {
+      width: 100%;
+      min-height: 220px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #0a100e;
+      color: #c8e0d4;
+      padding: 10px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.5;
+      resize: vertical;
+    }
+    .admin-file-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    .admin-check {
+      flex-direction: row !important;
+      align-items: center;
+      gap: 8px !important;
+      color: var(--ink) !important;
+      font-size: 0.82rem !important;
+    }
+
     @media (max-width: 960px) {
       .shell { grid-template-columns: 1fr; grid-template-rows: auto 48vh auto; }
       .courses { border: none; border-bottom: 1px solid var(--line); max-height: 22vh; }
@@ -474,6 +706,8 @@
       }
       .panel-resources { max-height: 55%; min-height: 100px; }
       .src-overlay { padding: 8px; }
+      .admin-body { grid-template-columns: 1fr; }
+      .admin-list-pane { border-right: none; border-bottom: 1px solid var(--line); max-height: 34vh; }
     }
   </style>
 </head>
@@ -490,6 +724,7 @@
       </div>
       <div class="grade" id="course-grade-label">从库加载课程…</div>
       <div id="course-list"></div>
+      <button type="button" id="btn-course-admin" class="admin-entry">管理课程</button>
     </aside>
 
     <div id="canvas-host">
@@ -569,6 +804,41 @@
     </div>
   </div>
 
+  <div class="admin-overlay" id="course-admin" aria-hidden="true">
+    <div class="admin-shell" role="dialog" aria-labelledby="admin-title">
+      <header class="admin-head">
+        <h2 id="admin-title">课程管理</h2>
+        <button type="button" id="admin-back">返回学习</button>
+      </header>
+      <div class="admin-body">
+        <aside class="admin-list-pane">
+          <div class="admin-list-tools">
+            <input type="search" id="admin-search" placeholder="搜索课程…" />
+            <button type="button" id="admin-new">新建</button>
+            <button type="button" id="admin-import" class="accent">导入</button>
+          </div>
+          <div id="admin-course-list"></div>
+        </aside>
+        <section class="admin-detail-pane" id="admin-detail">
+          <p class="admin-empty">选择左侧课程，或新建 / 导入</p>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- 导入向导 -->
+  <div class="admin-modal" id="import-wizard" aria-hidden="true">
+    <div class="admin-modal-panel" role="dialog" aria-labelledby="import-title">
+      <h3 id="import-title">导入课程</h3>
+      <div id="import-step-body"></div>
+      <div class="admin-modal-actions">
+        <button type="button" id="import-prev">上一步</button>
+        <button type="button" id="import-next" class="accent">下一步</button>
+        <button type="button" id="import-cancel">取消</button>
+      </div>
+    </div>
+  </div>
+
   <script type="importmap">
   {
     "imports": {
@@ -587,6 +857,9 @@
       deleteMember,
       listCourses,
       getCourse,
+      createCourse,
+      updateCourse,
+      deleteCourse,
       listProgress,
       putProgress,
       getContinue
@@ -594,8 +867,12 @@
     import {
       serializeCourse,
       parseCoursesText,
-      applyParsedToCourses
+      applyParsedToCourses,
+      parseImportCourseText,
+      treeToApiNodes,
+      prefixNodeIds
     } from './source-text.js';
+    import { mountCourseAdmin } from './course-admin.js';
     import { mountMindStage } from './mindmap-engines.js';
     import { mountStoryline } from './storyline-view.js';
 
@@ -1107,6 +1384,49 @@
         syncProgressUI();
       }
     }
+
+    async function reloadCourseSummaries() {
+      const summaries = await listCourses();
+      const byId = Object.fromEntries(COURSES.map((c) => [c.id, c]));
+      COURSES = summaries.map((s) => {
+        const prev = byId[s.id];
+        if (prev?.trees?.[0]?.root) {
+          return { ...prev, name: s.title, grade: s.subject || '', nodeCount: s.node_count };
+        }
+        return {
+          id: s.id,
+          name: s.title,
+          grade: s.subject || '',
+          color: '#3ecf8e',
+          treeColor: 0x3ecf8e,
+          nodeCount: s.node_count,
+          trees: null
+        };
+      });
+      renderCourseList();
+    }
+
+    const courseAdmin = mountCourseAdmin({
+      rootEl: document.getElementById('course-admin'),
+      wizardEl: document.getElementById('import-wizard'),
+      api: { listCourses, getCourse, createCourse, updateCourse, deleteCourse },
+      parseImportCourseText,
+      treeToApiNodes,
+      prefixNodeIds,
+      serializeFromDetail(detail) {
+        const adapted = adaptCourseDetail(detail);
+        return serializeCourse(adapted);
+      },
+      async onOpenLearning(courseId) {
+        courseAdmin.close();
+        await reloadCourseSummaries();
+        await selectCourse(courseId);
+      },
+      async onCoursesChanged() {
+        await reloadCourseSummaries();
+      }
+    });
+    document.getElementById('btn-course-admin').addEventListener('click', () => courseAdmin.open());
 
     async function manageMembers() {
       const action = prompt('成员管理：输入 add（新增）/ rename（改名）/ delete（删除）', 'add');
