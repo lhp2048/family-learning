@@ -1,3 +1,3 @@
 @echo off
-call "%~dp0deploy\service.bat" install %*
+call "%~dp0deploy\install.bat" %*
 exit /b %ERRORLEVEL%

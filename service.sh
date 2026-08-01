@@ -1,2 +1,2 @@
 #!/usr/bin/env bash
-exec bash "$(cd "$(dirname "$0")" && pwd)/deploy/service.sh" "$@"
+exec bash "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/deploy/service.sh" "$@"

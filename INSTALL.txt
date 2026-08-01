@@ -1,25 +1,75 @@
-Family Learning — 安装与启停（macOS / Linux / Windows）
-============================================================
+Family Learning — 部署说明 (Windows / Linux / macOS)
+==========================================================
 
-默认端口: 18028（可在 config.yaml 修改 server.port）
+zip 根目录解压后结构:
+  app/                         FastAPI 应用
+  web/                         静态前端
+  config.yaml, pyproject.toml
+  family-product.json, INSTALL.txt
+  install.bat / install.sh     安装入口（等同 service.* install）
+  service.bat / service.sh     服务维护统一入口（REQ：单脚本 + 参数）
+  scripts/                     各平台底层脚本（打包产物）
+
+默认端口: 18028
+默认监听: 0.0.0.0（install 会写入 config.yaml server.host，供局域网访问）
+Python: 需要 3.10+；./service.sh install 会自动选 python3.13/3.12/… 并重建旧 .venv
+  可选指定: PYTHON_BIN=python3.12 ./service.sh install
+
 健康检查: GET http://127.0.0.1:18028/health
-Web 界面: http://127.0.0.1:18028/
 
-环境: Python 3.10+
+======================================================================
+服务维护（service.bat | service.sh）
+======================================================================
 
-macOS / Linux
--------------
-  chmod +x service.sh install.sh
-  ./install.sh              # 创建 .venv 并 pip install -e .
-  ./service.sh start        # 后台启动，日志 .server.log
-  ./service.sh status
-  ./service.sh stop
+  动作          Windows              Linux / macOS
+  ------------  -------------------  ---------------------------
+  安装+自启     service.bat install  ./service.sh install
+  启动          service.bat start    ./service.sh start
+  停止          service.bat stop     ./service.sh stop
+  重启          service.bat restart  ./service.sh restart --force
+  状态          service.bat status   ./service.sh status
+  诊断          —                    ./service.sh diagnose
+  卸载          service.bat uninstall ./service.sh uninstall
 
+  快捷安装（REQ install.bat/sh）:
+    install.bat
+    ./install.sh
+
+  Linux/macOS 首次:
+    chmod +x *.sh scripts/*.sh scripts/lib/*.sh
+
+======================================================================
 Windows
--------
-  install.bat
-  service.bat start
-  service.bat status
-  service.bat stop
+======================================================================
 
-日志与 PID: .server.log / .server.pid（已在 .gitignore）
+1. 解压到例如 D:\family_learning
+2. service.bat install
+3. 浏览器: http://127.0.0.1:18028/
+
+======================================================================
+Linux
+======================================================================
+
+1. unzip family_learning.zip -d ~/family_learning
+2. cd ~/family_learning
+3. chmod +x *.sh scripts/*.sh scripts/lib/*.sh
+4. ./service.sh install
+5. 无登录自启: loginctl enable-linger $USER
+6. 日志: journalctl --user -u family-learning -f
+
+======================================================================
+macOS
+======================================================================
+
+1. unzip -d ~/family_learning && cd ~/family_learning
+2. chmod +x *.sh scripts/*.sh scripts/lib/*.sh
+3. ./service.sh install
+4. 日志: ~/family_learning/logs/launchd.out.log
+   launchd: com.family.smart.learning
+
+======================================================================
+开发机打包
+======================================================================
+
+  Windows:  scripts\build_and_pack.bat
+  Linux/Mac: ./scripts/build_and_pack.sh

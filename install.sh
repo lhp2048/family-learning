@@ -1,3 +1,2 @@
 #!/usr/bin/env bash
-set -euo pipefail
-exec bash "$(cd "$(dirname "$0")" && pwd)/deploy/service.sh" install "$@"
+exec bash "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/deploy/install.sh" "$@"

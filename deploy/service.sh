@@ -1,156 +1,49 @@
 #!/usr/bin/env bash
-# Family Learning service: install | start | stop | restart | status
+# Service maintenance (single entry): install | start | stop | restart | status | uninstall
+# Usage: ./service.sh install [--port 18028]
+#        ./deploy/service.sh install   (same)
 set -euo pipefail
 
-DEPLOY_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-ROOT="$(cd "${DEPLOY_DIR}/.." && pwd)"
-VENV="${ROOT}/.venv"
-PID_FILE="${ROOT}/.server.pid"
-LOG_FILE="${ROOT}/.server.log"
-CONFIG="${ROOT}/config.yaml"
+SELF_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PORT="${PORT:-18028}"
 
 usage() {
   cat <<'EOF'
-Usage: ./service.sh <action>
+Usage: ./service.sh <action> [options]
 
 Actions:
-  install   Create .venv and pip install -e .
-  start     Start server in background
-  stop      Stop server
-  restart   Restart server
-  status    Show pid and service URL
+  install    Setup venv + autostart service
+  start      Start service
+  stop       Stop service
+  restart    Restart service (--force)
+  status     Show service status
+  diagnose   Check bind address + health endpoint
+  uninstall  Remove autostart + stop
+
+Examples:
+  ./service.sh install
+  ./service.sh install --port 18028
+  ./service.sh restart --force
 EOF
 }
 
-get_server_host() {
-  if [[ -f "${CONFIG}" ]]; then
-    python3 - "${CONFIG}" <<'PY'
-import re, sys
-from pathlib import Path
-host = "127.0.0.1"
-for line in Path(sys.argv[1]).read_text(encoding="utf-8").splitlines():
-    m = re.match(r"\s*host:\s*(\S+)", line)
-    if m:
-        host = m.group(1)
-print(host)
-PY
+platform_script() {
+  local name="$1"
+  if [[ -f "${SELF_DIR}/scripts/${name}" ]]; then
+    echo "${SELF_DIR}/scripts/${name}"
+  elif [[ -n "${PLATFORM_SUFFIX:-}" && -f "${SELF_DIR}/${PLATFORM_SUFFIX}/${name}" ]]; then
+    echo "${SELF_DIR}/${PLATFORM_SUFFIX}/${name}"
   else
-    echo "127.0.0.1"
-  fi
-}
-
-get_server_port() {
-  if [[ -f "${CONFIG}" ]]; then
-    python3 - "${CONFIG}" <<'PY'
-import re, sys
-from pathlib import Path
-port = 18028
-for line in Path(sys.argv[1]).read_text(encoding="utf-8").splitlines():
-    m = re.match(r"\s*port:\s*(\d+)", line)
-    if m:
-        port = int(m.group(1))
-print(port)
-PY
-  else
-    echo "18028"
-  fi
-}
-
-service_url() {
-  local host port
-  host="$(get_server_host)"
-  port="$(get_server_port)"
-  echo "http://${host}:${port}/"
-}
-
-is_running() {
-  if [[ ! -f "${PID_FILE}" ]]; then
+    echo "ERROR: ${name} not found under ${SELF_DIR}" >&2
     return 1
   fi
-  local pid
-  pid="$(cat "${PID_FILE}")"
-  [[ -n "${pid}" ]] && kill -0 "${pid}" 2>/dev/null
 }
 
-do_install() {
-  cd "${ROOT}"
-  if [[ ! -d "${VENV}" ]]; then
-    echo "Creating venv at ${VENV}..."
-    python3 -m venv "${VENV}"
-  fi
-  echo "Installing family-learning (editable)..."
-  "${VENV}/bin/pip" install -e "${ROOT}"
-  echo "Install complete."
-}
-
-do_start() {
-  cd "${ROOT}"
-  if is_running; then
-    echo "Already running (pid $(cat "${PID_FILE}"))"
-    return 0
-  fi
-  rm -f "${PID_FILE}"
-  local runner=""
-  if [[ -x "${VENV}/bin/family-learning" ]]; then
-    runner="${VENV}/bin/family-learning"
-  elif [[ -x "${VENV}/bin/uvicorn" ]]; then
-    local host port
-    host="$(get_server_host)"
-    port="$(get_server_port)"
-    runner="${VENV}/bin/uvicorn app.main:app --host ${host} --port ${port}"
-  else
-    echo "ERROR: Run ./service.sh install first." >&2
-    exit 1
-  fi
-  echo "Starting family-learning → $(service_url)"
-  # shellcheck disable=SC2086
-  nohup ${runner} >> "${LOG_FILE}" 2>&1 &
-  echo $! > "${PID_FILE}"
-  sleep 0.5
-  if is_running; then
-    echo "Started (pid $(cat "${PID_FILE}")). Log: ${LOG_FILE}"
-  else
-    echo "ERROR: failed to start. See ${LOG_FILE}" >&2
-    rm -f "${PID_FILE}"
-    exit 1
-  fi
-}
-
-do_stop() {
-  if ! is_running; then
-    echo "Not running"
-    rm -f "${PID_FILE}"
-    return 0
-  fi
-  local pid
-  pid="$(cat "${PID_FILE}")"
-  echo "Stopping pid ${pid}..."
-  kill "${pid}" 2>/dev/null || true
-  local i
-  for i in $(seq 1 20); do
-    kill -0 "${pid}" 2>/dev/null || break
-    sleep 0.25
-  done
-  if kill -0 "${pid}" 2>/dev/null; then
-    kill -9 "${pid}" 2>/dev/null || true
-  fi
-  rm -f "${PID_FILE}"
-  echo "Stopped"
-}
-
-do_restart() {
-  do_stop
-  do_start
-}
-
-do_status() {
-  local url
-  url="$(service_url)"
-  if is_running; then
-    echo "running  pid=$(cat "${PID_FILE}")  url=${url}"
-  else
-    echo "stopped  url=${url}"
-    rm -f "${PID_FILE}" 2>/dev/null || true
+lib_dir() {
+  if [[ -d "${SELF_DIR}/scripts/lib" ]]; then
+    echo "${SELF_DIR}/scripts/lib"
+  elif [[ -d "${SELF_DIR}/lib" ]]; then
+    echo "${SELF_DIR}/lib"
   fi
 }
 
@@ -159,17 +52,69 @@ if [[ $# -lt 1 ]]; then
   exit 1
 fi
 
-case "$1" in
-  install) do_install ;;
-  start) do_start ;;
-  stop) do_stop ;;
-  restart) do_restart ;;
-  status) do_status ;;
-  -h | --help | help)
-    usage
+ACTION="$1"
+shift
+
+case "$(uname -s)" in
+  Darwin) PLATFORM_SUFFIX=mac ;;
+  Linux)  PLATFORM_SUFFIX=linux ;;
+  MINGW* | MSYS* | CYGWIN*)
+    echo "On Windows use: service.bat ${ACTION}" >&2
+    exit 1
     ;;
   *)
-    echo "Unknown action: $1" >&2
+    echo "Unsupported OS: $(uname -s)" >&2
+    exit 1
+    ;;
+esac
+
+case "${ACTION}" in
+  install)
+    exec bash "$(platform_script "install_service_${PLATFORM_SUFFIX}.sh")" "$@"
+    ;;
+  start)
+    exec bash "$(platform_script "start_service_${PLATFORM_SUFFIX}.sh")" "$@"
+    ;;
+  stop)
+    exec bash "$(platform_script "stop_service_${PLATFORM_SUFFIX}.sh")" "$@"
+    ;;
+  restart)
+    exec bash "$(platform_script "restart_service_${PLATFORM_SUFFIX}.sh")" "$@"
+    ;;
+  status)
+    exec bash "$(platform_script "install_service_${PLATFORM_SUFFIX}.sh")" --status "$@"
+    ;;
+  diagnose)
+    LIB="$(lib_dir)"
+    if [[ -n "${LIB}" && -f "${LIB}/service_common.sh" ]]; then
+      # shellcheck source=lib/service_common.sh
+      source "${LIB}/service_common.sh"
+    fi
+    if [[ -n "${LIB}" && -f "${LIB}/resolve_python.sh" ]]; then
+      # shellcheck source=lib/resolve_python.sh
+      source "${LIB}/resolve_python.sh"
+      APP_ROOT="${SELF_DIR}"
+      if [[ -f "${SELF_DIR}/../pyproject.toml" ]]; then
+        APP_ROOT="$(cd "${SELF_DIR}/.." && pwd)"
+      fi
+      show_learning_python_info "${APP_ROOT}"
+    fi
+    if declare -F run_diagnose >/dev/null; then
+      run_diagnose "${PORT}" "0.0.0.0"
+      exit $?
+    fi
+    echo "service_common.sh not found" >&2
+    exit 1
+    ;;
+  uninstall)
+    exec bash "$(platform_script "install_service_${PLATFORM_SUFFIX}.sh")" --uninstall "$@"
+    ;;
+  -h | --help | help)
+    usage
+    exit 0
+    ;;
+  *)
+    echo "Unknown action: ${ACTION}" >&2
     usage >&2
     exit 1
     ;;
