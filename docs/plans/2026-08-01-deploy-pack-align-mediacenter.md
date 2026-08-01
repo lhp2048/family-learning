@@ -25,7 +25,7 @@
 - Replace `deploy/service.sh`, `deploy/service.bat`, `deploy/install.sh`, `deploy/install.bat`, `deploy/INSTALL.txt`
 - Replace root `service.sh`, `service.bat`, `install.sh`, `install.bat`, `INSTALL.txt`
 
-- [ ] **Step 1: 复制 mediacenter deploy 树（排除无关）**
+- [x] **Step 1: 复制 mediacenter deploy 树（排除无关）**
 
 ```bash
 MC=/Users/muxin/Desktop/family-smart/family-mediacenter
@@ -41,7 +41,7 @@ cp "$MC/deploy/service.sh" "$MC/deploy/service.bat" \
    "$MC/deploy/INSTALL.txt" "$LR/deploy/"
 ```
 
-- [ ] **Step 2: 全局改写产品标识**
+- [x] **Step 2: 全局改写产品标识**
 
 在 `deploy/` 内（含 lib/mac/linux/windows）替换：
 
@@ -59,7 +59,7 @@ cp "$MC/deploy/service.sh" "$MC/deploy/service.bat" \
 
 `paths.sh`：确保 `APP_ROOT` 解析到含 `pyproject.toml` + `app/main.py` + `web/` 的根。
 
-- [ ] **Step 3: 根入口与 INSTALL**
+- [x] **Step 3: 根入口与 INSTALL**
 
 ```bash
 # root thin wrappers like mediacenter
@@ -77,7 +77,7 @@ cp "$MC/install.bat" "$LR/service.bat" "$LR/install.bat" 2>/dev/null || true
 
 更新 `INSTALL.txt` 为 Family Learning、端口 18028、无 yt-dlp/aria2 说明。
 
-- [ ] **Step 4: mac 冒烟**
+- [x] **Step 4: mac 冒烟**
 
 ```bash
 cd "$LR"
@@ -89,7 +89,7 @@ curl -sf http://127.0.0.1:18028/health
 ./service.sh stop || true
 ```
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add deploy service.sh service.bat install.sh install.bat INSTALL.txt
@@ -112,7 +112,7 @@ EOF
 - Modify: `.gitignore` for `dist/`, `dist_out/`, `logs/`
 - Modify: `family-product.json` build + validateFiles
 
-- [ ] **Step 1: 复制并改写 helpers**
+- [x] **Step 1: 复制并改写 helpers**
 
 ```bash
 MC=.../family-mediacenter
@@ -127,7 +127,7 @@ done
 # Rewrite mediacenter → learning, 18026 → 18028 inside scripts/
 ```
 
-- [ ] **Step 2: 重写 `scripts/build.sh` 核心**
+- [x] **Step 2: 重写 `scripts/build.sh` 核心**
 
 组装逻辑（替换 MC 的 skills/mcp/downloads）：
 
@@ -146,11 +146,11 @@ cp "${ROOT}/deploy/INSTALL.txt" "${DIST}/INSTALL.txt"
 # NO skills, NO mcp_server, NO docker-compose unless exists
 ```
 
-- [ ] **Step 3: 改写 `pack.sh`**
+- [x] **Step 3: 改写 `pack.sh`**
 
 去掉 `sync_skill_manifest.py` 调用；保留 bump（或简化为不 bump 若怕脏工作区——**保留 bump 与 MC 一致**）、validate、make_zip、write_package_info。
 
-- [ ] **Step 4: 更新 `family-product.json`**
+- [x] **Step 4: 更新 `family-product.json`**
 
 增加：
 
@@ -181,7 +181,7 @@ cp "${ROOT}/deploy/INSTALL.txt" "${DIST}/INSTALL.txt"
 
 （Windows bat 名以实际 `deploy/windows` 拷到 dist/scripts 后的文件名为准，与 MC validate 列表对齐。）
 
-- [ ] **Step 5: .gitignore**
+- [x] **Step 5: .gitignore**
 
 ```
 dist/
@@ -190,7 +190,7 @@ logs/
 .venv/
 ```
 
-- [ ] **Step 6: 跑打包并抽检**
+- [x] **Step 6: 跑打包并抽检**
 
 ```bash
 cd family-learning
@@ -200,7 +200,7 @@ test -f dist_out/family_learning.zip   # or zipNameHint
 unzip -l dist_out/*.zip | head
 ```
 
-- [ ] **Step 7: Commit**
+- [x] **Step 7: Commit**
 
 ```bash
 git add scripts family-product.json .gitignore
@@ -219,7 +219,7 @@ EOF
 - Modify: `README.md`
 - Modify: design/plan status lines if needed
 
-- [ ] **Step 1: README**
+- [x] **Step 1: README**
 
 写明：
 
@@ -231,7 +231,7 @@ EOF
 
 端口 18028；运行时只需 Python 3.10+。
 
-- [ ] **Step 2: 端到端**
+- [x] **Step 2: 端到端**
 
 ```bash
 ./service.sh uninstall 2>/dev/null || true
@@ -241,7 +241,7 @@ curl -sf http://127.0.0.1:18028/health
 ./service.sh status
 ```
 
-- [ ] **Step 3: Commit & push**
+- [x] **Step 3: Commit & push**
 
 ```bash
 git add README.md docs/
