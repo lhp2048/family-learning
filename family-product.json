@@ -3,7 +3,7 @@
   "id": "family_learning",
   "title": "Family Learning",
   "subtitle": "家庭学习知识树（思维导图 / 知识脉络 / 知识树）",
-  "version": "26.801.1200",
+  "version": "26.801.1228",
   "port": 18028,
   "defaultInstallDir": "~/family_learning",
   "zipNameHint": "family_learning.zip",
@@ -11,13 +11,19 @@
   "monorepoPath": "family-learning",
   "validateFiles": [
     "app/main.py",
+    "web/index.html",
     "config.yaml",
     "pyproject.toml",
     "family-product.json",
-    "web/index.html",
     "INSTALL.txt",
     "install.sh",
-    "service.sh"
+    "install.bat",
+    "service.sh",
+    "service.bat",
+    "scripts/install_service_mac.sh",
+    "scripts/install_service_linux.sh",
+    "scripts/start_service_mac.sh",
+    "scripts/start_service_linux.sh"
   ],
   "healthPath": "/health",
   "endpoints": {
@@ -25,9 +31,21 @@
     "healthPath": "/health",
     "webPath": "/"
   },
+  "build": {
+    "windows": "scripts\\build_and_pack.bat",
+    "mac": "./scripts/build_and_pack.sh",
+    "linux": "./scripts/build_and_pack.sh",
+    "notes": "解压后 install.bat|install.sh 或 service.bat|service.sh <action>"
+  },
   "platforms": {
-    "darwin": { "serviceScript": "service.sh" },
-    "linux": { "serviceScript": "service.sh" },
-    "windows": { "serviceScript": "service.bat" }
+    "darwin": {
+      "serviceScript": "service.sh"
+    },
+    "linux": {
+      "serviceScript": "service.sh"
+    },
+    "windows": {
+      "serviceScript": "service.bat"
+    }
   }
 }
