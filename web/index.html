@@ -31,15 +31,98 @@
       margin-bottom: 4px;
     }
     .courses h1 {
-      margin: 0 0 14px;
+      margin: 0 0 10px;
       font-size: 1.05rem;
       font-weight: 700;
+    }
+    .member-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      margin: 0 0 12px;
+      padding: 8px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: rgba(255,255,255,0.03);
+    }
+    .member-bar label {
+      font-size: 0.68rem;
+      color: var(--muted);
+      width: 100%;
+    }
+    .member-bar select {
+      flex: 1;
+      min-width: 0;
+      border: 1px solid var(--line);
+      background: rgba(0,0,0,0.35);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 0.78rem;
+    }
+    .member-bar button {
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.04);
+      color: #d7e6de;
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 0.68rem;
+      cursor: pointer;
+    }
+    .member-bar button.accent {
+      border-color: rgba(62, 207, 142, 0.45);
+      background: rgba(62, 207, 142, 0.14);
+      color: #b8f0d4;
     }
     .grade {
       font-size: 0.72rem;
       color: var(--muted);
       margin: 0 0 8px;
       padding: 0 4px;
+    }
+    .progress-box {
+      margin: 0 0 14px;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: rgba(255,255,255,0.03);
+    }
+    .progress-box .prog-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0 0 10px;
+    }
+    .progress-box .prog-actions button {
+      border: 1px solid var(--line);
+      background: rgba(0,0,0,0.35);
+      color: #d7e6de;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.72rem;
+      cursor: pointer;
+    }
+    .progress-box .prog-actions button.on {
+      border-color: rgba(62, 207, 142, 0.45);
+      background: rgba(62, 207, 142, 0.18);
+      color: #b8f0d4;
+    }
+    .progress-box .mastery-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+    .progress-box .mastery-row input[type="range"] {
+      flex: 1;
+      accent-color: var(--accent);
+    }
+    .progress-box .mastery-row #mastery-val {
+      min-width: 2.2em;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
     }
     .course {
       display: flex;
@@ -399,7 +482,13 @@
     <aside class="courses">
       <div class="brand">家庭学习计划</div>
       <h1>我的课程</h1>
-      <div class="grade">初中 · 示例数据</div>
+      <div class="member-bar">
+        <label for="member-select">当前学习者</label>
+        <select id="member-select" aria-label="选择学习者"></select>
+        <button type="button" id="btn-member-manage">管理</button>
+        <button type="button" id="btn-continue" class="accent">继续学</button>
+      </div>
+      <div class="grade" id="course-grade-label">从库加载课程…</div>
       <div id="course-list"></div>
     </aside>
 
@@ -429,6 +518,18 @@
         <h3 id="node-title">—</h3>
         <div class="path" id="node-path">选择树上的节点</div>
         <div class="desc" id="node-desc"></div>
+        <div class="progress-box" id="progress-box" hidden>
+          <div class="label">学习进度</div>
+          <div class="prog-actions">
+            <button type="button" data-status="learning" id="btn-status-learning">学习中</button>
+            <button type="button" data-status="done" id="btn-status-done">已完成</button>
+          </div>
+          <div class="mastery-row">
+            <span>掌握度</span>
+            <input type="range" id="mastery-range" min="0" max="100" value="0" />
+            <span id="mastery-val">0</span>
+          </div>
+        </div>
         <div class="children" id="node-children"></div>
         <div class="note">同一父下可多组：先后组串脊（①→②），并列组开侧枝。示例：历史 → 秦汉 → 秦的统一。</div>
       </div>
@@ -479,7 +580,17 @@
   <script type="module">
     import * as THREE from 'three';
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-    import { COURSES, DATA_META } from './courses-data.js';
+    import {
+      listMembers,
+      createMember,
+      updateMember,
+      deleteMember,
+      listCourses,
+      getCourse,
+      listProgress,
+      putProgress,
+      getContinue
+    } from './api.js';
     import {
       serializeCourse,
       parseCoursesText,
@@ -487,6 +598,89 @@
     } from './source-text.js';
     import { mountMindStage } from './mindmap-engines.js';
     import { mountStoryline } from './storyline-view.js';
+
+    /** Runtime course list (API is source of truth). Shape matches old COURSES for views. */
+    let COURSES = [];
+    let DATA_META = {};
+    let members = [];
+    let currentMemberId = localStorage.getItem('currentMemberId') || '';
+    let progressByNode = {};
+    let selectedNodeId = null;
+    let progressBusy = false;
+
+    function maxDepthOf(node) {
+      const kids = node.children || [];
+      if (!kids.length) return 1;
+      return 1 + Math.max(...kids.map(maxDepthOf));
+    }
+
+    function countNested(node) {
+      let n = 1;
+      (node.children || []).forEach((c) => { n += countNested(c); });
+      return n;
+    }
+
+    /** Build nested tree root from API flat nodes (parent_id + child_groups). */
+    function buildNestedRoot(apiNodes, resourcesMap) {
+      const byId = {};
+      (apiNodes || []).forEach((n) => {
+        byId[n.id] = {
+          id: n.id,
+          title: n.title,
+          desc: n.description || '',
+          children: [],
+          childGroups: [],
+          resources: (resourcesMap && resourcesMap[n.id]) || []
+        };
+      });
+      (apiNodes || []).forEach((n) => {
+        const node = byId[n.id];
+        const groups = n.child_groups || n.childGroups || [];
+        if (groups.length) {
+          node.childGroups = groups.map((g) => ({
+            relation: g.relation === 'sequence' ? 'sequence' : 'parallel',
+            children: (g.childIds || g.child_ids || []).map((id) => byId[id]).filter(Boolean)
+          }));
+          node.children = node.childGroups.flatMap((g) => g.children || []);
+          node.childRelation = node.childGroups.length === 1
+            ? node.childGroups[0].relation
+            : (node.childGroups.length ? 'mixed' : null);
+        }
+      });
+      const roots = (apiNodes || []).filter((n) => !n.parent_id && !n.parentId).map((n) => byId[n.id]);
+      return roots[0] || { id: 'empty', title: '空课程', desc: '', children: [], childGroups: [] };
+    }
+
+    function adaptCourseDetail(detail) {
+      const meta = detail.meta || {};
+      const resourcesMap = meta.resources || {};
+      const root = buildNestedRoot(detail.nodes || [], resourcesMap);
+      const color = meta.color || '#3ecf8e';
+      let treeColor = meta.treeColor;
+      if (typeof treeColor === 'string') {
+        treeColor = parseInt(treeColor.replace(/^#/, ''), 16);
+      }
+      if (typeof treeColor !== 'number' || Number.isNaN(treeColor)) {
+        treeColor = parseInt(String(color).replace(/^#/, ''), 16) || 0x3ecf8e;
+      }
+      DATA_META[detail.id] = {
+        nodes: countNested(root),
+        depth: maxDepthOf(root)
+      };
+      return {
+        id: detail.id,
+        name: detail.title,
+        grade: detail.subject || '',
+        color,
+        treeColor,
+        meta,
+        trees: [{
+          id: meta.treeId || `${detail.id}-main`,
+          title: meta.treeTitle || detail.title,
+          root
+        }]
+      };
+    }
 
     function normalizeGroupsOf(n) {
       if (n.childGroups && n.childGroups.length) {
@@ -804,7 +998,14 @@
 
     // UI: course list → 直接进入该课唯一知识树
     const listEl = document.getElementById('course-list');
-    let currentCourseId = COURSES[0].id;
+    const memberSelect = document.getElementById('member-select');
+    let currentCourseId = '';
+
+    function renderMemberSelect() {
+      memberSelect.innerHTML = members.map((m) =>
+        `<option value="${m.id}"${m.id === currentMemberId ? ' selected' : ''}>${m.name}（${m.role === 'parent' ? '家长' : '学生'}）</option>`
+      ).join('');
+    }
 
     function renderCourseList() {
       listEl.innerHTML = '';
@@ -813,26 +1014,179 @@
         btn.className = 'course' + (c.id === currentCourseId ? ' on' : '');
         btn.type = 'button';
         const meta = DATA_META[c.id] || {};
-        btn.innerHTML = `<span class="dot" style="background:${c.color}"></span>
-          <span class="meta"><div class="name">${c.name}</div><div class="sub">${c.grade} · ${meta.nodes || '?'} 点 · ${meta.depth || '?'} 层</div></span>`;
-        btn.addEventListener('click', () => selectCourse(c.id));
+        const nodes = meta.nodes != null ? meta.nodes : (c.nodeCount != null ? c.nodeCount : '?');
+        const depth = meta.depth != null ? meta.depth : '?';
+        btn.innerHTML = `<span class="dot" style="background:${c.color || '#3ecf8e'}"></span>
+          <span class="meta"><div class="name">${c.name}</div><div class="sub">${c.grade || ''} · ${nodes} 点 · ${depth} 层</div></span>`;
+        btn.addEventListener('click', () => { selectCourse(c.id); });
         listEl.appendChild(btn);
       });
+      const grades = [...new Set(COURSES.map((c) => c.grade).filter(Boolean))];
+      document.getElementById('course-grade-label').textContent =
+        grades.length ? grades.join(' · ') + ' · 库内课程' : '库内课程';
     }
 
-    function selectCourse(id) {
+    async function ensureCourseLoaded(id) {
+      let course = COURSES.find((c) => c.id === id);
+      if (!course) return null;
+      if (course.trees && course.trees[0] && course.trees[0].root) return course;
+      const detail = await getCourse(id);
+      const adapted = adaptCourseDetail(detail);
+      const idx = COURSES.findIndex((c) => c.id === id);
+      if (idx >= 0) COURSES[idx] = { ...COURSES[idx], ...adapted };
+      else COURSES.push(adapted);
+      return COURSES.find((c) => c.id === id);
+    }
+
+    async function loadCourseProgress() {
+      progressByNode = {};
+      if (!currentMemberId || !currentCourseId) return;
+      try {
+        const rows = await listProgress(currentMemberId, currentCourseId);
+        (rows || []).forEach((p) => { progressByNode[p.node_id] = p; });
+      } catch (err) {
+        console.warn('load progress failed', err);
+      }
+    }
+
+    function syncProgressUI() {
+      const box = document.getElementById('progress-box');
+      if (!selectedNodeId || !currentMemberId) {
+        box.hidden = true;
+        return;
+      }
+      box.hidden = false;
+      const p = progressByNode[selectedNodeId] || { status: 'unset', mastery: 0 };
+      const status = p.status || 'unset';
+      document.getElementById('btn-status-learning').classList.toggle('on', status === 'learning');
+      document.getElementById('btn-status-done').classList.toggle('on', status === 'done');
+      const mastery = typeof p.mastery === 'number' ? p.mastery : 0;
+      const range = document.getElementById('mastery-range');
+      const val = document.getElementById('mastery-val');
+      if (!progressBusy) {
+        range.value = String(mastery);
+        val.textContent = String(mastery);
+      }
+    }
+
+    async function saveProgress(patch) {
+      if (!currentMemberId || !currentCourseId || !selectedNodeId) return;
+      progressBusy = true;
+      try {
+        const row = await putProgress(currentMemberId, selectedNodeId, {
+          course_id: currentCourseId,
+          ...patch
+        });
+        progressByNode[selectedNodeId] = row;
+        syncProgressUI();
+      } catch (err) {
+        alert('保存进度失败：' + (err.message || err));
+      } finally {
+        progressBusy = false;
+        syncProgressUI();
+      }
+    }
+
+    async function selectCourse(id, opts = {}) {
+      const course = await ensureCourseLoaded(id);
+      if (!course) return;
       currentCourseId = id;
       [...listEl.children].forEach((el, i) => {
-        el.classList.toggle('on', COURSES[i].id === id);
+        el.classList.toggle('on', COURSES[i] && COURSES[i].id === id);
       });
-      const course = COURSES.find(c => c.id === id);
       const tree = course.trees[0];
       document.getElementById('hud-title').textContent = course.name;
       if (typeof closeSheet === 'function') closeSheet();
+      await loadCourseProgress();
       rebuildTree(course, tree);
+      renderCourseList();
+      if (opts.focusNodeId) {
+        setFocus(opts.focusNodeId);
+      } else {
+        selectedNodeId = tree.root?.id || null;
+        syncProgressUI();
+      }
     }
 
-    renderCourseList();
+    async function manageMembers() {
+      const action = prompt('成员管理：输入 add（新增）/ rename（改名）/ delete（删除）', 'add');
+      if (!action) return;
+      const op = action.trim().toLowerCase();
+      try {
+        if (op === 'add') {
+          const name = prompt('新成员名称');
+          if (!name || !name.trim()) return;
+          const roleRaw = prompt('角色：parent 或 student', 'student');
+          const role = roleRaw === 'parent' ? 'parent' : 'student';
+          const m = await createMember({ name: name.trim(), role });
+          members = await listMembers();
+          currentMemberId = m.id;
+          localStorage.setItem('currentMemberId', currentMemberId);
+        } else if (op === 'rename') {
+          if (!currentMemberId) return;
+          const cur = members.find((m) => m.id === currentMemberId);
+          const name = prompt('新名称', cur?.name || '');
+          if (!name || !name.trim()) return;
+          await updateMember(currentMemberId, { name: name.trim() });
+          members = await listMembers();
+        } else if (op === 'delete') {
+          if (!currentMemberId) return;
+          const cur = members.find((m) => m.id === currentMemberId);
+          if (!confirm(`确认删除成员「${cur?.name || currentMemberId}」及其进度？`)) return;
+          await deleteMember(currentMemberId);
+          members = await listMembers();
+          currentMemberId = members[0]?.id || '';
+          if (currentMemberId) localStorage.setItem('currentMemberId', currentMemberId);
+          else localStorage.removeItem('currentMemberId');
+        } else {
+          alert('未知操作，请输入 add / rename / delete');
+          return;
+        }
+        renderMemberSelect();
+        await loadCourseProgress();
+        syncProgressUI();
+      } catch (err) {
+        alert('成员操作失败：' + (err.message || err));
+      }
+    }
+
+    async function continueLearning() {
+      if (!currentMemberId) {
+        alert('请先选择学习者');
+        return;
+      }
+      try {
+        const target = await getContinue(currentMemberId);
+        if (!target) {
+          alert('暂无最近学习记录');
+          return;
+        }
+        await selectCourse(target.course_id, { focusNodeId: target.node_id });
+      } catch (err) {
+        alert('继续学失败：' + (err.message || err));
+      }
+    }
+
+    memberSelect.addEventListener('change', async () => {
+      currentMemberId = memberSelect.value;
+      localStorage.setItem('currentMemberId', currentMemberId);
+      await loadCourseProgress();
+      syncProgressUI();
+    });
+    document.getElementById('btn-member-manage').addEventListener('click', () => { manageMembers(); });
+    document.getElementById('btn-continue').addEventListener('click', () => { continueLearning(); });
+    document.getElementById('btn-status-learning').addEventListener('click', () => {
+      saveProgress({ status: 'learning' });
+    });
+    document.getElementById('btn-status-done').addEventListener('click', () => {
+      saveProgress({ status: 'done' });
+    });
+    document.getElementById('mastery-range').addEventListener('input', (e) => {
+      document.getElementById('mastery-val').textContent = e.target.value;
+    });
+    document.getElementById('mastery-range').addEventListener('change', (e) => {
+      saveProgress({ mastery: Number(e.target.value) });
+    });
 
     // —— 源码实图 ——
     const srcOverlay = document.getElementById('src-overlay');
@@ -849,11 +1203,17 @@
     }
 
     function currentCourse() {
-      return COURSES.find((c) => c.id === currentCourseId) || COURSES[0];
+      return COURSES.find((c) => c.id === currentCourseId) || COURSES[0] || null;
     }
 
     function loadSourceText() {
       const course = currentCourse();
+      if (!course?.trees?.[0]) {
+        srcView.textContent = '';
+        srcEdit.value = '';
+        setSrcStatus('课程尚未加载', 'err');
+        return;
+      }
       const text = serializeCourse(course);
       document.getElementById('src-title').textContent = `源码实图 · ${course.name}`;
       srcView.textContent = text;
@@ -890,9 +1250,13 @@
       }
     }
 
-    function applySource() {
+    async function applySource() {
       try {
         const course = currentCourse();
+        if (!course?.trees?.[0]) {
+          setSrcStatus('课程尚未加载完成', 'err');
+          return;
+        }
         const parsed = parseCoursesText(srcEdit.value, [course]);
         applyParsedToCourses([course], DATA_META, parsed);
         const text = serializeCourse(course);
@@ -900,7 +1264,7 @@
         srcEdit.value = text;
         document.getElementById('src-title').textContent = `源码实图 · ${course.name}`;
         renderCourseList();
-        selectCourse(currentCourseId);
+        await selectCourse(currentCourseId);
         setSrcStatus(`已应用到「${course.name}」知识树，视图已刷新。`, 'ok');
       } catch (err) {
         setSrcStatus(err.message || String(err), 'err');
@@ -1671,6 +2035,8 @@
 
     function showNode(mesh) {
       const d = mesh.userData;
+      selectedNodeId = d.id;
+      syncProgressUI();
       const focusing = focusId === d.id;
       document.getElementById('node-title').textContent = (focusing ? '◎ ' : '') + d.title;
       let pathExtra = '';
@@ -1826,9 +2192,43 @@
       requestAnimationFrame(frame);
     }
 
-    selectCourse(COURSES[0].id);
-    setViewMode(viewMode);
-    frame();
+    async function boot() {
+      try {
+        members = await listMembers();
+        if (!currentMemberId || !members.some((m) => m.id === currentMemberId)) {
+          currentMemberId = members[0]?.id || '';
+        }
+        if (currentMemberId) localStorage.setItem('currentMemberId', currentMemberId);
+        else localStorage.removeItem('currentMemberId');
+        renderMemberSelect();
+
+        const summaries = await listCourses();
+        COURSES = (summaries || []).map((s) => ({
+          id: s.id,
+          name: s.title,
+          grade: s.subject || '',
+          color: '#3ecf8e',
+          treeColor: 0x3ecf8e,
+          nodeCount: s.node_count,
+          trees: null
+        }));
+        renderCourseList();
+        if (COURSES.length) await selectCourse(COURSES[0].id);
+        else {
+          document.getElementById('hud-title').textContent = '暂无课程';
+          document.getElementById('hud-desc').textContent = '库内没有课程，请先种子数据或导入。';
+        }
+      } catch (err) {
+        console.error(err);
+        document.getElementById('course-grade-label').textContent = 'API 加载失败';
+        document.getElementById('hud-title').textContent = '加载失败';
+        document.getElementById('hud-desc').textContent = err.message || String(err);
+      }
+      setViewMode(viewMode);
+      frame();
+    }
+
+    boot();
   </script>
 </body>
 </html>
