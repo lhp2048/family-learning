@@ -38,5 +38,5 @@ if not exist "%ROOT%\data" mkdir "%ROOT%\data"
 if not exist "%ROOT%\logs" mkdir "%ROOT%\logs"
 
 echo.
-echo Done. Service: service.bat install
+echo Done. Dev: scripts\dev.bat  Service: service.bat install
 exit /b 0
