@@ -24,4 +24,4 @@ fi
 learning_setup_venv "${PROJECT_ROOT}" || exit 1
 
 echo ""
-echo "完成。开发: uvicorn  服务: ./service.sh install"
+echo "完成。开发: ./scripts/dev.sh  服务: ./service.sh install"

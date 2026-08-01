@@ -7,7 +7,7 @@
 - `app/` — FastAPI 服务（挂载 `web/` 静态资源）
 - `web/` — 前端原型（HTML / JS / 测试）
 - `deploy/` — 服务脚本实现（对齐 family-mediacenter）
-- `scripts/` — 构建与打包（`build_and_pack` → `dist_out/`）
+- `scripts/` — 开发运维与打包（`dev` / `setup_venv` / `build_and_pack`）
 - `config.yaml` — host / port（默认 `18028`）
 
 ## 环境
@@ -48,6 +48,18 @@ curl -sf http://127.0.0.1:18028/health
 
 Windows / Linux 使用 `service.bat` 或 `./deploy/service.sh`（与 mediacenter 相同动作集）。
 
+## 本地开发（热重载）
+
+与 family-mediacenter 相同方案（无 yt-dlp / spider）：
+
+```bash
+./scripts/setup_venv.sh           # 首次初始化 .venv（可选，dev 会自动调用）
+./scripts/dev.sh                  # 热重载，默认 http://127.0.0.1:18028/
+# Windows: scripts\setup_venv.bat / scripts\dev.bat
+```
+
+环境变量（可选）：`LEARNING_DEV_HOST`、`LEARNING_DEV_PORT`、`LEARNING_DEV_RELOAD=0` 关闭重载。
+
 ## 构建与打包
 
 ```bash
@@ -55,6 +67,18 @@ Windows / Linux 使用 `service.bat` 或 `./deploy/service.sh`（与 mediacenter
 ```
 
 产物含 `app/`、`web/`、`service.sh|bat`、平台 install/start 脚本；解压后按 `INSTALL.txt` 或 `./service.sh install` 部署。
+
+### scripts 一览（对齐 mediacenter 通用运维）
+
+| 脚本 | 说明 |
+| --- | --- |
+| `dev.sh` / `dev.bat` | 本地开发 + 热重载 |
+| `run_dev.py` | dev 入口（uvicorn reload） |
+| `setup_venv.sh` / `.bat` | 创建/修复 `.venv` |
+| `build*.sh` / `pack*.sh` / `build_and_pack*` | 组装 dist 并打 zip |
+| `validate_manifest.py` 等 | 打包辅助（与 MC 同套） |
+
+未同步 mediacenter **产品专有**脚本：spider / TVBox / skill / WorkBuddy。
 
 ## 测试（可选，需 Node）
 
