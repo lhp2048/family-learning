@@ -19,6 +19,12 @@ cp -R "${ROOT}/app" "${DIST}/app"
 cp -R "${ROOT}/web" "${DIST}/web"
 find "${DIST}" -type d -name __pycache__ -exec rm -rf {} + 2>/dev/null || true
 
+SEED_JSON="${DIST}/app/seed/courses.json"
+if [[ ! -f "${SEED_JSON}" ]]; then
+  echo "ERROR: dist 缺少 seed 数据: ${SEED_JSON}" >&2
+  exit 1
+fi
+
 cp "${ROOT}/config.yaml" "${DIST}/config.yaml"
 cp "${ROOT}/pyproject.toml" "${DIST}/pyproject.toml"
 cp "${ROOT}/family-product.json" "${DIST}/family-product.json"

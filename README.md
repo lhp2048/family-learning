@@ -4,11 +4,13 @@
 
 ## 目录
 
-- `app/` — FastAPI 服务（挂载 `web/` 静态资源）
+- `app/` — FastAPI 服务（挂载 `web/` 静态资源；`app/seed/` 为首次启动种子数据）
+- `data/` — SQLite 数据库（`family_learning.db`，可通过 `FAMILY_LEARNING_DATA_DIR` 覆盖）
 - `web/` — 前端原型（HTML / JS / 测试）
 - `deploy/` — 服务脚本实现（对齐 family-mediacenter）
 - `scripts/` — 开发运维与打包（`dev` / `setup_venv` / `build_and_pack`）
 - `config.yaml` — host / port（默认 `18028`）
+- `tests/` — Python API 集成测试（pytest）
 
 ## 环境
 
@@ -29,6 +31,30 @@
 ```
 
 默认监听 `http://127.0.0.1:18028/`（可在 `config.yaml` 修改端口）。
+
+## 数据与种子
+
+- 数据库路径：`data/family_learning.db`（相对项目根；打包部署后位于解压目录的 `data/`）
+- 环境变量 `FAMILY_LEARNING_DATA_DIR` 可指定自定义数据目录
+- 首次启动（lifespan）自动建表；若 `courses` / `members` 表为空则导入种子：
+  - 课程：`app/seed/courses.json`（含 history 等示例课程与节点树）
+  - 成员：默认创建「家长」（parent）、「学生」（student）
+- 种子仅写入空库，不会覆盖已有数据
+
+## REST API（`/api/v1`）
+
+| 资源 | 方法 | 路径 | 说明 |
+| --- | --- | --- | --- |
+| Members | GET | `/members` | 列出成员 |
+| | POST | `/members` | 创建 `{ name, role: parent\|student, avatar? }` |
+| | PATCH | `/members/{id}` | 更新 |
+| | DELETE | `/members/{id}` | 删除（级联进度） |
+| Courses | GET | `/courses` | 课程摘要（含 node_count） |
+| | GET | `/courses/{id}` | 课程详情 + 扁平 nodes（`parent_id`、`child_groups`） |
+| | POST/PUT/DELETE | `/courses` … | CRUD（更新 nodes 会重置该课进度） |
+| Progress | GET | `/members/{id}/progress?course_id=` | 某成员进度列表 |
+| | PUT | `/members/{id}/progress/{node_id}` | 写入 `{ course_id, status?, mastery? }` |
+| Continue | GET | `/members/{id}/continue` | 最近学习节点（404 表示无记录） |
 
 健康检查：
 
@@ -66,7 +92,15 @@ Windows / Linux 使用 `service.bat` 或 `./deploy/service.sh`（与 mediacenter
 ./scripts/build_and_pack.sh       # 组装 dist/ 并输出 zip 到 dist_out/
 ```
 
-产物含 `app/`、`web/`、`service.sh|bat`、平台 install/start 脚本；解压后按 `INSTALL.txt` 或 `./service.sh install` 部署。
+产物含 `app/`（含 `app/seed/courses.json`）、`web/`、`data/` 空目录、`service.sh|bat`、平台 install/start 脚本；解压后按 `INSTALL.txt` 或 `./service.sh install` 部署。首次启动会在 `data/` 生成 SQLite 并导入种子。
+
+## 前端（`web/index.html`）
+
+- **学习者切换**：顶栏下拉选择当前成员，`localStorage.currentMemberId` 持久化
+- **成员管理**：「管理」按钮可增删改成员（prompt 交互）
+- **节点进度**：选中节点后显示状态（学习中 / 已完成）与掌握度滑条，写入 Progress API
+- **继续学**：按 `last_studied_at` 跳转到上次学习的课程与节点
+- 课程树由 API 扁平 nodes 重建嵌套视图（`parent_id` + `child_groups`）
 
 ### scripts 一览（对齐 mediacenter 通用运维）
 
@@ -80,7 +114,15 @@ Windows / Linux 使用 `service.bat` 或 `./deploy/service.sh`（与 mediacenter
 
 未同步 mediacenter **产品专有**脚本：spider / TVBox / skill / WorkBuddy。
 
-## 测试（可选，需 Node）
+## 测试
+
+Python API（推荐，需 `.venv`）：
+
+```bash
+.venv/bin/pytest tests/ -q
+```
+
+前端布局（可选，需 Node）：
 
 ```bash
 node --test web/storyline-layout.test.js

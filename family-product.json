@@ -3,7 +3,7 @@
   "id": "family_learning",
   "title": "Family Learning",
   "subtitle": "家庭学习知识树（思维导图 / 知识脉络 / 知识树）",
-  "version": "26.801.1231",
+  "version": "26.801.1311",
   "port": 18028,
   "defaultInstallDir": "~/family_learning",
   "zipNameHint": "family_learning.zip",
@@ -11,6 +11,7 @@
   "monorepoPath": "family-learning",
   "validateFiles": [
     "app/main.py",
+    "app/seed/courses.json",
     "web/index.html",
     "config.yaml",
     "pyproject.toml",
