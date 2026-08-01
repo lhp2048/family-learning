@@ -77,7 +77,7 @@ Note: `h3j3` is parallel of `h2g` on the main axis → `colorIndex 0`. Mini-axis
 Run:
 
 ```bash
-cd .superpowers/brainstorm/learning-prototype && node --test storyline-layout.test.js
+node --test web/storyline-layout.test.js
 ```
 
 Expected: FAIL — `colorIndex` undefined / assertion errors.
@@ -120,7 +120,7 @@ Ensure `colorForAxis(mainAxisId)` runs **before or with** first main-axis `emitN
 Run:
 
 ```bash
-cd .superpowers/brainstorm/learning-prototype && node --test storyline-layout.test.js
+node --test web/storyline-layout.test.js
 ```
 
 Expected: all tests PASS (including the two new ones).
@@ -204,7 +204,7 @@ Branch and spine can share target-axis color (侧枝跟锚点同色系 → toId 
 
 - [ ] **Step 3: Manual smoke check**
 
-Run local preview (existing `service.sh` / static server). Open 知识脉络，确认：
+Run local preview (`./service.sh start`，默认 `http://127.0.0.1:18028/`). Open 知识脉络，确认：
 
 1. 主轴青绿（色系 0）
 2. 展开一节小主轴 → 蓝绿（色系 1）
@@ -214,7 +214,7 @@ Run local preview (existing `service.sh` / static server). Open 知识脉络，�
 - [ ] **Step 4: Re-run layout tests (regression)**
 
 ```bash
-cd .superpowers/brainstorm/learning-prototype && node --test storyline-layout.test.js
+node --test web/storyline-layout.test.js
 ```
 
 Expected: PASS
@@ -287,7 +287,7 @@ const flat2 = structuredClone(flat);
 - [ ] **Step 2: Run test — expect PASS with Task 1 implementation**
 
 ```bash
-cd .superpowers/brainstorm/learning-prototype && node --test storyline-layout.test.js
+node --test web/storyline-layout.test.js
 ```
 
 If FAIL (axis order differs), fix only assignment order — first `assignMiniAxis` call order defines index.

@@ -109,5 +109,5 @@ COURSES → flattenTree → flat
 ## 参考示意
 
 静态对照页（布局选型）：  
-`family-learning/fishbone-layout-options.html`  
-预览：`http://127.0.0.1:62597/fishbone-layout-options.html`
+`web/fishbone-layout-options.html`  
+预览：`http://127.0.0.1:18028/fishbone-layout-options.html`（`./service.sh start` 后）

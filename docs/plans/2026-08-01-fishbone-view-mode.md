@@ -83,7 +83,7 @@ test('null focusId uses course root', () => {
 
 - [x] **Step 2: Run tests — expect FAIL**
 
-Run: `cd .superpowers/brainstorm/learning-prototype && node --test fishbone-view.test.js`  
+Run: `node --test web/fishbone-view.test.js`  
 Expected: FAIL (module missing or export missing)
 
 - [x] **Step 3: Implement `layoutFishbone`**
@@ -216,7 +216,7 @@ Call `refreshFishboneIfNeeded()` at end of:
 
 - [x] **Step 5: Manual check**
 
-Open `http://127.0.0.1:62597/index.html` → 历史 → 鱼骨 → 应见课程根鱼骨；聚焦到秦的统一（可先 3D 点进再切鱼骨，或鱼骨逐级点）→ 脊/刺符合验收。
+Open `http://127.0.0.1:18028/index.html`（`./service.sh start` 后）→ 历史 → 鱼骨 → 应见课程根鱼骨；聚焦到秦的统一（可先 3D 点进再切鱼骨，或鱼骨逐级点）→ 脊/刺符合验收。
 
 - [ ] **Step 6: Commit** — N/A
 

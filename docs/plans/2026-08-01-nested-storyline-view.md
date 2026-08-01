@@ -147,7 +147,7 @@ test('missing childId is skipped without throwing', () => {
 
 - [ ] **Step 2: Run tests — expect FAIL**
 
-Run: `cd .superpowers/brainstorm/learning-prototype && node --test storyline-layout.test.js`  
+Run: `node --test web/storyline-layout.test.js`  
 Expected: FAIL (module missing or export missing)
 
 - [ ] **Step 3: Implement `groupsOf` + `layoutStoryline` (main axis only)**
@@ -369,7 +369,7 @@ export function mountStoryline(hostEl, opts = {}) {
 
 Until `index.html` is wired, verify module loads:
 
-Run: `cd .superpowers/brainstorm/learning-prototype && node -e "import('./storyline-view.js').then(m => console.log(typeof m.mountStoryline))"`  
+Run: `node -e "import('./web/storyline-view.js').then(m => console.log(typeof m.mountStoryline))"`  
 Expected: `function`
 
 - [ ] **Step 3: Commit** — N/A
@@ -509,7 +509,7 @@ Mode button listeners: existing code that binds `.btns button.mode` via `data-mo
 
 - [ ] **Step 4: Manual verification**
 
-Run prototype server (existing `service.sh` or static server on learning-prototype).  
+Run prototype server (`./service.sh start`，默认 `http://127.0.0.1:18028/`).  
 Open `index.html` → click **故事线**:
 
 1. See main axis for current course (e.g. 中国史 → 史前 → …)
@@ -530,7 +530,7 @@ Open `index.html` → click **故事线**:
 
 - [ ] **Step 1: Run all layout tests**
 
-Run: `cd .superpowers/brainstorm/learning-prototype && node --test storyline-layout.test.js`  
+Run: `node --test web/storyline-layout.test.js`  
 Expected: PASS
 
 - [ ] **Step 2: Spec checklist**

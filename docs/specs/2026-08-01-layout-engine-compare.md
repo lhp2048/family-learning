@@ -1,8 +1,8 @@
 # 知识树布局引擎对照结论
 
 日期：2026-08-01  
-对照页：`family-learning/layout-compare.html`  
-预览：`http://127.0.0.1:62597/layout-compare.html`（需能访问 esm.sh CDN）
+对照页：`web/layout-compare.html`  
+预览：`http://127.0.0.1:18028/layout-compare.html`（`./service.sh start` 后；需能访问 esm.sh CDN）
 
 ## 候选
 
