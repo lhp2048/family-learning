@@ -34,8 +34,6 @@ if errorlevel 1 (
 
 if not exist "%APP_ROOT%\logs" mkdir "%APP_ROOT%\logs"
 if not exist "%APP_ROOT%\data" mkdir "%APP_ROOT%\data"
-if not exist "%APP_ROOT%\downloads" mkdir "%APP_ROOT%\downloads"
-if not exist "%APP_ROOT%\downloads\multimedia" mkdir "%APP_ROOT%\downloads\multimedia"
 
 echo Done: %APP_ROOT%\.venv
 exit /b 0

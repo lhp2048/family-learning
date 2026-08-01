@@ -4,7 +4,7 @@ rem Windows: setup venv + register logon scheduled task
 
 call "%~dp0resolve_app_root.bat"
 if errorlevel 1 exit /b 1
-set "TASK_NAME=FamilyMediaCenter"
+set "TASK_NAME=FamilyLearning"
 if exist "%APP_ROOT%\scripts\run_service.bat" (
   set "START_SCRIPT=%APP_ROOT%\scripts\run_service.bat"
 ) else (
