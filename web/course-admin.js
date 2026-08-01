@@ -407,11 +407,18 @@ export function mountCourseAdmin({
     try {
       const root2 = prefixNodeIds(wizard.parsed.root, courseId + ':');
       const nodes = treeToApiNodes(root2);
+      const resources = {};
+      function collectRes(n) {
+        if (n.resources?.length) resources[n.id] = n.resources;
+        (n.children || []).forEach(collectRes);
+      }
+      collectRes(root2);
       const created = await api.createCourse({
         id: courseId,
         title,
         subject: subject || null,
         source_text: wizard.text,
+        meta: { resources },
         nodes
       });
       closeWizard();
