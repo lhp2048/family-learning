@@ -204,7 +204,7 @@ export function mountCourseAdmin({
     }
     busy = true;
     try {
-      selectedDetail = await api.updateCourse(selectedDetail.id, { title, subject: subject || null });
+      selectedDetail = await api.updateCourse(selectedDetail.id, { title, subject });
       await onCoursesChanged();
       await refreshSummaries();
       alert('已保存');
@@ -273,7 +273,10 @@ export function mountCourseAdmin({
       });
       await onCoursesChanged();
       await refreshSummaries();
-      if (created?.id) await selectCourse(created.id);
+      if (created?.id) {
+        busy = false;
+        await selectCourse(created.id);
+      }
     } catch (err) {
       alert('新建失败：' + (err.message || err));
     } finally {
@@ -415,6 +418,7 @@ export function mountCourseAdmin({
       await onCoursesChanged();
       await refreshSummaries();
       if (created?.id) {
+        busy = false;
         await selectCourse(created.id);
         if (openAfter) await onOpenLearning(created.id);
       }
