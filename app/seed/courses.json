@@ -1,0 +1,4426 @@
+{
+  "courses": [
+    {
+      "id": "history",
+      "title": "历史",
+      "subject": "初中",
+      "meta": {
+        "color": "#e2a05a",
+        "treeColor": 14852186,
+        "treeId": "history-main",
+        "treeTitle": "中国古代史总树"
+      },
+      "nodes": [
+        {
+          "id": "h0",
+          "parent_id": null,
+          "title": "中国古代史",
+          "description": "从史前到统一帝国的主脉络。",
+          "sort_order": 0,
+          "child_groups": [
+            {
+              "relation": "sequence",
+              "childIds": [
+                "h1a",
+                "h1b",
+                "h1c"
+              ]
+            }
+          ],
+          "resources": [
+            {
+              "type": "note",
+              "title": "后续单元预告",
+              "meta": "三国至清将继续挂接"
+            }
+          ]
+        },
+        {
+          "id": "h1a",
+          "parent_id": "h0",
+          "title": "史前时期",
+          "description": "远古居民与文明起源。",
+          "sort_order": 0,
+          "child_groups": [
+            {
+              "relation": "sequence",
+              "childIds": [
+                "h2a",
+                "h2b"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "h2a",
+          "parent_id": "h1a",
+          "title": "旧石器时代",
+          "description": "打制石器为主。",
+          "sort_order": 0,
+          "child_groups": [
+            {
+              "relation": "sequence",
+              "childIds": [
+                "h3a",
+                "h3b"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "h3a",
+          "parent_id": "h2a",
+          "title": "早期直立人",
+          "description": "东亚地区代表遗存。",
+          "sort_order": 0,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "h4a1",
+                "h4a2",
+                "h4a3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "h4a1",
+          "parent_id": "h3a",
+          "title": "元谋人",
+          "description": "早期直立人代表（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "h4a2",
+          "parent_id": "h3a",
+          "title": "北京人",
+          "description": "周口店遗址核心。",
+          "sort_order": 1,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "h5a1",
+                "h5a2",
+                "h5a3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "h5a1",
+          "parent_id": "h4a2",
+          "title": "遗址与发掘",
+          "description": "发现过程与意义（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "h5a2",
+          "parent_id": "h4a2",
+          "title": "生产与生活",
+          "description": "工具、用火与群体生活。",
+          "sort_order": 1,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "h6a1",
+                "h6a2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "h6a1",
+          "parent_id": "h5a2",
+          "title": "石器工具",
+          "description": "砍砸器与刮削器（叶子）。",
+          "sort_order": 0,
+          "child_groups": [],
+          "resources": [
+            {
+              "type": "video",
+              "title": "北京人工具演示",
+              "meta": "视频 · 6 分钟"
+            },
+            {
+              "type": "quiz",
+              "title": "工具辨认小测",
+              "meta": "测验 · 5 题"
+            }
+          ]
+        },
+        {
+          "id": "h6a2",
+          "parent_id": "h5a2",
+          "title": "人工取火",
+          "description": "用火证据与意义（叶子）。",
+          "sort_order": 1,
+          "child_groups": []
+        },
+        {
+          "id": "h5a3",
+          "parent_id": "h4a2",
+          "title": "体质特征",
+          "description": "头骨与四肢特点（叶子）。",
+          "sort_order": 2,
+          "child_groups": []
+        },
+        {
+          "id": "h4a3",
+          "parent_id": "h3a",
+          "title": "蓝田人",
+          "description": "另一处早期直立人（叶子）。",
+          "sort_order": 2,
+          "child_groups": []
+        },
+        {
+          "id": "h3b",
+          "parent_id": "h2a",
+          "title": "晚期智人",
+          "description": "现代人祖先阶段。",
+          "sort_order": 1,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "h4b1",
+                "h4b2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "h4b1",
+          "parent_id": "h3b",
+          "title": "山顶洞人",
+          "description": "装饰品与埋葬习俗。",
+          "sort_order": 0,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "h5b1",
+                "h5b2",
+                "h5b3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "h5b1",
+          "parent_id": "h4b1",
+          "title": "骨针与装饰",
+          "description": "工艺能力（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "h5b2",
+          "parent_id": "h4b1",
+          "title": "氏族生活",
+          "description": "社会组织线索（叶子）。",
+          "sort_order": 1,
+          "child_groups": []
+        },
+        {
+          "id": "h5b3",
+          "parent_id": "h4b1",
+          "title": "文化意义",
+          "description": "走向文明的前夜。",
+          "sort_order": 2,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "h6b1",
+                "h6b2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "h6b1",
+          "parent_id": "h5b3",
+          "title": "审美萌芽",
+          "description": "装饰与象征（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "h6b2",
+          "parent_id": "h5b3",
+          "title": "观念世界",
+          "description": "埋葬与信仰线索（叶子）。",
+          "sort_order": 1,
+          "child_groups": [],
+          "resources": [
+            {
+              "type": "ebook",
+              "title": "山顶洞人读本",
+              "meta": "电子书"
+            }
+          ]
+        },
+        {
+          "id": "h4b2",
+          "parent_id": "h3b",
+          "title": "其他晚期智人遗存",
+          "description": "对比阅读（叶子）。",
+          "sort_order": 1,
+          "child_groups": []
+        },
+        {
+          "id": "h2b",
+          "parent_id": "h1a",
+          "title": "新石器时代",
+          "description": "磨制石器与定居农业。",
+          "sort_order": 1,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "h3c",
+                "h3d"
+              ]
+            }
+          ],
+          "resources": [
+            {
+              "type": "note",
+              "title": "时代特征总览",
+              "meta": "新石器时代要点收束"
+            }
+          ]
+        },
+        {
+          "id": "h3c",
+          "parent_id": "h2b",
+          "title": "黄河流域",
+          "description": "旱作农业中心。",
+          "sort_order": 0,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "h4c1",
+                "h4c2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "h4c1",
+          "parent_id": "h3c",
+          "title": "半坡聚落",
+          "description": "仰韶文化代表。",
+          "sort_order": 0,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "h5c1",
+                "h5c2",
+                "h5c3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "h5c1",
+          "parent_id": "h4c1",
+          "title": "房屋布局",
+          "description": "半地穴式建筑（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "h5c2",
+          "parent_id": "h4c1",
+          "title": "彩陶艺术",
+          "description": "纹饰与功能。",
+          "sort_order": 1,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "h6c1",
+                "h6c2",
+                "h6c3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "h6c1",
+          "parent_id": "h5c2",
+          "title": "鱼纹与几何纹",
+          "description": "常见纹样（叶子）。",
+          "sort_order": 0,
+          "child_groups": [],
+          "resources": [
+            {
+              "type": "video",
+              "title": "半坡彩陶鉴赏",
+              "meta": "视频 · 8 分钟"
+            },
+            {
+              "type": "quiz",
+              "title": "纹饰辨认",
+              "meta": "测验 · 6 题"
+            }
+          ]
+        },
+        {
+          "id": "h6c2",
+          "parent_id": "h5c2",
+          "title": "陶器用途",
+          "description": "炊煮与贮藏（叶子）。",
+          "sort_order": 1,
+          "child_groups": []
+        },
+        {
+          "id": "h6c3",
+          "parent_id": "h5c2",
+          "title": "制作工艺",
+          "description": "选料与烧制。",
+          "sort_order": 2,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "h7c1",
+                "h7c2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "h7c1",
+          "parent_id": "h6c3",
+          "title": "陶土处理",
+          "description": " levigation（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "h7c2",
+          "parent_id": "h6c3",
+          "title": "窑温控制",
+          "description": "火候与成色（叶子）。",
+          "sort_order": 1,
+          "child_groups": []
+        },
+        {
+          "id": "h5c3",
+          "parent_id": "h4c1",
+          "title": "粟作农业",
+          "description": "北方主粮（叶子）。",
+          "sort_order": 2,
+          "child_groups": []
+        },
+        {
+          "id": "h4c2",
+          "parent_id": "h3c",
+          "title": "其他仰韶遗址",
+          "description": "对比拓展（叶子）。",
+          "sort_order": 1,
+          "child_groups": []
+        },
+        {
+          "id": "h3d",
+          "parent_id": "h2b",
+          "title": "长江流域",
+          "description": "稻作农业中心。",
+          "sort_order": 1,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "h4d1"
+              ]
+            }
+          ],
+          "resources": [
+            {
+              "type": "note",
+              "title": "良渚先行了解",
+              "meta": "后续单元入口说明"
+            }
+          ]
+        },
+        {
+          "id": "h4d1",
+          "parent_id": "h3d",
+          "title": "河姆渡",
+          "description": "干栏式建筑与水稻。",
+          "sort_order": 0,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "h5d1",
+                "h5d2",
+                "h5d3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "h5d1",
+          "parent_id": "h4d1",
+          "title": "干栏建筑",
+          "description": "防潮居住（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "h5d2",
+          "parent_id": "h4d1",
+          "title": "栽培稻",
+          "description": "稻作证据（叶子）。",
+          "sort_order": 1,
+          "child_groups": [],
+          "resources": [
+            {
+              "type": "ebook",
+              "title": "河姆渡农业",
+              "meta": "电子书"
+            },
+            {
+              "type": "quiz",
+              "title": "河姆渡知识测",
+              "meta": "测验 · 8 题"
+            }
+          ]
+        },
+        {
+          "id": "h5d3",
+          "parent_id": "h4d1",
+          "title": "手工业",
+          "description": "骨器与木器。",
+          "sort_order": 2,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "h6d1",
+                "h6d2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "h6d1",
+          "parent_id": "h5d3",
+          "title": "骨耜",
+          "description": "翻土工具（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "h6d2",
+          "parent_id": "h5d3",
+          "title": "木构件",
+          "description": "榫卯萌芽（叶子）。",
+          "sort_order": 1,
+          "child_groups": []
+        },
+        {
+          "id": "h1b",
+          "parent_id": "h0",
+          "title": "夏商周",
+          "description": "早期国家与青铜文明。",
+          "sort_order": 1,
+          "child_groups": [
+            {
+              "relation": "sequence",
+              "childIds": [
+                "h2c",
+                "h2d",
+                "h2e"
+              ]
+            }
+          ],
+          "resources": [
+            {
+              "type": "note",
+              "title": "本单元小结",
+              "meta": "夏商周阶段特征"
+            }
+          ]
+        },
+        {
+          "id": "h2c",
+          "parent_id": "h1b",
+          "title": "夏朝",
+          "description": "早期国家形态。",
+          "sort_order": 0,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "h3f1",
+                "h3f2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "h3f1",
+          "parent_id": "h2c",
+          "title": "王位世袭",
+          "description": "家天下（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "h3f2",
+          "parent_id": "h2c",
+          "title": "都城与治理",
+          "description": "中心聚落。",
+          "sort_order": 1,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "h4e1",
+                "h4e2",
+                "h4e3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "h4e1",
+          "parent_id": "h3f2",
+          "title": "二里头线索",
+          "description": "考古与文献（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "h4e2",
+          "parent_id": "h3f2",
+          "title": "公共工程",
+          "description": "治水传说（叶子）。",
+          "sort_order": 1,
+          "child_groups": []
+        },
+        {
+          "id": "h4e3",
+          "parent_id": "h3f2",
+          "title": "社会分层",
+          "description": "贵族与平民。",
+          "sort_order": 2,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "h5e1",
+                "h5e2",
+                "h5e3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "h5e1",
+          "parent_id": "h4e3",
+          "title": "礼器象征",
+          "description": "权力物化（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "h5e2",
+          "parent_id": "h4e3",
+          "title": "农耕基础",
+          "description": "剩余产品（叶子）。",
+          "sort_order": 1,
+          "child_groups": []
+        },
+        {
+          "id": "h5e3",
+          "parent_id": "h4e3",
+          "title": "争议与证据",
+          "description": "夏史研究方法。",
+          "sort_order": 2,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "h6e1",
+                "h6e2",
+                "h6e3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "h6e1",
+          "parent_id": "h5e3",
+          "title": "文献路径",
+          "description": "传世记载（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "h6e2",
+          "parent_id": "h5e3",
+          "title": "考古路径",
+          "description": "地层与器物（叶子）。",
+          "sort_order": 1,
+          "child_groups": []
+        },
+        {
+          "id": "h6e3",
+          "parent_id": "h5e3",
+          "title": "二重证据",
+          "description": "互证思路（叶子）。",
+          "sort_order": 2,
+          "child_groups": [],
+          "resources": [
+            {
+              "type": "video",
+              "title": "夏文化讨论",
+              "meta": "视频 · 14 分钟"
+            }
+          ]
+        },
+        {
+          "id": "h2d",
+          "parent_id": "h1b",
+          "title": "商朝",
+          "description": "甲骨文与青铜器。",
+          "sort_order": 1,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "h3g1",
+                "h3g2",
+                "h3g3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "h3g1",
+          "parent_id": "h2d",
+          "title": "甲骨文",
+          "description": "目前所见较早成熟文字。",
+          "sort_order": 0,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "h4f1",
+                "h4f2",
+                "h4f3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "h4f1",
+          "parent_id": "h3g1",
+          "title": "占卜流程",
+          "description": "钻凿灼兆（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "h4f2",
+          "parent_id": "h3g1",
+          "title": "文字结构",
+          "description": "象形与形声。",
+          "sort_order": 1,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "h5f1",
+                "h5f2",
+                "h5f3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "h5f1",
+          "parent_id": "h4f2",
+          "title": "常见部首",
+          "description": "认识字形（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "h5f2",
+          "parent_id": "h4f2",
+          "title": "记事内容",
+          "description": "战争与祭祀（叶子）。",
+          "sort_order": 1,
+          "child_groups": [],
+          "resources": [
+            {
+              "type": "video",
+              "title": "甲骨文入门",
+              "meta": "视频 · 15 分钟"
+            },
+            {
+              "type": "ebook",
+              "title": "青铜器图鉴摘录",
+              "meta": "电子书"
+            },
+            {
+              "type": "quiz",
+              "title": "商朝知识检测",
+              "meta": "测验 · 12 题"
+            }
+          ]
+        },
+        {
+          "id": "h5f3",
+          "parent_id": "h4f2",
+          "title": "释读方法",
+          "description": "对照与破译。",
+          "sort_order": 2,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "h6f1",
+                "h6f2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "h6f1",
+          "parent_id": "h5f3",
+          "title": "合文现象",
+          "description": "阅读难点（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "h6f2",
+          "parent_id": "h5f3",
+          "title": "贞人集团",
+          "description": "占卜职官（叶子）。",
+          "sort_order": 1,
+          "child_groups": []
+        },
+        {
+          "id": "h4f3",
+          "parent_id": "h3g1",
+          "title": "史料价值",
+          "description": "第一手材料（叶子）。",
+          "sort_order": 2,
+          "child_groups": []
+        },
+        {
+          "id": "h3g2",
+          "parent_id": "h2d",
+          "title": "青铜文明",
+          "description": "礼器与兵器。",
+          "sort_order": 1,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "h4g1",
+                "h4g2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "h4g1",
+          "parent_id": "h3g2",
+          "title": "司母戊鼎",
+          "description": "重器象征（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "h4g2",
+          "parent_id": "h3g2",
+          "title": "铸造工艺",
+          "description": "泥范与合金。",
+          "sort_order": 1,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "h5g1",
+                "h5g2",
+                "h5g3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "h5g1",
+          "parent_id": "h4g2",
+          "title": "块范法",
+          "description": "分段铸造（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "h5g2",
+          "parent_id": "h4g2",
+          "title": "铜锡配比",
+          "description": "硬度与韧性（叶子）。",
+          "sort_order": 1,
+          "child_groups": []
+        },
+        {
+          "id": "h5g3",
+          "parent_id": "h4g2",
+          "title": "纹饰主题",
+          "description": "饕餮与云雷。",
+          "sort_order": 2,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "h6g1",
+                "h6g2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "h6g1",
+          "parent_id": "h5g3",
+          "title": "饕餮纹",
+          "description": "威严象征（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "h6g2",
+          "parent_id": "h5g3",
+          "title": "铭文功能",
+          "description": "族徽与记事（叶子）。",
+          "sort_order": 1,
+          "child_groups": []
+        },
+        {
+          "id": "h3g3",
+          "parent_id": "h2d",
+          "title": "商都迁移",
+          "description": "政治中心变动（叶子）。",
+          "sort_order": 2,
+          "child_groups": []
+        },
+        {
+          "id": "h2e",
+          "parent_id": "h1b",
+          "title": "西周",
+          "description": "分封与宗法。",
+          "sort_order": 2,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "h3h1",
+                "h3h2",
+                "h3h3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "h3h1",
+          "parent_id": "h2e",
+          "title": "分封制",
+          "description": "藩屏王室。",
+          "sort_order": 0,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "h4h1",
+                "h4h2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "h4h1",
+          "parent_id": "h3h1",
+          "title": "主要封国",
+          "description": "齐鲁燕晋（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "h4h2",
+          "parent_id": "h3h1",
+          "title": "权利与义务",
+          "description": "朝贡与护卫。",
+          "sort_order": 1,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "h5h1",
+                "h5h2",
+                "h5h3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "h5h1",
+          "parent_id": "h4h2",
+          "title": "授民授疆土",
+          "description": "封建内涵（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "h5h2",
+          "parent_id": "h4h2",
+          "title": "卿大夫层",
+          "description": "再分封（叶子）。",
+          "sort_order": 1,
+          "child_groups": []
+        },
+        {
+          "id": "h5h3",
+          "parent_id": "h4h2",
+          "title": "崩解前兆",
+          "description": "周夷王以降。",
+          "sort_order": 2,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "h6h1",
+                "h6h2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "h6h1",
+          "parent_id": "h5h3",
+          "title": "诸侯坐大",
+          "description": "尾大不掉（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "h6h2",
+          "parent_id": "h5h3",
+          "title": "王室衰微",
+          "description": "共主弱化（叶子）。",
+          "sort_order": 1,
+          "child_groups": []
+        },
+        {
+          "id": "h3h2",
+          "parent_id": "h2e",
+          "title": "宗法制",
+          "description": "血缘与政治。",
+          "sort_order": 1,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "h4i1",
+                "h4i2",
+                "h4i3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "h4i1",
+          "parent_id": "h3h2",
+          "title": "嫡长子继承",
+          "description": "大宗小宗（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "h4i2",
+          "parent_id": "h3h2",
+          "title": "昭穆制度",
+          "description": "宗庙秩序（叶子）。",
+          "sort_order": 1,
+          "child_groups": []
+        },
+        {
+          "id": "h4i3",
+          "parent_id": "h3h2",
+          "title": "家国同构",
+          "description": "伦理政治。",
+          "sort_order": 2,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "h5i1",
+                "h5i2",
+                "h5i3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "h5i1",
+          "parent_id": "h4i3",
+          "title": "家礼",
+          "description": "亲疏远近（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "h5i2",
+          "parent_id": "h4i3",
+          "title": "国礼",
+          "description": "朝聘会盟（叶子）。",
+          "sort_order": 1,
+          "child_groups": []
+        },
+        {
+          "id": "h5i3",
+          "parent_id": "h4i3",
+          "title": "对后世影响",
+          "description": "伦理秩序长影。",
+          "sort_order": 2,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "h6i1",
+                "h6i2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "h6i1",
+          "parent_id": "h5i3",
+          "title": "儒家吸收",
+          "description": "礼的思想化（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "h6i2",
+          "parent_id": "h5i3",
+          "title": "基层组织",
+          "description": "族居传统（叶子）。",
+          "sort_order": 1,
+          "child_groups": []
+        },
+        {
+          "id": "h3h3",
+          "parent_id": "h2e",
+          "title": "井田制概说",
+          "description": "土地与赋役线索（叶子）。",
+          "sort_order": 2,
+          "child_groups": []
+        },
+        {
+          "id": "h1c",
+          "parent_id": "h0",
+          "title": "秦汉",
+          "description": "统一多民族国家的建立与巩固。",
+          "sort_order": 2,
+          "child_groups": [
+            {
+              "relation": "sequence",
+              "childIds": [
+                "h2g",
+                "h2h"
+              ]
+            }
+          ],
+          "resources": [
+            {
+              "type": "note",
+              "title": "秦汉阶段特征",
+              "meta": "制度与疆域要点"
+            }
+          ]
+        },
+        {
+          "id": "h2g",
+          "parent_id": "h1c",
+          "title": "秦的统一",
+          "description": "中央集权确立。",
+          "sort_order": 0,
+          "child_groups": [
+            {
+              "relation": "sequence",
+              "childIds": [
+                "h3j1",
+                "h3j2"
+              ]
+            },
+            {
+              "relation": "parallel",
+              "childIds": [
+                "h3j3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "h3j1",
+          "parent_id": "h2g",
+          "title": "统一措施",
+          "description": "书同文车同轨。",
+          "sort_order": 0,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "h4j1",
+                "h4j2",
+                "h4j3",
+                "h4j4"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "h4j1",
+          "parent_id": "h3j1",
+          "title": "统一文字",
+          "description": "小篆推行（叶子）。",
+          "sort_order": 0,
+          "child_groups": [],
+          "resources": [
+            {
+              "type": "video",
+              "title": "秦统一六国动画",
+              "meta": "视频 · 18 分钟"
+            },
+            {
+              "type": "quiz",
+              "title": "郡县制小测",
+              "meta": "测验 · 6 题"
+            }
+          ]
+        },
+        {
+          "id": "h4j2",
+          "parent_id": "h3j1",
+          "title": "统一货币",
+          "description": "圆形方孔钱（叶子）。",
+          "sort_order": 1,
+          "child_groups": []
+        },
+        {
+          "id": "h4j3",
+          "parent_id": "h3j1",
+          "title": "统一度量衡",
+          "description": "标准器。",
+          "sort_order": 2,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "h5j1",
+                "h5j2",
+                "h5j3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "h5j1",
+          "parent_id": "h4j3",
+          "title": "长度标准",
+          "description": "度（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "h5j2",
+          "parent_id": "h4j3",
+          "title": "容量标准",
+          "description": "量（叶子）。",
+          "sort_order": 1,
+          "child_groups": []
+        },
+        {
+          "id": "h5j3",
+          "parent_id": "h4j3",
+          "title": "行政意义",
+          "description": "跨区域治理。",
+          "sort_order": 2,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "h6j1",
+                "h6j2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "h6j1",
+          "parent_id": "h5j3",
+          "title": "税收核算",
+          "description": "财政基础（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "h6j2",
+          "parent_id": "h5j3",
+          "title": "市场交换",
+          "description": "降低成本（叶子）。",
+          "sort_order": 1,
+          "child_groups": []
+        },
+        {
+          "id": "h4j4",
+          "parent_id": "h3j1",
+          "title": "驰道与直道",
+          "description": "交通网络（叶子）。",
+          "sort_order": 3,
+          "child_groups": []
+        },
+        {
+          "id": "h3j2",
+          "parent_id": "h2g",
+          "title": "中央集权制度",
+          "description": "皇帝与官僚。",
+          "sort_order": 1,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "h4k1",
+                "h4k2",
+                "h4k3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "h4k1",
+          "parent_id": "h3j2",
+          "title": "皇帝制度",
+          "description": "名号与权威（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "h4k2",
+          "parent_id": "h3j2",
+          "title": "三公九卿",
+          "description": "中枢架构。",
+          "sort_order": 1,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "h5k1",
+                "h5k2",
+                "h5k3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "h5k1",
+          "parent_id": "h4k2",
+          "title": "丞相",
+          "description": "行政（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "h5k2",
+          "parent_id": "h4k2",
+          "title": "太尉",
+          "description": "军事（叶子）。",
+          "sort_order": 1,
+          "child_groups": []
+        },
+        {
+          "id": "h5k3",
+          "parent_id": "h4k2",
+          "title": "御史大夫",
+          "description": "监察。",
+          "sort_order": 2,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "h6k1",
+                "h6k2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "h6k1",
+          "parent_id": "h5k3",
+          "title": "纠察百官",
+          "description": "职能（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "h6k2",
+          "parent_id": "h5k3",
+          "title": "副丞相角色",
+          "description": "制衡（叶子）。",
+          "sort_order": 1,
+          "child_groups": []
+        },
+        {
+          "id": "h4k3",
+          "parent_id": "h3j2",
+          "title": "郡县制",
+          "description": "垂直管理。",
+          "sort_order": 2,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "h5l1",
+                "h5l2",
+                "h5l3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "h5l1",
+          "parent_id": "h4k3",
+          "title": "郡守县令",
+          "description": "任命制（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "h5l2",
+          "parent_id": "h4k3",
+          "title": "与分封对比",
+          "description": "削弱宗室（叶子）。",
+          "sort_order": 1,
+          "child_groups": []
+        },
+        {
+          "id": "h5l3",
+          "parent_id": "h4k3",
+          "title": "户籍与力役",
+          "description": "国家对人户的掌握。",
+          "sort_order": 2,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "h6l1",
+                "h6l2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "h6l1",
+          "parent_id": "h5l3",
+          "title": "编户齐民",
+          "description": "登记（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "h6l2",
+          "parent_id": "h5l3",
+          "title": "戍边徭役",
+          "description": "负担（叶子）。",
+          "sort_order": 1,
+          "child_groups": []
+        },
+        {
+          "id": "h3j3",
+          "parent_id": "h2g",
+          "title": "北击匈奴与长城",
+          "description": "边疆经略（叶子）。",
+          "sort_order": 2,
+          "child_groups": []
+        },
+        {
+          "id": "h2h",
+          "parent_id": "h1c",
+          "title": "两汉盛世",
+          "description": "文景到武帝。",
+          "sort_order": 1,
+          "child_groups": [
+            {
+              "relation": "sequence",
+              "childIds": [
+                "h3m1",
+                "h3m2"
+              ]
+            }
+          ],
+          "resources": [
+            {
+              "type": "note",
+              "title": "光武中兴导读",
+              "meta": "东汉开端导读"
+            }
+          ]
+        },
+        {
+          "id": "h3m1",
+          "parent_id": "h2h",
+          "title": "文景之治",
+          "description": "休养生息。",
+          "sort_order": 0,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "h4m1",
+                "h4m2",
+                "h4m3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "h4m1",
+          "parent_id": "h3m1",
+          "title": "轻徭薄赋",
+          "description": "政策（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "h4m2",
+          "parent_id": "h3m1",
+          "title": "劝课农桑",
+          "description": "经济（叶子）。",
+          "sort_order": 1,
+          "child_groups": []
+        },
+        {
+          "id": "h4m3",
+          "parent_id": "h3m1",
+          "title": "黄老思想",
+          "description": "无为而治。",
+          "sort_order": 2,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "h5m1",
+                "h5m2",
+                "h5m3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "h5m1",
+          "parent_id": "h4m3",
+          "title": "来源",
+          "description": "道家影响（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "h5m2",
+          "parent_id": "h4m3",
+          "title": "实践",
+          "description": "少扰民（叶子）。",
+          "sort_order": 1,
+          "child_groups": []
+        },
+        {
+          "id": "h5m3",
+          "parent_id": "h4m3",
+          "title": "转向儒学",
+          "description": "武帝以后。",
+          "sort_order": 2,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "h6m1",
+                "h6m2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "h6m1",
+          "parent_id": "h5m3",
+          "title": "罢黜百家",
+          "description": "思想统一（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "h6m2",
+          "parent_id": "h5m3",
+          "title": "太学设立",
+          "description": "培养官僚（叶子）。",
+          "sort_order": 1,
+          "child_groups": []
+        },
+        {
+          "id": "h3m2",
+          "parent_id": "h2h",
+          "title": "汉武帝巩固统一",
+          "description": "政治经济军事。",
+          "sort_order": 1,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "h4n1",
+                "h4n2",
+                "h4n3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "h4n1",
+          "parent_id": "h3m2",
+          "title": "推恩令",
+          "description": "削弱王国（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "h4n2",
+          "parent_id": "h3m2",
+          "title": "盐铁官营",
+          "description": "财政集权。",
+          "sort_order": 1,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "h5n1",
+                "h5n2",
+                "h5n3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "h5n1",
+          "parent_id": "h4n2",
+          "title": "盐铁会议",
+          "description": "争论（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "h5n2",
+          "parent_id": "h4n2",
+          "title": "均输平准",
+          "description": "流通调控（叶子）。",
+          "sort_order": 1,
+          "child_groups": []
+        },
+        {
+          "id": "h5n3",
+          "parent_id": "h4n2",
+          "title": "影响评估",
+          "description": "利与弊。",
+          "sort_order": 2,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "h6n1",
+                "h6n2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "h6n1",
+          "parent_id": "h5n3",
+          "title": "国库充实",
+          "description": "利（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "h6n2",
+          "parent_id": "h5n3",
+          "title": "与民争利",
+          "description": "弊（叶子）。",
+          "sort_order": 1,
+          "child_groups": []
+        },
+        {
+          "id": "h4n3",
+          "parent_id": "h3m2",
+          "title": "开边与丝路",
+          "description": "张骞与西域。",
+          "sort_order": 2,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "h5o1",
+                "h5o2",
+                "h5o3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "h5o1",
+          "parent_id": "h4n3",
+          "title": "两次出使",
+          "description": "路线（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "h5o2",
+          "parent_id": "h4n3",
+          "title": "物种交流",
+          "description": "苜蓿葡萄（叶子）。",
+          "sort_order": 1,
+          "child_groups": []
+        },
+        {
+          "id": "h5o3",
+          "parent_id": "h4n3",
+          "title": "丝路意义",
+          "description": "文明互鉴。",
+          "sort_order": 2,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "h6o1",
+                "h6o2",
+                "h6o3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "h6o1",
+          "parent_id": "h5o3",
+          "title": "贸易网络",
+          "description": "商品（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "h6o2",
+          "parent_id": "h5o3",
+          "title": "文化传播",
+          "description": "佛教东传铺垫（叶子）。",
+          "sort_order": 1,
+          "child_groups": []
+        },
+        {
+          "id": "h6o3",
+          "parent_id": "h5o3",
+          "title": "历史影响",
+          "description": "长时段视野（叶子）。",
+          "sort_order": 2,
+          "child_groups": [],
+          "resources": [
+            {
+              "type": "ebook",
+              "title": "丝路简史摘录",
+              "meta": "电子书"
+            },
+            {
+              "type": "quiz",
+              "title": "两汉拓展测",
+              "meta": "测验 · 10 题"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "geo",
+      "title": "地理",
+      "subject": "初中",
+      "meta": {
+        "color": "#5bb8e8",
+        "treeColor": 6011112,
+        "treeId": "geo-main",
+        "treeTitle": "地球与世界总树"
+      },
+      "nodes": [
+        {
+          "id": "g0",
+          "parent_id": null,
+          "title": "地理概论",
+          "description": "自然与人文的入门总树。",
+          "sort_order": 0,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "g1a",
+                "g1b",
+                "g1c"
+              ]
+            }
+          ],
+          "resources": [
+            {
+              "type": "note",
+              "title": "课程导航",
+              "meta": "后续中国地理将挂接"
+            }
+          ]
+        },
+        {
+          "id": "g1a",
+          "parent_id": "g0",
+          "title": "地球",
+          "description": "形状、运动与圈层。",
+          "sort_order": 0,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "g2a",
+                "g2b"
+              ]
+            }
+          ],
+          "resources": [
+            {
+              "type": "note",
+              "title": "地球圈层速览",
+              "meta": "内外圈层概要"
+            }
+          ]
+        },
+        {
+          "id": "g2a",
+          "parent_id": "g1a",
+          "title": "地球的形状和大小",
+          "description": "认识地球本体。",
+          "sort_order": 0,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "g3a1",
+                "g3a2",
+                "g3a3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "g3a1",
+          "parent_id": "g2a",
+          "title": "麦哲伦环球航行",
+          "description": "实证球形（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "g3a2",
+          "parent_id": "g2a",
+          "title": "地球数据",
+          "description": "半径与周长。",
+          "sort_order": 1,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "g4a1",
+                "g4a2",
+                "g4a3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "g4a1",
+          "parent_id": "g3a2",
+          "title": "赤道周长",
+          "description": "约 4 万千米（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "g4a2",
+          "parent_id": "g3a2",
+          "title": "平均半径",
+          "description": "约 6371 千米（叶子）。",
+          "sort_order": 1,
+          "child_groups": []
+        },
+        {
+          "id": "g4a3",
+          "parent_id": "g3a2",
+          "title": "测量简史",
+          "description": "从古到今。",
+          "sort_order": 2,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "g5a1",
+                "g5a2",
+                "g5a3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "g5a1",
+          "parent_id": "g4a3",
+          "title": "埃拉托色尼",
+          "description": "早期测算（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "g5a2",
+          "parent_id": "g4a3",
+          "title": "现代测地",
+          "description": "卫星测地（叶子）。",
+          "sort_order": 1,
+          "child_groups": []
+        },
+        {
+          "id": "g5a3",
+          "parent_id": "g4a3",
+          "title": "意义",
+          "description": "地图与导航基础。",
+          "sort_order": 2,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "g6a1",
+                "g6a2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "g6a1",
+          "parent_id": "g5a3",
+          "title": "比例换算",
+          "description": "图上到实地（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "g6a2",
+          "parent_id": "g5a3",
+          "title": "定位系统",
+          "description": "经纬与 GNSS。",
+          "sort_order": 1,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "g7a1",
+                "g7a2",
+                "g7a3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "g7a1",
+          "parent_id": "g6a2",
+          "title": "经纬度读数",
+          "description": "度分秒与小数度（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "g7a2",
+          "parent_id": "g6a2",
+          "title": "GNSS 原理概要",
+          "description": "多星定位（叶子）。",
+          "sort_order": 1,
+          "child_groups": []
+        },
+        {
+          "id": "g7a3",
+          "parent_id": "g6a2",
+          "title": "生活应用",
+          "description": "导航与授时（叶子）。",
+          "sort_order": 2,
+          "child_groups": []
+        },
+        {
+          "id": "g3a3",
+          "parent_id": "g2a",
+          "title": "地球仪使用",
+          "description": "认识极点与赤道（叶子）。",
+          "sort_order": 2,
+          "child_groups": []
+        },
+        {
+          "id": "g2b",
+          "parent_id": "g1a",
+          "title": "自转与公转",
+          "description": "昼夜与四季。",
+          "sort_order": 1,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "g3b1",
+                "g3b2",
+                "g3b3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "g3b1",
+          "parent_id": "g2b",
+          "title": "自转",
+          "description": "昼夜更替。",
+          "sort_order": 0,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "g4b1",
+                "g4b2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "g4b1",
+          "parent_id": "g3b1",
+          "title": "方向与周期",
+          "description": "自西向东约 1 日（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "g4b2",
+          "parent_id": "g3b1",
+          "title": "地理意义",
+          "description": "地方时与地转偏向。",
+          "sort_order": 1,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "g5b1",
+                "g5b2",
+                "g5b3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "g5b1",
+          "parent_id": "g4b2",
+          "title": "地方时",
+          "description": "经度差（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "g5b2",
+          "parent_id": "g4b2",
+          "title": "地转偏向力",
+          "description": "气流偏转（叶子）。",
+          "sort_order": 1,
+          "child_groups": []
+        },
+        {
+          "id": "g5b3",
+          "parent_id": "g4b2",
+          "title": "生活例子",
+          "description": "时差与航线。",
+          "sort_order": 2,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "g6b1",
+                "g6b2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "g6b1",
+          "parent_id": "g5b3",
+          "title": "国际日界线",
+          "description": "日期变更（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "g6b2",
+          "parent_id": "g5b3",
+          "title": "飞行选线",
+          "description": "大圆航线（叶子）。",
+          "sort_order": 1,
+          "child_groups": [],
+          "resources": [
+            {
+              "type": "video",
+              "title": "地球公转动画",
+              "meta": "视频 · 10 分钟"
+            },
+            {
+              "type": "quiz",
+              "title": "四季成因测验",
+              "meta": "测验 · 8 题"
+            }
+          ]
+        },
+        {
+          "id": "g3b2",
+          "parent_id": "g2b",
+          "title": "公转",
+          "description": "四季变化。",
+          "sort_order": 1,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "g4c1",
+                "g4c2",
+                "g4c3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "g4c1",
+          "parent_id": "g3b2",
+          "title": "黄赤交角",
+          "description": "约 23°26′（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "g4c2",
+          "parent_id": "g3b2",
+          "title": "二分二至",
+          "description": "日照差异。",
+          "sort_order": 1,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "g5c1",
+                "g5c2",
+                "g5c3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "g5c1",
+          "parent_id": "g4c2",
+          "title": "春分秋分",
+          "description": "全球昼夜平分（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "g5c2",
+          "parent_id": "g4c2",
+          "title": "夏至冬至",
+          "description": "极昼极夜（叶子）。",
+          "sort_order": 1,
+          "child_groups": []
+        },
+        {
+          "id": "g5c3",
+          "parent_id": "g4c2",
+          "title": "五带划分",
+          "description": "热量带。",
+          "sort_order": 2,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "g6c1",
+                "g6c2",
+                "g6c3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "g6c1",
+          "parent_id": "g5c3",
+          "title": "热带",
+          "description": "直射可能（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "g6c2",
+          "parent_id": "g5c3",
+          "title": "温带",
+          "description": "四季分明（叶子）。",
+          "sort_order": 1,
+          "child_groups": []
+        },
+        {
+          "id": "g6c3",
+          "parent_id": "g5c3",
+          "title": "寒带",
+          "description": "极昼极夜区（叶子）。",
+          "sort_order": 2,
+          "child_groups": []
+        },
+        {
+          "id": "g4c3",
+          "parent_id": "g3b2",
+          "title": "回归年",
+          "description": "公转周期（叶子）。",
+          "sort_order": 2,
+          "child_groups": []
+        },
+        {
+          "id": "g3b3",
+          "parent_id": "g2b",
+          "title": "运动叠加理解",
+          "description": "自转+公转（叶子）。",
+          "sort_order": 2,
+          "child_groups": []
+        },
+        {
+          "id": "g1b",
+          "parent_id": "g0",
+          "title": "地图",
+          "description": "比例尺、方向、图例。",
+          "sort_order": 1,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "g2d",
+                "g2e",
+                "g2f"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "g2d",
+          "parent_id": "g1b",
+          "title": "比例尺",
+          "description": "缩小程度。",
+          "sort_order": 0,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "g3d1",
+                "g3d2",
+                "g3d3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "g3d1",
+          "parent_id": "g2d",
+          "title": "数字式",
+          "description": "1:100000（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "g3d2",
+          "parent_id": "g2d",
+          "title": "线段式",
+          "description": "图示比例。",
+          "sort_order": 1,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "g4d1",
+                "g4d2",
+                "g4d3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "g4d1",
+          "parent_id": "g3d2",
+          "title": "量算距离",
+          "description": "图上厘米换算（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "g4d2",
+          "parent_id": "g3d2",
+          "title": "选择原则",
+          "description": "范围与详略（叶子）。",
+          "sort_order": 1,
+          "child_groups": []
+        },
+        {
+          "id": "g4d3",
+          "parent_id": "g3d2",
+          "title": "误差来源",
+          "description": "纸张与投影。",
+          "sort_order": 2,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "g5d1",
+                "g5d2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "g5d1",
+          "parent_id": "g4d3",
+          "title": "图纸变形",
+          "description": "湿度影响（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "g5d2",
+          "parent_id": "g4d3",
+          "title": "投影变形",
+          "description": "面积角度（叶子）。",
+          "sort_order": 1,
+          "child_groups": []
+        },
+        {
+          "id": "g3d3",
+          "parent_id": "g2d",
+          "title": "文字式",
+          "description": "图上1厘米代表…（叶子）。",
+          "sort_order": 2,
+          "child_groups": []
+        },
+        {
+          "id": "g2e",
+          "parent_id": "g1b",
+          "title": "方向与图例",
+          "description": "读图语言。",
+          "sort_order": 1,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "g3e1",
+                "g3e2",
+                "g3e3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "g3e1",
+          "parent_id": "g2e",
+          "title": "一般定向",
+          "description": "上北下南（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "g3e2",
+          "parent_id": "g2e",
+          "title": "指向标与经纬网",
+          "description": "精确定向。",
+          "sort_order": 1,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "g4e1",
+                "g4e2",
+                "g4e3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "g4e1",
+          "parent_id": "g3e2",
+          "title": "指向标读法",
+          "description": "箭头指北（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "g4e2",
+          "parent_id": "g3e2",
+          "title": "经纬网定向",
+          "description": "经线示南北（叶子）。",
+          "sort_order": 1,
+          "child_groups": []
+        },
+        {
+          "id": "g4e3",
+          "parent_id": "g3e2",
+          "title": "综合读图题",
+          "description": "多要素叠合。",
+          "sort_order": 2,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "g5e1",
+                "g5e2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "g5e1",
+          "parent_id": "g4e3",
+          "title": "地形+交通",
+          "description": "选线分析（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "g5e2",
+          "parent_id": "g4e3",
+          "title": "气候+农业",
+          "description": "区位分析（叶子）。",
+          "sort_order": 1,
+          "child_groups": []
+        },
+        {
+          "id": "g3e3",
+          "parent_id": "g2e",
+          "title": "常用图例",
+          "description": "居民地河流（叶子）。",
+          "sort_order": 2,
+          "child_groups": []
+        },
+        {
+          "id": "g2f",
+          "parent_id": "g1b",
+          "title": "电子地图初识",
+          "description": "缩放与图层（叶子）。",
+          "sort_order": 2,
+          "child_groups": []
+        },
+        {
+          "id": "g1c",
+          "parent_id": "g0",
+          "title": "陆地和海洋",
+          "description": "海陆分布。",
+          "sort_order": 2,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "g2g",
+                "g2h",
+                "g2i"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "g2g",
+          "parent_id": "g1c",
+          "title": "七大洲",
+          "description": "大陆与岛屿。",
+          "sort_order": 0,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "g3f1",
+                "g3f2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "g3f1",
+          "parent_id": "g2g",
+          "title": "面积排序",
+          "description": "亚非北南美…（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "g3f2",
+          "parent_id": "g2g",
+          "title": "洲界",
+          "description": "人工与自然。",
+          "sort_order": 1,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "g4f1",
+                "g4f2",
+                "g4f3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "g4f1",
+          "parent_id": "g3f2",
+          "title": "苏伊士运河",
+          "description": "亚非（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "g4f2",
+          "parent_id": "g3f2",
+          "title": "巴拿马运河",
+          "description": "南北美（叶子）。",
+          "sort_order": 1,
+          "child_groups": []
+        },
+        {
+          "id": "g4f3",
+          "parent_id": "g3f2",
+          "title": "乌拉尔一线",
+          "description": "亚欧。",
+          "sort_order": 2,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "g5f1",
+                "g5f2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "g5f1",
+          "parent_id": "g4f3",
+          "title": "山脉河流",
+          "description": "自然界线（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "g5f2",
+          "parent_id": "g4f3",
+          "title": "文化差异",
+          "description": "人文意义（叶子）。",
+          "sort_order": 1,
+          "child_groups": []
+        },
+        {
+          "id": "g2h",
+          "parent_id": "g1c",
+          "title": "四大洋",
+          "description": "洋与海。",
+          "sort_order": 1,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "g3g1",
+                "g3g2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "g3g1",
+          "parent_id": "g2h",
+          "title": "太平洋",
+          "description": "最大最深（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "g3g2",
+          "parent_id": "g2h",
+          "title": "洋流入门",
+          "description": "寒暖流。",
+          "sort_order": 1,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "g4g1",
+                "g4g2",
+                "g4g3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "g4g1",
+          "parent_id": "g3g2",
+          "title": "暖流",
+          "description": "增温增湿（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "g4g2",
+          "parent_id": "g3g2",
+          "title": "寒流",
+          "description": "降温减湿（叶子）。",
+          "sort_order": 1,
+          "child_groups": []
+        },
+        {
+          "id": "g4g3",
+          "parent_id": "g3g2",
+          "title": "渔场关系",
+          "description": "寒暖交汇。",
+          "sort_order": 2,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "g5g1",
+                "g5g2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "g5g1",
+          "parent_id": "g4g3",
+          "title": "北海道渔场",
+          "description": "案例（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "g5g2",
+          "parent_id": "g4g3",
+          "title": "秘鲁渔场",
+          "description": "上升流。",
+          "sort_order": 1,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "g6g1",
+                "g6g2",
+                "g6g3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "g6g1",
+          "parent_id": "g5g2",
+          "title": "上升流机制",
+          "description": "表层水离岸（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "g6g2",
+          "parent_id": "g5g2",
+          "title": "生态链",
+          "description": "浮游到鱼类。",
+          "sort_order": 1,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "g7g1",
+                "g7g2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "g7g1",
+          "parent_id": "g6g2",
+          "title": "初级生产",
+          "description": "浮游植物（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "g7g2",
+          "parent_id": "g6g2",
+          "title": "渔获结构",
+          "description": "种类与季节（叶子）。",
+          "sort_order": 1,
+          "child_groups": []
+        },
+        {
+          "id": "g6g3",
+          "parent_id": "g5g2",
+          "title": "保护议题",
+          "description": "过度捕捞（叶子）。",
+          "sort_order": 2,
+          "child_groups": []
+        },
+        {
+          "id": "g2i",
+          "parent_id": "g1c",
+          "title": "海陆分布特点",
+          "description": "北半球陆地多（叶子）。",
+          "sort_order": 2,
+          "child_groups": []
+        }
+      ]
+    },
+    {
+      "id": "politics",
+      "title": "政治",
+      "subject": "初中",
+      "meta": {
+        "color": "#d96b6b",
+        "treeColor": 14248811,
+        "treeId": "politics-main",
+        "treeTitle": "道德与法治总树"
+      },
+      "nodes": [
+        {
+          "id": "p0",
+          "parent_id": null,
+          "title": "道德与法治",
+          "description": "认识自己、规则与集体。",
+          "sort_order": 0,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "p1a",
+                "p1b",
+                "p1c"
+              ]
+            }
+          ],
+          "resources": [
+            {
+              "type": "note",
+              "title": "全书导读",
+              "meta": "后续国情教育挂接"
+            }
+          ]
+        },
+        {
+          "id": "p1a",
+          "parent_id": "p0",
+          "title": "认识自我",
+          "description": "青春期与自我认同。",
+          "sort_order": 0,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "p2a",
+                "p2b"
+              ]
+            }
+          ],
+          "resources": [
+            {
+              "type": "note",
+              "title": "本主题小结",
+              "meta": "认识自我要点"
+            }
+          ]
+        },
+        {
+          "id": "p2a",
+          "parent_id": "p1a",
+          "title": "青春期变化",
+          "description": "身心发展。",
+          "sort_order": 0,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "p3a1",
+                "p3a2",
+                "p3a3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p3a1",
+          "parent_id": "p2a",
+          "title": "身体变化",
+          "description": "第二性征（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "p3a2",
+          "parent_id": "p2a",
+          "title": "心理变化",
+          "description": "独立与矛盾。",
+          "sort_order": 1,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "p4a1",
+                "p4a2",
+                "p4a3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p4a1",
+          "parent_id": "p3a2",
+          "title": "情绪波动",
+          "description": "识别与调节（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "p4a2",
+          "parent_id": "p3a2",
+          "title": "同伴影响",
+          "description": "从众与自主（叶子）。",
+          "sort_order": 1,
+          "child_groups": []
+        },
+        {
+          "id": "p4a3",
+          "parent_id": "p3a2",
+          "title": "应对策略",
+          "description": "沟通与求助。",
+          "sort_order": 2,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "p5a1",
+                "p5a2",
+                "p5a3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p5a1",
+          "parent_id": "p4a3",
+          "title": "向师长求助",
+          "description": "资源（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "p5a2",
+          "parent_id": "p4a3",
+          "title": "自我对话",
+          "description": "认知调整（叶子）。",
+          "sort_order": 1,
+          "child_groups": []
+        },
+        {
+          "id": "p5a3",
+          "parent_id": "p4a3",
+          "title": "案例讨论",
+          "description": "情境演练。",
+          "sort_order": 2,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "p6a1",
+                "p6a2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p6a1",
+          "parent_id": "p5a3",
+          "title": "考试焦虑",
+          "description": "案例（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "p6a2",
+          "parent_id": "p5a3",
+          "title": "友情冲突",
+          "description": "案例拆解。",
+          "sort_order": 1,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "p7a1",
+                "p7a2",
+                "p7a3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p7a1",
+          "parent_id": "p6a2",
+          "title": "倾听步骤",
+          "description": "先听后说（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "p7a2",
+          "parent_id": "p6a2",
+          "title": "边界表达",
+          "description": "清晰说不（叶子）。",
+          "sort_order": 1,
+          "child_groups": []
+        },
+        {
+          "id": "p7a3",
+          "parent_id": "p6a2",
+          "title": "和解尝试",
+          "description": "共同约定（叶子）。",
+          "sort_order": 2,
+          "child_groups": []
+        },
+        {
+          "id": "p3a3",
+          "parent_id": "p2a",
+          "title": "卫生与健康",
+          "description": "作息运动（叶子）。",
+          "sort_order": 2,
+          "child_groups": []
+        },
+        {
+          "id": "p2b",
+          "parent_id": "p1a",
+          "title": "自尊自信",
+          "description": "健康人格。",
+          "sort_order": 1,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "p3b1",
+                "p3b2",
+                "p3b3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p3b1",
+          "parent_id": "p2b",
+          "title": "尊重自己",
+          "description": "底线与边界（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "p3b2",
+          "parent_id": "p2b",
+          "title": "自信来源",
+          "description": "成功体验。",
+          "sort_order": 1,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "p4b1",
+                "p4b2",
+                "p4b3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p4b1",
+          "parent_id": "p3b2",
+          "title": "小目标达成",
+          "description": "积累（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "p4b2",
+          "parent_id": "p3b2",
+          "title": "优势识别",
+          "description": "多元智能（叶子）。",
+          "sort_order": 1,
+          "child_groups": []
+        },
+        {
+          "id": "p4b3",
+          "parent_id": "p3b2",
+          "title": "挫折应对",
+          "description": "韧性。",
+          "sort_order": 2,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "p5b1",
+                "p5b2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p5b1",
+          "parent_id": "p4b3",
+          "title": "归因方式",
+          "description": "可控因素（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "p5b2",
+          "parent_id": "p4b3",
+          "title": "再尝试",
+          "description": "行动（叶子）。",
+          "sort_order": 1,
+          "child_groups": []
+        },
+        {
+          "id": "p3b3",
+          "parent_id": "p2b",
+          "title": "拒绝盲从",
+          "description": "独立判断（叶子）。",
+          "sort_order": 2,
+          "child_groups": []
+        },
+        {
+          "id": "p1b",
+          "parent_id": "p0",
+          "title": "规则与法治",
+          "description": "生活中的规则与法律。",
+          "sort_order": 1,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "p2d",
+                "p2e"
+              ]
+            }
+          ],
+          "resources": [
+            {
+              "type": "quiz",
+              "title": "规则意识测评",
+              "meta": "自测"
+            },
+            {
+              "type": "note",
+              "title": "测评说明",
+              "meta": "规则意识自测入口"
+            }
+          ]
+        },
+        {
+          "id": "p2d",
+          "parent_id": "p1b",
+          "title": "学校与家庭规则",
+          "description": "日常规范。",
+          "sort_order": 0,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "p3c1",
+                "p3c2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p3c1",
+          "parent_id": "p2d",
+          "title": "班规意义",
+          "description": "秩序与公平（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "p3c2",
+          "parent_id": "p2d",
+          "title": "家规与家风",
+          "description": "生活教育。",
+          "sort_order": 1,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "p4c1",
+                "p4c2",
+                "p4c3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p4c1",
+          "parent_id": "p3c2",
+          "title": "家务分担",
+          "description": "责任（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "p4c2",
+          "parent_id": "p3c2",
+          "title": "作息约定",
+          "description": "自律（叶子）。",
+          "sort_order": 1,
+          "child_groups": []
+        },
+        {
+          "id": "p4c3",
+          "parent_id": "p3c2",
+          "title": "沟通方式",
+          "description": "尊重表达。",
+          "sort_order": 2,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "p5c1",
+                "p5c2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p5c1",
+          "parent_id": "p4c3",
+          "title": "我信息",
+          "description": "非指责（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "p5c2",
+          "parent_id": "p4c3",
+          "title": "倾听",
+          "description": "反馈（叶子）。",
+          "sort_order": 1,
+          "child_groups": []
+        },
+        {
+          "id": "p2e",
+          "parent_id": "p1b",
+          "title": "法律护我成长",
+          "description": "未成年人保护。",
+          "sort_order": 1,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "p3d1",
+                "p3d2",
+                "p3d3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p3d1",
+          "parent_id": "p2e",
+          "title": "专属保护",
+          "description": "特殊保护原则（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "p3d2",
+          "parent_id": "p2e",
+          "title": "权利清单",
+          "description": "生存发展参与。",
+          "sort_order": 1,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "p4d1",
+                "p4d2",
+                "p4d3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p4d1",
+          "parent_id": "p3d2",
+          "title": "受教育权",
+          "description": "义务教育（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "p4d2",
+          "parent_id": "p3d2",
+          "title": "受保护权",
+          "description": "免受侵害（叶子）。",
+          "sort_order": 1,
+          "child_groups": []
+        },
+        {
+          "id": "p4d3",
+          "parent_id": "p3d2",
+          "title": "维权路径",
+          "description": "求助渠道。",
+          "sort_order": 2,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "p5d1",
+                "p5d2",
+                "p5d3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p5d1",
+          "parent_id": "p4d3",
+          "title": "老师与学校",
+          "description": "校内（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "p5d2",
+          "parent_id": "p4d3",
+          "title": "家长与监护人",
+          "description": "家庭（叶子）。",
+          "sort_order": 1,
+          "child_groups": []
+        },
+        {
+          "id": "p5d3",
+          "parent_id": "p4d3",
+          "title": "公共部门",
+          "description": "公安与未保。",
+          "sort_order": 2,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "p6d1",
+                "p6d2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p6d1",
+          "parent_id": "p5d3",
+          "title": "拨打热线",
+          "description": "行动指引。",
+          "sort_order": 0,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "p7d1",
+                "p7d2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p7d1",
+          "parent_id": "p6d1",
+          "title": "12355",
+          "description": "青少年服务热线（叶子）。",
+          "sort_order": 0,
+          "child_groups": [],
+          "resources": [
+            {
+              "type": "ebook",
+              "title": "未成年人保护法摘要",
+              "meta": "电子书"
+            },
+            {
+              "type": "quiz",
+              "title": "法治小达人",
+              "meta": "测验 · 10 题"
+            }
+          ]
+        },
+        {
+          "id": "p7d2",
+          "parent_id": "p6d1",
+          "title": "准备信息",
+          "description": "地点人物事由（叶子）。",
+          "sort_order": 1,
+          "child_groups": []
+        },
+        {
+          "id": "p6d2",
+          "parent_id": "p5d3",
+          "title": "报警情形",
+          "description": "紧急（叶子）。",
+          "sort_order": 1,
+          "child_groups": []
+        },
+        {
+          "id": "p3d3",
+          "parent_id": "p2e",
+          "title": "法定义务",
+          "description": "遵守法律法规（叶子）。",
+          "sort_order": 2,
+          "child_groups": []
+        },
+        {
+          "id": "p1c",
+          "parent_id": "p0",
+          "title": "责任与集体",
+          "description": "个人与共同体。",
+          "sort_order": 2,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "p2g",
+                "p2h"
+              ]
+            }
+          ],
+          "resources": [
+            {
+              "type": "note",
+              "title": "单元综合",
+              "meta": "责任主题收束"
+            }
+          ]
+        },
+        {
+          "id": "p2g",
+          "parent_id": "p1c",
+          "title": "角色与责任",
+          "description": "多重身份。",
+          "sort_order": 0,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "p3e1",
+                "p3e2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p3e1",
+          "parent_id": "p2g",
+          "title": "学生角色",
+          "description": "学习责任（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "p3e2",
+          "parent_id": "p2g",
+          "title": "家庭角色",
+          "description": "子女责任。",
+          "sort_order": 1,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "p4e1",
+                "p4e2",
+                "p4e3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p4e1",
+          "parent_id": "p3e2",
+          "title": "体贴父母",
+          "description": "行动（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "p4e2",
+          "parent_id": "p3e2",
+          "title": "诚信承诺",
+          "description": "守信（叶子）。",
+          "sort_order": 1,
+          "child_groups": []
+        },
+        {
+          "id": "p4e3",
+          "parent_id": "p3e2",
+          "title": "冲突处理",
+          "description": "理解与协商。",
+          "sort_order": 2,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "p5e1",
+                "p5e2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p5e1",
+          "parent_id": "p4e3",
+          "title": "换位思考",
+          "description": "共情（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "p5e2",
+          "parent_id": "p4e3",
+          "title": "共同规则",
+          "description": "再约定（叶子）。",
+          "sort_order": 1,
+          "child_groups": []
+        },
+        {
+          "id": "p2h",
+          "parent_id": "p1c",
+          "title": "集体生活",
+          "description": "合作与归属。",
+          "sort_order": 1,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "p3f1",
+                "p3f2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p3f1",
+          "parent_id": "p2h",
+          "title": "集体荣誉",
+          "description": "共建（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "p3f2",
+          "parent_id": "p2h",
+          "title": "分工合作",
+          "description": "效率与公平。",
+          "sort_order": 1,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "p4f1",
+                "p4f2",
+                "p4f3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p4f1",
+          "parent_id": "p3f2",
+          "title": "明确任务",
+          "description": "谁做什么（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "p4f2",
+          "parent_id": "p3f2",
+          "title": "互相补位",
+          "description": "协作（叶子）。",
+          "sort_order": 1,
+          "child_groups": []
+        },
+        {
+          "id": "p4f3",
+          "parent_id": "p3f2",
+          "title": "评价反馈",
+          "description": "复盘。",
+          "sort_order": 2,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "p5f1",
+                "p5f2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p5f1",
+          "parent_id": "p4f3",
+          "title": "过程评价",
+          "description": "参与度（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "p5f2",
+          "parent_id": "p4f3",
+          "title": "结果评价",
+          "description": "目标达成（叶子）。",
+          "sort_order": 1,
+          "child_groups": []
+        }
+      ]
+    },
+    {
+      "id": "bio",
+      "title": "生物",
+      "subject": "初中",
+      "meta": {
+        "color": "#6bcf8a",
+        "treeColor": 7065482,
+        "treeId": "bio-main",
+        "treeTitle": "生命科学入门总树"
+      },
+      "nodes": [
+        {
+          "id": "b0",
+          "parent_id": null,
+          "title": "生物学导论",
+          "description": "结构层次与生命特征。",
+          "sort_order": 0,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "b1a",
+                "b1b",
+                "b1c"
+              ]
+            }
+          ],
+          "resources": [
+            {
+              "type": "note",
+              "title": "后续系统预告",
+              "meta": "循环呼吸将挂接"
+            }
+          ]
+        },
+        {
+          "id": "b1a",
+          "parent_id": "b0",
+          "title": "细胞",
+          "description": "基本单位。",
+          "sort_order": 0,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "b2a",
+                "b2b",
+                "b2c"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "b2a",
+          "parent_id": "b1a",
+          "title": "动物细胞",
+          "description": "膜质核。",
+          "sort_order": 0,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "b3a1",
+                "b3a2",
+                "b3a3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "b3a1",
+          "parent_id": "b2a",
+          "title": "细胞膜",
+          "description": "边界与转运（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "b3a2",
+          "parent_id": "b2a",
+          "title": "细胞质",
+          "description": "代谢场所。",
+          "sort_order": 1,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "b4a1",
+                "b4a2",
+                "b4a3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "b4a1",
+          "parent_id": "b3a2",
+          "title": "线粒体",
+          "description": "能量（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "b4a2",
+          "parent_id": "b3a2",
+          "title": "核糖体",
+          "description": "蛋白质（叶子）。",
+          "sort_order": 1,
+          "child_groups": []
+        },
+        {
+          "id": "b4a3",
+          "parent_id": "b3a2",
+          "title": "细胞骨架",
+          "description": "形态支持。",
+          "sort_order": 2,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "b5a1",
+                "b5a2",
+                "b5a3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "b5a1",
+          "parent_id": "b4a3",
+          "title": "微丝",
+          "description": "运动（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "b5a2",
+          "parent_id": "b4a3",
+          "title": "微管",
+          "description": "运输（叶子）。",
+          "sort_order": 1,
+          "child_groups": []
+        },
+        {
+          "id": "b5a3",
+          "parent_id": "b4a3",
+          "title": "观察实验",
+          "description": "显微镜。",
+          "sort_order": 2,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "b6a1",
+                "b6a2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "b6a1",
+          "parent_id": "b5a3",
+          "title": "临时装片",
+          "description": "步骤（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "b6a2",
+          "parent_id": "b5a3",
+          "title": "染色方法",
+          "description": "碘液等。",
+          "sort_order": 1,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "b7a1",
+                "b7a2",
+                "b7a3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "b7a1",
+          "parent_id": "b6a2",
+          "title": "碘液用途",
+          "description": "淀粉显色（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "b7a2",
+          "parent_id": "b6a2",
+          "title": "安全注意",
+          "description": "勿入口（叶子）。",
+          "sort_order": 1,
+          "child_groups": []
+        },
+        {
+          "id": "b7a3",
+          "parent_id": "b6a2",
+          "title": "结果记录",
+          "description": "绘图要点（叶子）。",
+          "sort_order": 2,
+          "child_groups": []
+        },
+        {
+          "id": "b3a3",
+          "parent_id": "b2a",
+          "title": "细胞核",
+          "description": "遗传信息（叶子）。",
+          "sort_order": 2,
+          "child_groups": []
+        },
+        {
+          "id": "b2b",
+          "parent_id": "b1a",
+          "title": "植物细胞",
+          "description": "壁与叶绿体。",
+          "sort_order": 1,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "b3b1",
+                "b3b2",
+                "b3b3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "b3b1",
+          "parent_id": "b2b",
+          "title": "细胞壁",
+          "description": "支持保护（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "b3b2",
+          "parent_id": "b2b",
+          "title": "叶绿体",
+          "description": "光合作用。",
+          "sort_order": 1,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "b4b1",
+                "b4b2",
+                "b4b3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "b4b1",
+          "parent_id": "b3b2",
+          "title": "色素",
+          "description": "叶绿素（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "b4b2",
+          "parent_id": "b3b2",
+          "title": "光反应暗反应",
+          "description": "概要（叶子）。",
+          "sort_order": 1,
+          "child_groups": []
+        },
+        {
+          "id": "b4b3",
+          "parent_id": "b3b2",
+          "title": "对比动物细胞",
+          "description": "异同。",
+          "sort_order": 2,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "b5b1",
+                "b5b2",
+                "b5b3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "b5b1",
+          "parent_id": "b4b3",
+          "title": "共有结构",
+          "description": "膜质核（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "b5b2",
+          "parent_id": "b4b3",
+          "title": "特有结构",
+          "description": "壁液泡叶绿体（叶子）。",
+          "sort_order": 1,
+          "child_groups": [],
+          "resources": [
+            {
+              "type": "video",
+              "title": "显微镜下的叶绿体",
+              "meta": "视频 · 8 分钟"
+            },
+            {
+              "type": "ebook",
+              "title": "细胞结构图解",
+              "meta": "电子书"
+            },
+            {
+              "type": "quiz",
+              "title": "动植物细胞对比",
+              "meta": "测验 · 10 题"
+            }
+          ]
+        },
+        {
+          "id": "b5b3",
+          "parent_id": "b4b3",
+          "title": "实验设计",
+          "description": "对照观察。",
+          "sort_order": 2,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "b6b1",
+                "b6b2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "b6b1",
+          "parent_id": "b5b3",
+          "title": "材料选择",
+          "description": "洋葱表皮等（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "b6b2",
+          "parent_id": "b5b3",
+          "title": "记录表格",
+          "description": "结构勾选（叶子）。",
+          "sort_order": 1,
+          "child_groups": []
+        },
+        {
+          "id": "b3b3",
+          "parent_id": "b2b",
+          "title": "液泡",
+          "description": "渗透与颜色（叶子）。",
+          "sort_order": 2,
+          "child_groups": []
+        },
+        {
+          "id": "b2c",
+          "parent_id": "b1a",
+          "title": "细胞学说要点",
+          "description": "历史与内容（叶子）。",
+          "sort_order": 2,
+          "child_groups": []
+        },
+        {
+          "id": "b1b",
+          "parent_id": "b0",
+          "title": "微生物",
+          "description": "细菌真菌病毒。",
+          "sort_order": 1,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "b2d",
+                "b2e",
+                "b2f"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "b2d",
+          "parent_id": "b1b",
+          "title": "细菌",
+          "description": "原核生物。",
+          "sort_order": 0,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "b3c1",
+                "b3c2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "b3c1",
+          "parent_id": "b2d",
+          "title": "基本形态",
+          "description": "球杆螺旋（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "b3c2",
+          "parent_id": "b2d",
+          "title": "结构特点",
+          "description": "无成形细胞核。",
+          "sort_order": 1,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "b4c1",
+                "b4c2",
+                "b4c3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "b4c1",
+          "parent_id": "b3c2",
+          "title": "细胞壁成分",
+          "description": "与植物不同（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "b4c2",
+          "parent_id": "b3c2",
+          "title": "繁殖方式",
+          "description": "分裂生殖（叶子）。",
+          "sort_order": 1,
+          "child_groups": []
+        },
+        {
+          "id": "b4c3",
+          "parent_id": "b3c2",
+          "title": "与人类关系",
+          "description": "利弊。",
+          "sort_order": 2,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "b5c1",
+                "b5c2",
+                "b5c3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "b5c1",
+          "parent_id": "b4c3",
+          "title": "有益菌",
+          "description": "发酵（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "b5c2",
+          "parent_id": "b4c3",
+          "title": "致病菌",
+          "description": "传染病（叶子）。",
+          "sort_order": 1,
+          "child_groups": []
+        },
+        {
+          "id": "b5c3",
+          "parent_id": "b4c3",
+          "title": "卫生措施",
+          "description": "预防。",
+          "sort_order": 2,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "b6c1",
+                "b6c2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "b6c1",
+          "parent_id": "b5c3",
+          "title": "洗手",
+          "description": "日常（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "b6c2",
+          "parent_id": "b5c3",
+          "title": "无菌观念",
+          "description": "实验（叶子）。",
+          "sort_order": 1,
+          "child_groups": []
+        },
+        {
+          "id": "b2e",
+          "parent_id": "b1b",
+          "title": "真菌",
+          "description": "蘑菇霉菌酵母。",
+          "sort_order": 1,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "b3d1",
+                "b3d2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "b3d1",
+          "parent_id": "b2e",
+          "title": "营养方式",
+          "description": "异养（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "b3d2",
+          "parent_id": "b2e",
+          "title": "代表类型",
+          "description": "三类。",
+          "sort_order": 1,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "b4d1",
+                "b4d2",
+                "b4d3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "b4d1",
+          "parent_id": "b3d2",
+          "title": "酵母菌",
+          "description": "出芽生殖（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "b4d2",
+          "parent_id": "b3d2",
+          "title": "霉菌",
+          "description": "孢子（叶子）。",
+          "sort_order": 1,
+          "child_groups": []
+        },
+        {
+          "id": "b4d3",
+          "parent_id": "b3d2",
+          "title": "大型真菌",
+          "description": "蘑菇。",
+          "sort_order": 2,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "b5d1",
+                "b5d2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "b5d1",
+          "parent_id": "b4d3",
+          "title": "菌盖菌柄",
+          "description": "结构（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "b5d2",
+          "parent_id": "b4d3",
+          "title": "食用注意",
+          "description": "辨毒（叶子）。",
+          "sort_order": 1,
+          "child_groups": []
+        },
+        {
+          "id": "b2f",
+          "parent_id": "b1b",
+          "title": "病毒简介",
+          "description": "非细胞结构（叶子）。",
+          "sort_order": 2,
+          "child_groups": []
+        },
+        {
+          "id": "b1c",
+          "parent_id": "b0",
+          "title": "人体的营养",
+          "description": "消化吸收。",
+          "sort_order": 2,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "b2g",
+                "b2h"
+              ]
+            }
+          ],
+          "resources": [
+            {
+              "type": "note",
+              "title": "健康饮食倡议",
+              "meta": "行动建议"
+            }
+          ]
+        },
+        {
+          "id": "b2g",
+          "parent_id": "b1c",
+          "title": "食物中的营养物质",
+          "description": "六大类。",
+          "sort_order": 0,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "b3e1",
+                "b3e2",
+                "b3e3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "b3e1",
+          "parent_id": "b2g",
+          "title": "糖类",
+          "description": "供能主选（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "b3e2",
+          "parent_id": "b2g",
+          "title": "蛋白质与脂肪",
+          "description": "建造与储能。",
+          "sort_order": 1,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "b4e1",
+                "b4e2",
+                "b4e3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "b4e1",
+          "parent_id": "b3e2",
+          "title": "氨基酸",
+          "description": "基本单位（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "b4e2",
+          "parent_id": "b3e2",
+          "title": "必需脂肪酸",
+          "description": "概念（叶子）。",
+          "sort_order": 1,
+          "child_groups": []
+        },
+        {
+          "id": "b4e3",
+          "parent_id": "b3e2",
+          "title": "均衡膳食",
+          "description": "金字塔。",
+          "sort_order": 2,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "b5e1",
+                "b5e2",
+                "b5e3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "b5e1",
+          "parent_id": "b4e3",
+          "title": "食谱评价",
+          "description": "案例（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "b5e2",
+          "parent_id": "b4e3",
+          "title": "青少年需求",
+          "description": "生长（叶子）。",
+          "sort_order": 1,
+          "child_groups": []
+        },
+        {
+          "id": "b5e3",
+          "parent_id": "b4e3",
+          "title": "不良饮食",
+          "description": "风险。",
+          "sort_order": 2,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "b6e1",
+                "b6e2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "b6e1",
+          "parent_id": "b5e3",
+          "title": "高糖危害",
+          "description": "例子（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "b6e2",
+          "parent_id": "b5e3",
+          "title": "偏食",
+          "description": "例子（叶子）。",
+          "sort_order": 1,
+          "child_groups": []
+        },
+        {
+          "id": "b3e3",
+          "parent_id": "b2g",
+          "title": "维生素矿物质水",
+          "description": "调节与介质（叶子）。",
+          "sort_order": 2,
+          "child_groups": []
+        },
+        {
+          "id": "b2h",
+          "parent_id": "b1c",
+          "title": "消化和吸收",
+          "description": "管道与腺体。",
+          "sort_order": 1,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "b3f1",
+                "b3f2",
+                "b3f3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "b3f1",
+          "parent_id": "b2h",
+          "title": "消化道顺序",
+          "description": "口到肛（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "b3f2",
+          "parent_id": "b2h",
+          "title": "消化酶",
+          "description": "专一性。",
+          "sort_order": 1,
+          "child_groups": [
+            {
+              "relation": "sequence",
+              "childIds": [
+                "b4f1",
+                "b4f2",
+                "b4f3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "b4f1",
+          "parent_id": "b3f2",
+          "title": "淀粉酶",
+          "description": "唾液胰液（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "b4f2",
+          "parent_id": "b3f2",
+          "title": "蛋白酶",
+          "description": "胃胰（叶子）。",
+          "sort_order": 1,
+          "child_groups": []
+        },
+        {
+          "id": "b4f3",
+          "parent_id": "b3f2",
+          "title": "实验：淀粉消化",
+          "description": "探究。",
+          "sort_order": 2,
+          "child_groups": [
+            {
+              "relation": "sequence",
+              "childIds": [
+                "b5f1",
+                "b5f2",
+                "b5f3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "b5f1",
+          "parent_id": "b4f3",
+          "title": "对照组",
+          "description": "设计（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "b5f2",
+          "parent_id": "b4f3",
+          "title": "碘液检测",
+          "description": "现象（叶子）。",
+          "sort_order": 1,
+          "child_groups": []
+        },
+        {
+          "id": "b5f3",
+          "parent_id": "b4f3",
+          "title": "结论表述",
+          "description": "变量控制。",
+          "sort_order": 2,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "b6f1",
+                "b6f2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "b6f1",
+          "parent_id": "b5f3",
+          "title": "温度影响",
+          "description": "延伸（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "b6f2",
+          "parent_id": "b5f3",
+          "title": "pH影响",
+          "description": "延伸探究。",
+          "sort_order": 1,
+          "child_groups": [
+            {
+              "relation": "parallel",
+              "childIds": [
+                "b7f1",
+                "b7f2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "b7f1",
+          "parent_id": "b6f2",
+          "title": "酸性环境",
+          "description": "胃液提示（叶子）。",
+          "sort_order": 0,
+          "child_groups": []
+        },
+        {
+          "id": "b7f2",
+          "parent_id": "b6f2",
+          "title": "中性偏碱",
+          "description": "小肠提示（叶子）。",
+          "sort_order": 1,
+          "child_groups": []
+        },
+        {
+          "id": "b3f3",
+          "parent_id": "b2h",
+          "title": "小肠吸收",
+          "description": "皱襞绒毛（叶子）。",
+          "sort_order": 2,
+          "child_groups": []
+        }
+      ]
+    }
+  ]
+}
