@@ -1,0 +1,25 @@
+Family Learning — 安装与启停（macOS / Linux / Windows）
+============================================================
+
+默认端口: 18028（可在 config.yaml 修改 server.port）
+健康检查: GET http://127.0.0.1:18028/health
+Web 界面: http://127.0.0.1:18028/
+
+环境: Python 3.10+
+
+macOS / Linux
+-------------
+  chmod +x service.sh install.sh
+  ./install.sh              # 创建 .venv 并 pip install -e .
+  ./service.sh start        # 后台启动，日志 .server.log
+  ./service.sh status
+  ./service.sh stop
+
+Windows
+-------
+  install.bat
+  service.bat start
+  service.bat status
+  service.bat stop
+
+日志与 PID: .server.log / .server.pid（已在 .gitignore）

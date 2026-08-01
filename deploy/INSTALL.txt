@@ -1,0 +1,9 @@
+Family Learning — deploy 目录说明
+==================================
+
+本目录包含跨平台服务脚本；仓库根目录的 service.sh / install.sh 会转发到此。
+
+  deploy/service.sh   install | start | stop | restart | status
+  deploy/install.sh   等价于 service.sh install
+
+默认端口 18028，从 ../config.yaml 读取 server.host / server.port。
