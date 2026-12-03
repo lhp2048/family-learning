@@ -3,6 +3,8 @@ import os
 
 import yaml
 
+from app.runtime_paths import resolve_family_data_root
+
 ROOT = Path(__file__).resolve().parent.parent
 WEB_DIR = ROOT / "web"
 CONFIG_PATH = ROOT / "config.yaml"
@@ -10,17 +12,19 @@ SEED_COURSES_PATH = Path(__file__).resolve().parent / "seed" / "courses.json"
 
 
 def get_data_dir() -> Path:
-    env = os.environ.get("FAMILY_LEARNING_DATA_DIR")
-    if env:
-        return Path(env)
-    return ROOT / "data"
+    return resolve_family_data_root(
+        product_id="family_learning",
+        env_var="FAMILY_LEARNING_DATA_DIR",
+        install_root=ROOT,
+        legacy_relative="data",
+    )
 
 
 def get_db_path() -> Path:
     return get_data_dir() / "family_learning.db"
 
 
-# Back-compat names (resolved dynamically via helpers in db layer)
+# Back-compat names — prefer get_data_dir()/get_db_path() at runtime
 DATA_DIR = ROOT / "data"
 DB_PATH = DATA_DIR / "family_learning.db"
 

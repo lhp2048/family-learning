@@ -110,7 +110,7 @@ EOF
 - Copy Python helpers: `make_zip.py`, `validate_manifest.py`, `bump_manifest_version.py`, `read_manifest_field.py`, `write_package_info.py`, `normalize_shell.py`
 - Do **not** copy: `sync_skill_manifest.py`, skill installers, spider scripts
 - Modify: `.gitignore` for `dist/`, `dist_out/`, `logs/`
-- Modify: `family-product.json` build + validateFiles
+- Modify: `product.json` build + validateFiles
 
 - [x] **Step 1: 复制并改写 helpers**
 
@@ -138,7 +138,7 @@ mkdir -p "${DIST}/scripts/lib" "${DIST}/logs" "${DIST}/data"
 cp -R "${ROOT}/app" "${DIST}/app"
 cp -R "${ROOT}/web" "${DIST}/web"
 find "${DIST}" -type d -name __pycache__ -exec rm -rf {} + 2>/dev/null || true
-cp "${ROOT}/config.yaml" "${ROOT}/pyproject.toml" "${ROOT}/family-product.json" "${DIST}/"
+cp "${ROOT}/config.yaml" "${ROOT}/pyproject.toml" "${ROOT}/product.json" "${DIST}/"
 cp "${ROOT}/deploy/INSTALL.txt" "${DIST}/INSTALL.txt"
 # service/install sh|bat from deploy → DIST root
 # platform scripts → DIST/scripts (+ lib)
@@ -150,7 +150,7 @@ cp "${ROOT}/deploy/INSTALL.txt" "${DIST}/INSTALL.txt"
 
 去掉 `sync_skill_manifest.py` 调用；保留 bump（或简化为不 bump 若怕脏工作区——**保留 bump 与 MC 一致**）、validate、make_zip、write_package_info。
 
-- [x] **Step 4: 更新 `family-product.json`**
+- [x] **Step 4: 更新 `product.json`**
 
 增加：
 
@@ -166,7 +166,7 @@ cp "${ROOT}/deploy/INSTALL.txt" "${DIST}/INSTALL.txt"
   "web/index.html",
   "config.yaml",
   "pyproject.toml",
-  "family-product.json",
+  "product.json",
   "INSTALL.txt",
   "install.sh",
   "install.bat",
@@ -203,7 +203,7 @@ unzip -l dist_out/*.zip | head
 - [x] **Step 7: Commit**
 
 ```bash
-git add scripts family-product.json .gitignore
+git add scripts product.json .gitignore
 git commit -m "$(cat <<'EOF'
 feat(scripts): add build_and_pack pipeline aligned with mediacenter
 

@@ -1,7 +1,7 @@
 # family-learning · 部署/打包对齐 mediacenter 设计
 
 日期：2026-08-01  
-范围：`family-learning` 的 `deploy/`、`scripts/`、根入口、`family-product.json`  
+范围：`family-learning` 的 `deploy/`、`scripts/`、根入口、`product.json`  
 状态：已批准  
 参考：`family-mediacenter` 的 deploy / scripts / family-product 方案
 
@@ -20,7 +20,7 @@
 | 对齐深度 | **完整对齐**（运行+安装自启+打包） |
 | 策略 | 从 mediacenter **复制并改写**，非运行时引用 monorepo |
 | 去掉 | spider / TVBox / skills / mcp / docker-compose / WorkBuddy |
-| 纳入 dist | `app/`、`web/`、`config.yaml`、`pyproject.toml`、deploy 脚本、`family-product.json` |
+| 纳入 dist | `app/`、`web/`、`config.yaml`、`pyproject.toml`、deploy 脚本、`product.json` |
 | 端口 / health | **18028** / `/health` |
 | launchd label | `com.family.smart.learning` |
 
@@ -47,7 +47,7 @@ family-learning/
     # 可选：dev.sh 调 uvicorn；不做 skill 安装脚本
   dist/          # build 输出（gitignore）
   dist_out/      # zip 输出（gitignore）
-  family-product.json   # 含 build 字段
+  product.json   # 含 build 字段
   config.yaml
   app/ web/
 ```
@@ -65,7 +65,7 @@ family-learning/
 
 ### build 组装内容
 
-- `app/`（去 `__pycache__`）、`web/`、`config.yaml`、`pyproject.toml`、`family-product.json`
+- `app/`（去 `__pycache__`）、`web/`、`config.yaml`、`pyproject.toml`、`product.json`
 - 根级 `service.sh|bat`、`install.sh|bat`、`INSTALL.txt`（来自 deploy）
 - 平台脚本进 `dist/scripts/`（及 `scripts/lib/`），与 mediacenter 布局一致，便于解压后 `./service.sh install`
 
@@ -76,7 +76,7 @@ family-learning/
 - `make_zip.py` → `dist_out/family_learning.zip`（名从 manifest `zipNameHint`）
 - **不**调用 `sync_skill_manifest.py`
 
-## family-product.json 增补
+## product.json 增补
 
 - `packageType`: `python-service`（已有）
 - `port`: `18028`

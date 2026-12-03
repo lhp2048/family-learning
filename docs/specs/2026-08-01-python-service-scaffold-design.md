@@ -41,7 +41,7 @@ family-learning/
   docs/
     specs/ plans/        # 已有文档保留
   config.yaml            # server.host / server.port=18028
-  family-product.json
+  product.json
   pyproject.toml         # 包名 family_learning；入口 family-learning
   service.sh / service.bat   # 转发到 deploy/
   install.sh / install.bat
@@ -60,7 +60,7 @@ family-learning/
 | API 预留 | `/api/v1` 路由前缀存在；首版可仅有占位或空路由表 |
 | 配置 | `config.yaml`：`server.host`（默认 `127.0.0.1`）、`server.port`（`18028`） |
 | 服务脚本 | `./service.sh start\|stop\|restart\|status`（至少 mac/linux 可用；windows bat 入口对齐） |
-| 产品清单 | `family-product.json`：`id`、`port: 18028`、`packageType: python-service`、`validateFiles`、`healthPath: /health` |
+| 产品清单 | `product.json`：`id`、`port: 18028`、`packageType: python-service`、`validateFiles`、`healthPath: /health` |
 
 ## 首版不做
 
@@ -83,7 +83,7 @@ family-learning/
 
 1. `pip install -e .` 后 `./service.sh start`（或等价）可在 `http://127.0.0.1:18028/` 打开知识树原型。
 2. `GET /health` 返回成功。
-3. 存在 `family-product.json`，字段与兄弟产品可识别。
+3. 存在 `product.json`，字段与兄弟产品可识别。
 4. 仓库根目录结构清晰：`app/` + `web/` + `deploy/`，不再是原型文件摊铺。
 
 ## 非目标（本阶段）
