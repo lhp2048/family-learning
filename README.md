@@ -102,6 +102,12 @@ Windows / Linux 使用 `service.bat` 或 `./deploy/service.sh`（与 mediacenter
 - **继续学**：按 `last_studied_at` 跳转到上次学习的课程与节点
 - 课程树由 API 扁平 nodes 重建嵌套视图（`parent_id` + `child_groups`）
 
+## 课程管理
+
+侧栏「管理课程」打开全屏管理页：新建、导入（始终新建一门课）、重命名、删除、导出源码。
+画布「源码」可编辑当前课并「保存到库」。
+导入格式见源码弹层顶部规则（2 空格缩进、`[id] 标题 | 简介`、`@[sequence]|@[parallel]`）。
+
 ### scripts 一览（对齐 mediacenter 通用运维）
 
 | 脚本 | 说明 |
@@ -132,6 +138,7 @@ node --test web/fishbone-view.test.js
 ## 文档
 
 - 设计：`docs/specs/2026-08-01-deploy-pack-align-mediacenter-design.md`
+- 课程管理：`docs/specs/2026-08-01-course-admin-import-design.md`（已实现）
 - 实现计划：`docs/plans/2026-08-01-deploy-pack-align-mediacenter.md`
 
 由 `.superpowers/brainstorm/learning-prototype` 迁出，静态资源现位于 `web/`，与 `family-*` 兄弟项目平级。

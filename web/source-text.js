@@ -83,7 +83,9 @@ function serializeNode(node, depth, out) {
   });
 }
 
-export function parseCoursesText(text, courses) {
+export function parseCoursesText(text, courses, options = {}) {
+  const allowUnknownCourseIds = options.allowUnknownCourseIds === true;
+  const requireAllCourses = options.requireAllCourses !== false;
   const lines = text.replace(/\r\n/g, '\n').split('\n');
   const byCourse = {};
   let currentCourseId = null;
@@ -142,7 +144,9 @@ export function parseCoursesText(text, courses) {
       finishCourse();
       currentCourseId = courseHead[2];
       if (!courses.find((c) => c.id === currentCourseId)) {
-        throw new Error(`第 ${lineNo} 行：未知课程 id「${currentCourseId}」`);
+        if (!allowUnknownCourseIds) {
+          throw new Error(`第 ${lineNo} 行：未知课程 id「${currentCourseId}」`);
+        }
       }
       stack = [];
       continue;
@@ -242,13 +246,108 @@ export function parseCoursesText(text, courses) {
   }
   finishCourse();
 
-  const missing = courses.filter((c) => !byCourse[c.id]);
-  if (missing.length) {
-    throw new Error(`缺少课程：${missing.map((c) => c.id).join(', ')}`);
+  if (requireAllCourses) {
+    const missing = courses.filter((c) => !byCourse[c.id]);
+    if (missing.length) {
+      throw new Error(`缺少课程：${missing.map((c) => c.id).join(', ')}`);
+    }
   }
 
-  courses.forEach((c) => finalizeTree(byCourse[c.id]));
+  const idsToFinalize = requireAllCourses
+    ? courses.map((c) => c.id)
+    : Object.keys(byCourse);
+  idsToFinalize.forEach((id) => finalizeTree(byCourse[id]));
   return byCourse;
+}
+
+/**
+ * Parse a single-course import blob (optional course head + tree body).
+ * Comment-only `#` lines are stripped; course heads are not validated against the library.
+ */
+export function parseImportCourseText(text) {
+  const lines = text.replace(/\r\n/g, '\n').split('\n');
+  let suggestedTitle = '未命名课程';
+  let suggestedId = null;
+  const bodyLines = [];
+  for (const raw of lines) {
+    const courseHead = raw.match(/^#\s+(.+?)\s*·\s*([a-zA-Z0-9_-]+)\s*$/);
+    if (courseHead) {
+      suggestedTitle = courseHead[1].trim() || suggestedTitle;
+      suggestedId = courseHead[2];
+      continue;
+    }
+    if (raw.trim().startsWith('#')) continue;
+    bodyLines.push(raw);
+  }
+  const tempId = suggestedId || 'import-temp';
+  const wrapped = `# ${suggestedTitle} · ${tempId}\n` + bodyLines.join('\n');
+  const parsed = parseCoursesText(wrapped, [{ id: tempId }], {
+    allowUnknownCourseIds: true,
+    requireAllCourses: false
+  });
+  const root = parsed[tempId];
+  if (!root) throw new Error('未能解析出根节点');
+  const warnings = [];
+  if (!suggestedId) warnings.push('未写课程头，将使用自动生成的课程 id');
+  return { suggestedTitle, suggestedId, root, warnings };
+}
+
+/** Flatten a knowledge tree into API createCourse nodes (snake_case). */
+export function treeToApiNodes(root) {
+  const nodes = [];
+  let order = 0;
+  function walk(n, parentId) {
+    const groups = normalizeGroups(n);
+    nodes.push({
+      id: n.id,
+      parent_id: parentId,
+      title: n.title || '',
+      description: n.desc || '',
+      sort_order: order++,
+      child_groups: groups.map((g) => ({
+        relation: g.relation,
+        childIds: (g.children || []).map((c) => c.id)
+      }))
+    });
+    groups.forEach((g) => {
+      (g.children || []).forEach((c) => walk(c, n.id));
+    });
+  }
+  walk(root, null);
+  return nodes;
+}
+
+/** Deep-clone a tree and prefix node ids that do not already start with prefix. Resources unchanged. */
+export function prefixNodeIds(root, prefix) {
+  const map = new Map();
+  function collect(n) {
+    const nid = String(n.id || '');
+    if (!nid.startsWith(prefix)) map.set(nid, `${prefix}${nid}`);
+    else map.set(nid, nid);
+    (n.children || []).forEach(collect);
+    (n.childGroups || []).forEach((g) => (g.children || []).forEach(collect));
+  }
+  function clone(n) {
+    const id = map.get(String(n.id || '')) || String(n.id || '');
+    const groups = normalizeGroups(n).map((g) => ({
+      relation: g.relation,
+      children: (g.children || []).map(clone)
+    }));
+    const node = {
+      id,
+      title: n.title,
+      desc: n.desc || '',
+      resources: n.resources ? n.resources.map((r) => ({ ...r })) : [],
+      childGroups: groups,
+      children: groups.flatMap((g) => g.children)
+    };
+    node.childRelation = groups.length === 1
+      ? groups[0].relation
+      : (groups.length ? 'mixed' : null);
+    return node;
+  }
+  collect(root);
+  return clone(root);
 }
 
 function finalizeTree(node) {

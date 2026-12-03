@@ -4,7 +4,7 @@
 
 **Goal:** 将 family-learning 收成 Python + FastAPI 轻后端骨架：`app/` + `web/` + `deploy/`，端口 18028，托管现有原型并提供 `/health`。
 
-**Architecture:** FastAPI 挂载 `web/` 静态资源；`config.yaml` 驱动 host/port；根目录 `service.sh` 转发 `deploy/service.sh`；`family-product.json` 声明 `python-service`。前端文件整体迁入 `web/`，业务 API 仅预留前缀。
+**Architecture:** FastAPI 挂载 `web/` 静态资源；`config.yaml` 驱动 host/port；根目录 `service.sh` 转发 `deploy/service.sh`；`product.json` 声明 `python-service`。前端文件整体迁入 `web/`，业务 API 仅预留前缀。
 
 **Tech Stack:** Python 3.10+、FastAPI、uvicorn、PyYAML、pip editable install。
 
@@ -186,10 +186,10 @@ EOF
 
 ---
 
-### Task 2: family-product.json
+### Task 2: product.json
 
 **Files:**
-- Create: `family-product.json`
+- Create: `product.json`
 
 - [ ] **Step 1: 写入清单**
 
@@ -209,7 +209,7 @@ EOF
     "app/main.py",
     "config.yaml",
     "pyproject.toml",
-    "family-product.json",
+    "product.json",
     "web/index.html",
     "INSTALL.txt",
     "install.sh",
@@ -232,9 +232,9 @@ EOF
 - [ ] **Step 2: Commit**
 
 ```bash
-git add family-product.json
+git add product.json
 git commit -m "$(cat <<'EOF'
-chore: add family-product.json for python-service
+chore: add product.json for python-service
 
 EOF
 )"
@@ -337,7 +337,7 @@ git push
 | app/ + web/ + deploy/ | 1, 3 |
 | FastAPI /health + static | 1 |
 | port 18028 / config.yaml | 1, 3 |
-| family-product.json | 2 |
+| product.json | 2 |
 | service.sh install/start/stop | 3 |
 | 不依赖 Node 运行时 | 1, 3 |
 | 文档路径 | 4 |

@@ -26,7 +26,7 @@ for /d /r "%DIST%" %%D in (__pycache__) do @if exist "%%D" rmdir /s /q "%%D" 2>n
 
 copy /Y "%ROOT%\config.yaml" "%DIST%\config.yaml" >nul
 copy /Y "%ROOT%\pyproject.toml" "%DIST%\pyproject.toml" >nul
-copy /Y "%ROOT%\family-product.json" "%DIST%\family-product.json" >nul
+copy /Y "%ROOT%\product.json" "%DIST%\product.json" >nul
 copy /Y "%ROOT%\deploy\INSTALL.txt" "%DIST%\INSTALL.txt" >nul
 
 for %%F in (service install) do (
@@ -42,7 +42,7 @@ copy /Y "%ROOT%\deploy\lib\*.sh" "%DIST%\scripts\lib\" >nul
 "%PYTHON%" "%SCRIPT_DIR%normalize_shell.py" "%ROOT%\deploy" "%DIST%"
 if errorlevel 1 exit /b 1
 
-"%PYTHON%" "%SCRIPT_DIR%validate_manifest.py" "%ROOT%\family-product.json" --dist "%DIST%"
+"%PYTHON%" "%SCRIPT_DIR%validate_manifest.py" "%ROOT%\product.json" --dist "%DIST%"
 if errorlevel 1 exit /b 1
 
 echo.

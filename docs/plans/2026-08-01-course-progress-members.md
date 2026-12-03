@@ -182,7 +182,7 @@ EOF
 
 **Files:**
 - Modify: `README.md`、`scripts/build.sh`（确保 `app/seed` 进 dist）
-- Modify: `family-product.json` validateFiles 如需
+- Modify: `product.json` validateFiles 如需
 
 - [ ] **Step 1: README 说明 API 与 data 目录**
 - [ ] **Step 2: `build.sh` 包含 `app/seed/`**

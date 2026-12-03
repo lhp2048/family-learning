@@ -65,3 +65,25 @@ export async function getContinue(memberId) {
   if (res.status === 404) return null;
   return jsonOrThrow(res);
 }
+
+export async function createCourse(body) {
+  return jsonOrThrow(await fetch(`${API}/courses`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  }));
+}
+
+export async function updateCourse(id, body) {
+  return jsonOrThrow(await fetch(`${API}/courses/${encodeURIComponent(id)}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  }));
+}
+
+export async function deleteCourse(id) {
+  return jsonOrThrow(await fetch(`${API}/courses/${encodeURIComponent(id)}`, {
+    method: 'DELETE'
+  }));
+}
